@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packmittel in Kaiseraugst · Simulation und Modellprüfung</title>
+<style>
+:root{--ink:#122d45;--sub:#4c6679;--teal:#007565;--edge:#d9e4e9;--paper:#fff;--accent:#b44321;--blue:#315bc1;--soft:#eef4f7}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font:16px/1.48 "Open Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1210px,94%);margin:auto}.bar{background:#102d45;color:white}.bar>.wrap,.line,.links,.options,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.bar>.wrap,.line{justify-content:space-between}
+.bar>.wrap{padding:15px 0}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.02em;font-weight:650}.brand span{font-size:13px;font-weight:400;color:#c4dbe7}.sign{display:inline-flex;align-items:end;gap:3px;transform:skew(-12deg)}.sign i{width:6px;background:#89e2c7;display:block;height:19px}.sign i:first-child{height:12px}.sign i:last-child{height:26px}
+a{color:#2350a1}button,a.btn,select{font:inherit;border-radius:7px;padding:10px 14px;background:white;color:var(--ink);border:1px solid #c0d2dd;cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}
+a.btn{border-color:#69849b;background:transparent;color:white}a.main{background:#a9efdc;color:#0c3740;border-color:#a9efdc}
+.links{gap:9px}button:hover,select:hover{background-color:#f0f5fa}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dd812b;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.045em;line-height:1.24}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}p{color:var(--sub)}
+.intro{padding:26px 0 19px}.intro p{margin-top:5px}.tag{display:inline-block;padding:5px 10px;font-size:12px;font-weight:600;border-radius:20px;background:#fff1d7;color:#874209}
+.panel{border:1px solid var(--edge);background:white;border-radius:14px;padding:21px 24px;margin-bottom:17px;box-shadow:0 3px 10px #14344b04}
+.options{gap:12px}.options label{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:600;color:var(--sub)}
+select{padding:9px 31px 9px 10px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#153c52 50%),linear-gradient(135deg,#153c52 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}.note{font-size:14px;margin:11px 0 16px;min-height:21px}.pill{font-size:13px;background:#edf6f4;color:#085f56;border-radius:6px;padding:7px 12px;font-weight:600}.pill.warn{background:#fff0df;color:#993d19}
+.legend{font-size:13px;gap:10px 17px}.swatch{display:inline-block;width:11px;height:11px;vertical-align:middle;border-radius:3px;margin-right:6px}
+.chart{width:100%;display:block;height:282px;cursor:crosshair;touch-action:pan-y;margin-top:8px}.chart text{font:12px "Open Sans",system-ui,sans-serif;fill:var(--sub)}
+.controls{gap:10px;background:#f2f6f8;padding:11px 14px;border-radius:9px}.controls input{flex:1;min-width:90px;accent-color:#087466;cursor:pointer}.controls button{padding:8px 13px}.controls .play{background:#153c52;color:white;min-width:102px}.controls output{font-weight:700;min-width:84px}.controls select{padding:7px 28px 7px 9px}.controls .step{font-size:18px;line-height:1.1}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{border-bottom:1px solid #dfe8ec;padding:11px 9px;white-space:nowrap}th{font-weight:500;color:var(--sub);font-size:13px}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}.table{overflow:auto}tr:last-child td{border:0}.loss{color:#aa3718;font-weight:600}.week{padding:17px 0 3px}.week strong{font-size:16px}.week small,.small{font-size:13px;color:var(--sub)}.footnote{margin-top:10px;font-size:13px}
+.hint{border-left:3px solid #0b8277;margin-top:11px;background:#ecf7f4;padding:11px 14px;color:#1e4944;font-size:14px}
+.barcell{display:flex;align-items:center;justify-content:flex-end;gap:13px}.barcell i{display:block;width:110px;text-align:left;background:var(--soft);border-radius:3px;overflow:hidden}.barcell b{display:block;height:9px}.money{min-width:67px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin:18px 0}.cols h3{margin-bottom:5px}.cols p{font-size:14px}.fine{padding:4px 0 28px;font-size:13px;color:var(--sub)}.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:2px}
+@media(max-width:760px){.wrap{width:94%}.panel{padding:16px 14px}.chart{height:230px}.controls{gap:7px}.controls input{order:6;flex-basis:100%}.cols{display:block}.cols article{margin:12px 0}.brand span{display:none}.links a{font-size:13px;padding:8px 10px}.intro{padding-top:16px}.options{width:100%}.options label{justify-content:space-between;width:100%}.options select{max-width:72%;min-width:0}h2{font-size:19px}.legend{gap:6px 11px}.barcell i{display:none}td,th{font-size:13px;padding:8px 7px}.controls button{padding:10px}.controls .play{min-width:80px}.controls select{padding:6px 28px 6px 8px}.controls output{min-width:62px}.bar>.wrap{gap:11px}.hint{font-size:13px}}
+.actiongrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:18px 0 15px}
+.actionitem{text-align:center;font-size:14px;line-height:1.45}.mast{height:69px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #ccdae6;margin:6px 0}
+.mast span{display:block;width:45%;background:#93aac6;border-radius:4px 4px 0 0}.actionitem.chosen span{background:#315bc1}.actionitem.chosen{font-weight:700;color:#1745a0}.score{color:#315bc1;font-weight:650}
+@media(max-width:640px){.actiongrid{display:flex;flex-direction:column;gap:7px}.actionitem{display:grid;align-items:center;text-align:right;grid-template-columns:54px 1fr 68px;gap:10px}.mast{display:block;background:#eef3f8;height:12px;border-bottom:0;margin:0}.mast span{height:100%!important;width:var(--amt);border-radius:3px}.actionitem strong{order:3}.actionitem .lot{order:-1}.actionitem .mast{order:1}}
+@media(prefers-reduced-motion:no-preference){.mast span{transition:height .18s,width .18s}}
+</style></head>
+<body>
+<header class="bar"><div class="wrap"><div class="brand"><div class="sign" aria-hidden="true"><i></i><i></i><i></i></div>Materials Management <span> / &nbsp; Business AI &nbsp; · &nbsp; Kaiseraugst</span></div>
+<div class="links" id="downloads"><a class="btn" href="Simulation.html" download="Simulation.html">Simulation offline</a><a class="btn" href="Studienbericht.pdf" download="Studienbericht.pdf">Bericht PDF</a><a class="btn main" href="abgabe/">Vortrag und Git</a></div></div></header>
+<main class="wrap">
+<div class="line intro"><div><h1>Wann wird das Packmittel knapp?</h1><p>Ein Artikel, mehrere Bestellstrategien und dieselben 52 Wochen. Negative Werte zeigen Rückstände.</p></div><span class="tag">Simulation · keine Roche-Betriebsdaten</span></div>
+<section class="panel">
+<div class="line"><div class="options"><label>Szenario <select id="mode">
+<option value="kurs">Abgabe · PPO und A2C</option><option value="service">Serviceziel · neuer Test</option><option value="basis">Basis · Platz reservieren</option><option value="eingang">Platz bei Wareneingang</option><option value="abrufe">Unregelmässige Abrufe</option><option value="lieferzeit">3 bis 8 Wochen Lieferzeit</option><option value="prognose">Prognose 20 % zu tief</option><option value="druck">Druckversion fixiert</option><option value="stabil">Kein Versionswechsel</option></select></label><label>Testjahr <select id="year"></select></label></div><div id="signal" class="pill" role="status"></div></div>
+<p class="note" id="scenario"></p>
+<div class="line"><h2>Nettobestand <span class="small"> &nbsp;·&nbsp; Tsd. Stück</span></h2><div class="legend" id="legend"></div></div>
+<svg class="chart" id="chart" role="img" aria-label="Bestände zum Ende jeder Woche nach Verbrauch und Verschrottung. Die Bedarfssäulen zeigen die gemeinsame Nachfrage."></svg>
+<div class="controls"><button id="go" class="play" type="button">▶︎ Start</button><button type="button" class="step" id="prev" aria-label="Vorherige Woche">‹</button><output id="week" for="slider"></output><button class="step" type="button" id="next" aria-label="Nächste Woche">›</button><input id="slider" aria-label="Simulationswoche" type="range" min="1" max="52" value="28"><select id="speed" aria-label="Abspieltempo"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="300">2×</option></select></div>
+<div class="line week"><strong id="headline"></strong><small id="weekinfo"></small></div>
+<div class="table"><table><thead><tr><th>Verfahren</th><th>Eingang</th><th>Bestellwunsch</th><th>Bestellt</th><th>Fällig</th><th>Ausschuss</th><th>Saldo</th><th>CHF / Woche</th><th>CHF bisher</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p id="detailnote" class="hint"></p>
+<p class="footnote">Mengen in Tsd. Stück. Der Saldo zeigt verfügbaren Bestand abzüglich offener Bedarfe nach der Entsorgung. Fälligkeiten über Woche 52 liegen im Folgejahr. Die Vorschau zeigt die ersten 100 der 500 Testjahre.</p>
+</section>
+<section class="panel" id="policy">
+<div class="line"><div><div id="agentLabel" class="kicker">PPO</div><h2>Welche Bestellmenge bevorzugt der Agent?</h2></div><span id="agentReward" class="score"></span></div>
+<p class="note">Die Balken zeigen die Wahrscheinlichkeiten des trainierten Netzes für alle sieben Aktionen vor einer möglichen Kürzung. Im Test wird stets die wahrscheinlichste Aktion gewählt. Mengen in Tsd. Stück.</p>
+<div id="act" class="actiongrid" aria-label="Wahrscheinlichkeiten der sieben PPO-Aktionen"></div>
+<p class="hint" id="impact"></p><p class="footnote">Der Wochen-Reward entspricht den negativen Kosten in Tsd. CHF. Die heutige Bestellung beeinflusst den Lagerbestand erst bei ihrer Ankunft. Die Wahrscheinlichkeiten beschreiben die Entscheidung des Modells. Sie sagen nichts über die Zuverlässigkeit der Lieferung aus.</p>
+</section>
+<section class="panel"><div class="line"><div><div class="kicker">500 Testjahre · nach 12 Wochen Vorlauf</div><h2>Jahresvergleich im gewählten Szenario</h2></div><label class="small">Kennzahl &nbsp;<select id="score"><option value="total_chf">Mittlere Jahreskosten</option><option value="p95_chf">95. Kostenperzentil</option><option value="otif_pct">Vollständig bediente Wochen</option><option value="complete_year_pct">Jahre ohne Rückstand</option></select></label></div>
+<div class="table"><table><thead><tr><th>Verfahren</th><th id="scoreunit">Kosten in CHF</th><th>OTIF</th><th>Füllrate</th><th>Rückstandswochen</th><th>Ø Bestand in Tsd.</th><th>Ausschuss in CHF</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="hint" id="result"></p><p class="footnote">OTIF zählt Wochen mit vollständig gedecktem Bedarf unter allen Bedarfswochen. Die Füllrate misst den sofort bedienten Mengenanteil. Rückstand ist ein Risikoindikator für Stillstände. Das 95. Kostenperzentil ist die Schwelle, oberhalb derer die teuersten 5 % der simulierten Jahre liegen.</p>
+</section>
+<section class="panel" id="forecast"><h2>Wie gut war die Prognose bei der Bestellung?</h2>
+<p class="note">Zu jedem Zeitpunkt vergleichen wir die damalige Prognose mit dem späteren Bedarf. Der Prognosefehler WAPE addiert absolute Abweichungen und teilt sie durch den Gesamtbedarf. Beim Bias heben sich Über- und Unterschätzungen gegenseitig auf.</p>
+<div class="table"><table><thead><tr><th>Prognosehorizont</th><th>Wochenpaare</th><th>WAPE</th><th>Bias</th></tr></thead><tbody id="fehler"></tbody></table></div>
+<p class="footnote">500 Testjahre. Am Jahresende entfallen Paare, deren Bedarf in das nächste Jahr fällt. Der simulierte Forecast deckt die laufende und vier weitere Wochen ab.</p></section>
+<section class="panel"><h2>Daten, Training und Grenzen</h2><div class="cols">
+<article><h3>Was ist simuliert?</h3><p>Der Bedarf beträgt im Basismodell im Mittel 20’000 Stück pro Woche, mit 4 % Nullwochen. Die Lieferzeit beträgt 3, 4 oder 5 Wochen. Der Forecast wird bis zur Bedarfswoche schrittweise präziser. Im Modell kostet eine Bestellung CHF 800, die Lagerung CHF 15, eine Fehlmenge CHF 250 und die Verschrottung CHF 60 je 1’000 Stück. Lager- und Rückstandskosten fallen jede Woche an.</p></article>
+<article><h3>Wie lernen PPO und A2C?</h3><p>Das neuronale Netz wählt zwischen null und sechs Losen à 10’000 Stück. Es sieht Lager, offene Lieferungen, Prognosen und Wechselhinweise. 10’000 Trainingsjahre pro Lauf, 40 Validierungsjahre und 500 neue Testjahre bleiben getrennt. Die Grafik zeigt für beide Algorithmen den vorab festgelegten Modell-Seed 742. Zwei weitere Trainingsstarts prüfen die Streuung.</p></article>
+<article><h3>Wofür steht die SAP-Regel?</h3><p>Sie fordert unter dem Bestellpunkt ein festes Los an. Die Prognoseregel passt Schwelle und Zielmenge an die erwartete Nachfrage an. Beide Regeln wurden auf der Validierung eingestellt. Die tatsächliche lokale SAP-Konfiguration ist unbekannt.</p></article>
+<article><h3>Was müsste Roche prüfen?</h3><p>Je Material und Länderfassung braucht es ursprüngliche Planstände, Sollbedarf, tatsächliche Freigaben, Druckversionen, Lagergrenzen und Kosten. Die Fehlschätzungen und Lieferzeiten in den Stresstests sind bewusst gesetzte Annahmen. Der Prüfbericht enthält die Quellen und das Vorgehen für einen historischen Vergleich.</p></article>
+</div></section>
+<div class="fine">Studienprojekt · Abschlussvergleich 3.0 · Ein einzelnes Sekundärpackmittel · Keine operative Bestellfreigabe</div>
+</main>
+<script>
+const data=__PAYLOAD__;
+const by=id=>document.getElementById(id), colors={A2C:'#934892',Service_neu:'#ae4317',SAP:'#617187',Forecast:'#00806b',PPO:'#3159ce',Service:'#96449b',Service_vorher:'#96449b',Mit_Puffer:'#b34419'},names={A2C:'A2C',Service_neu:'Serviceziel',SAP:'SAP-Regel',Forecast:'Forecast',PPO:'PPO',Service:'Servicevariante',Service_vorher:'Service bisher',Mit_Puffer:'Service neu'};
+const f=(v,d=1)=>Number(v).toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d}), cash=v=>f(v,0),week=v=>'W '+String(v).padStart(2,'0');
+const messages={
+kurs:'Abschlussvergleich auf 500 neuen Testjahren mit Lagergrenze am Wareneingang. PPO und A2C lernen mit denselben simulierten Bestelljahren. Die Regel «Serviceziel» plant mehr Reserve ein. Die Ergebniswerte entsprechen dem Abschlussbericht.',
+service:'Neuer Vergleich bei Kapazitätsprüfung am Eingang. Beide Serviceregeln nutzen Prognosen. Die neue Regel hält mehr Sicherheitsbestand. Auswahl mit 250 Jahren, Prüfung auf 500 weiteren Jahren. Beide Phasen starten mit zwölf Vorlaufwochen.',
+basis:'Lager und offene Bestellungen dürfen zusammen höchstens 150’000 Stück ausmachen. Vier Wochen vor einem Versionswechsel beginnt die Warnphase.',
+eingang:'150’000 Stück dürfen physisch im Lager liegen. Überschüsse warten kostenpflichtig beim Lieferanten. Die Regeln wurden neu eingestellt und PPO neu trainiert. Hier ist die ursprüngliche Servicevariante abgebildet. Die neue Regel lässt sich im Szenario «Serviceziel» vergleichen.',
+abrufe:'In rund 40 % der Wochen gibt es keinen Abruf. Bei gleichem erwarteten Jahresbedarf werden die übrigen Abrufe grösser. Alle Bestellregeln bleiben unverändert.',
+lieferzeit:'Lieferzeiten werden gleichverteilt aus drei bis acht Wochen gezogen. Das überfordert die auf drei bis fünf Wochen ausgelegten Verfahren. Die letzte beobachtete Lieferklasse bündelt fünf oder mehr Wochen.',
+prognose:'Alle Prognosen liegen 20 % unter ihrem ursprünglichen Wert. Die tatsächliche Nachfrage bleibt gleich. Die statische Regel verwendet keine Prognosen.',
+druck:'Vor der Ankündigung bestellte Mengen mit Fälligkeit ab dem Stichtag tragen die alte Version. Bei Ankündigung werden diese Mengen abgeschrieben und aus den offenen Lieferungen entfernt.',
+stabil:'Der Bedarf bleibt unverändert. Während des gesamten Jahres gibt es keine Vorgabe für ein neues Druckbild.'};
+const key=()=>by('mode').value, src=()=>data[key()], keys=()=>['SAP','Forecast','PPO','A2C','Service_neu','Service','Service_vorher','Mit_Puffer'].filter(k=>k in src().p);
+let w=27,yr=4,handle=null,layout;
+
+if(location.protocol==='file:')by('downloads').style.display='none';
+for(let i=0;i<100;i++) by('year').add(new Option(String(i+1).padStart(2,'0')+' / 100',i));
+by('year').value=yr;
+const chip=(col,s)=>'<span><i class="swatch" style="background:'+col+'"></i>'+s+'</span>';
+const row=(a)=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+by('act').innerHTML=Array.from({length:7},(_,i)=>'<div class="actionitem"><strong></strong><div class="mast"><span></span></div><div class="lot">'+(i*10)+'</div></div>').join('');
+function showPolicy(){
+ const p=src().prob[yr][w],r=src().p.PPO[yr][w],chosen=r[3]/10;
+ by('agentLabel').textContent='PPO · Woche '+(w+1)+' · Testjahr '+(yr+1);
+ by('agentReward').textContent='Reward  '+f(-r[6]/1000,3);
+ Array.from(by('act').children).forEach((it,i)=>{
+  it.classList.toggle('chosen',i===chosen);
+  it.firstElementChild.textContent=f(p[i]/10,1)+' %';
+  const mark=it.querySelector('span');
+  mark.style.height=p[i]/10+'%';mark.style.setProperty('--amt',p[i]/10+'%');
+ });
+ by('impact').textContent=(chosen===0?'Das Netz wählt keine Bestellung.':'Das Netz wählt '+r[3]+' Tsd. Stück. ')+(r[2]<r[3]?'Die Platzreservierung begrenzt die Menge auf '+r[2]+' Tsd. Stück. ':'')+(r[4]?'Geplanter Eingang in Woche '+(w+1+r[4])+'. ':' ')+'Wochenkosten von PPO insgesamt CHF '+cash(r[6])+'.';
+}
+function setWeek(n){
+ w=Math.min(51,Math.max(0,n)); by('slider').value=w+1; by('week').value='Woche '+(w+1);
+ showPolicy();
+ const records=src(),[d,fore,c]=records.d[yr][w];
+ by('signal').className='pill'+(c?' warn':'');
+ by('signal').textContent=c===1?'Wechsel am Wochenende':c?'Wechsel in '+c+' Wochen':'Keine Wechselmeldung';
+ by('headline').textContent='Bedarf '+f(d)+' Tsd.  ·  Prognose '+f(fore)+' Tsd.';
+ by('weekinfo').textContent='Szenario-Seed '+cash((key()==='kurs'?6000000:key()==='service'?5000000:3000000)+yr)+'  ·  Woche '+(w+1);
+ let remarks=[];
+ by('detail').innerHTML=keys().map(k=>{
+  const [net,rec,q,wish,lag,scrap,chf,cum,held,old]=records.p[k][yr][w];
+  if(held>0)remarks.push(names[k]+' verschiebt '+f(held)+' Tsd. Stück beim Eingang.');
+  if(old>0)remarks.push(names[k]+' schreibt '+f(old)+' Tsd. Stück in offenen Bestellungen ab.');
+  return row([chip(colors[k],names[k]),f(rec),wish,q,lag?week(w+1+lag):'–',f(scrap),'<span class="'+(net<0?'loss':'')+'">'+f(net)+'</span>',cash(chf),cash(cum)]);
+ }).join('');
+ const now=keys().map(k=>[k,records.p[k][yr][w]]),low=now.filter(a=>a[1][0]<0),cut=now.filter(a=>a[1][3]>a[1][2]);
+ if(c===1)remarks.push('Am Ende dieser Woche verfällt der Restbestand der bisherigen Druckversion.');
+ if(low.length)remarks.push('Offener Bedarf bei '+low.map(a=>names[a[0]]+' ('+f(-a[1][0])+' Tsd.)').join(', ')+'.');
+ if(cut.length)remarks.push('Die Platzreservierung kürzt Bestellungen bei '+cut.map(a=>names[a[0]]).join(', ')+'.');
+ by('detailnote').textContent=remarks.join(' ')||'Alle Verfahren decken diese Woche den Bedarf. Neu bestellte Mengen sind erst ab der angegebenen Fälligkeit verfügbar.';
+ if(layout){
+  const {x,y,top,bottom}=layout;
+  by('cursor').innerHTML='<line x1="'+x(w)+'" x2="'+x(w)+'" y1="'+top+'" y2="'+bottom+'" stroke="#142f47" stroke-width="1.3"/>'+keys().map((k,i)=>'<circle cx="'+x(w)+'" cy="'+y(records.p[k][yr][w][0])+'" r="'+(7-i*1.15)+'" stroke="'+colors[k]+'" fill="white" stroke-width="2"/>').join('');
+ }
+}
+function draw(){
+ let box=by('chart'),width=box.clientWidth,height=box.clientHeight,left=42,right=15,top=20,bottom=height-28;
+ if(width<120)return;
+ const d=src().d[yr],lines=keys().map(k=>src().p[k][yr].map(a=>a[0])),all=[...d.map(a=>a[0]),...lines.flat()];
+ let step=25;
+ while((Math.max(...all)-Math.min(0,...all))/step>5.8)step*=2;
+ let min=Math.min(-step,Math.floor(Math.min(...all)/step)*step),max=Math.ceil(Math.max(...all)/step)*step;
+ let dx=(width-left-right)/52,x=i=>left+(i+.5)*dx,y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+ layout={x,y,top,bottom,dx,left};
+ const rect=(x,y,b,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" fill="'+c+'"/>';
+ let s=rect(left,y(0),52*dx,bottom-y(0),'#fff5f1');
+ d.forEach((a,i)=>{if(a[2])s+=rect(x(i)-dx*.5,top,dx+.25,bottom-top,'#ffebca')});
+ for(let n=min;n<=max;n+=step)s+='<line x1="'+left+'" x2="'+(width-right)+'" y1="'+y(n)+'" y2="'+y(n)+'" stroke="'+(n===0?'#7991a4':'#dbe4ec')+'"/><text x="'+(left-8)+'" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>';
+ d.forEach((a,i)=>{
+  s+=rect(x(i)-dx*.33,y(a[0]),dx*.66,y(0)-y(a[0]),'#c8d7e5');
+  if(a[2]===1)s+='<line x1="'+(x(i)+dx*.5)+'" x2="'+(x(i)+dx*.5)+'" y1="'+top+'" y2="'+bottom+'" stroke="#bb5e18" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  if(i===0||i===51||((i+1)%(width<520?10:4)===0 && i<49))s+='<text x="'+x(i)+'" y="'+(height-6)+'" text-anchor="middle">'+(i+1)+'</text>';
+ });
+ keys().forEach((k,j)=>s+='<polyline stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="'+colors[k]+'" stroke-width="'+(j===1?2.9:2.3)+'" stroke-dasharray="'+['6 4','none','1.5 4.3','8 3 1 3','9 3'][j]+'" points="'+lines[j].map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>');
+ box.innerHTML=s+'<g id="cursor"></g>';
+ by('legend').innerHTML=keys().map(k=>chip(colors[k],names[k])).join('')+chip('#c8d7e5','Bedarf')+chip('#ffdfac','Vorwarnzeit');
+ setWeek(w);
+}
+function compare(){
+ const s=src().s,k=by('score').value,pct=k.endsWith('pct'),mx=pct?100:Math.max(...keys().map(i=>s[i][k]));
+ const sorted=keys().sort((a,b)=>(pct?-1:1)*(s[a][k]-s[b][k]));
+ by('scoreunit').textContent=({total_chf:'Ø CHF / Jahr',p95_chf:'P95 in CHF',otif_pct:'OTIF in %',complete_year_pct:'Lückenfreie Jahre'})[k];
+ by('summary').innerHTML=sorted.map(i=>{
+  let r=s[i],value=r[k];
+  return row([chip(colors[i],names[i]),'<div class="barcell"><i><b style="background:'+colors[i]+';width:'+(100*value/mx)+'%"></b></i><span class="money">'+(pct?f(value,2)+' %':cash(value))+'</span></div>',f(r.otif_pct,2)+' %',f(r.fill_pct,2)+' %',f(r.backlog_weeks,2),f(r.mean_inventory,2),cash(r.scrap_chf)]);
+ }).join('');
+ let cheap=keys().sort((a,b)=>s[a].total_chf-s[b].total_chf)[0],best=keys().sort((a,b)=>s[b].otif_pct-s[a].otif_pct)[0];
+ by('result').textContent='Niedrigste mittlere Kosten bei '+names[cheap]+' mit CHF '+cash(s[cheap].total_chf)+'. Höchstes Wochen-OTIF bei '+names[best]+' mit '+f(s[best].otif_pct,2)+' %. Der Vergleich gilt für das simulierte Szenario.';
+ by('forecast').hidden=key()!=='kurs';
+ if(key()==='kurs'){
+   by('fehler').innerHTML=src().quality.map(j=>row([j.h===0?'Laufende Woche':j.h+' Woche'+(j.h===1?'':'n')+' voraus',cash(j.n),f(j.wape_pct,2)+' %',f(j.bias_pct,2)+' %'])).join('');
+   by('result').textContent+=' Die Regel «Serviceziel» erreicht in '+src().target+' von 500 Jahren mindestens 95 % Wochen-OTIF.';
+ }
+ if(key()==='service'){
+   const [hit,zero,num]=src().servicecheck,delta=s.Mit_Puffer.total_chf-s.Service_vorher.total_chf;
+   by('result').textContent+=' Gegenüber «Service bisher» kostet die neue Regel im Mittel CHF '+cash(Math.abs(delta))+(delta>=0?' mehr':' weniger')+' pro Jahr. In '+hit+' von '+num+' Jahren erreicht sie mindestens 95 % Wochen-OTIF. In '+zero+' Jahren entsteht gar kein Rückstand.';
+ }
+}
+function stop(){clearInterval(handle);handle=null;by('go').textContent='▶︎ Start'}
+function play(){if(w===51)setWeek(0);by('go').textContent='Ⅱ Pause';handle=setInterval(()=>{setWeek(w+1);if(w===51)stop()},+by('speed').value)}
+function refresh(){stop();yr=+by('year').value;by('scenario').textContent=messages[key()];draw();compare()}
+by('mode').onchange=by('year').onchange=refresh;
+by('slider').oninput=e=>{stop();setWeek(e.target.value-1)};
+by('prev').onclick=()=>{stop();setWeek(w-1)};by('next').onclick=()=>{stop();setWeek(w+1)};
+by('go').onclick=()=>handle?stop():play();by('speed').onchange=()=>{if(handle){stop();play()}};
+by('score').onchange=compare;
+by('chart').onclick=e=>{stop();setWeek(Math.floor((e.clientX-e.currentTarget.getBoundingClientRect().left-layout.left)/layout.dx))};
+new ResizeObserver(draw).observe(by('chart'));refresh();
+</script></body></html>

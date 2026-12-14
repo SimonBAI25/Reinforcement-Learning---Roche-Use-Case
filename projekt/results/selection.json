@@ -1,0 +1,30 @@
+{
+  "SAP": {
+    "lot": 60
+  },
+  "SAP_s": 118.92434115426272,
+  "Forecast": {
+    "service": 0.95,
+    "gap": 40
+  },
+  "PPO": {
+    "name": "ppo_B_250_742",
+    "learning_rate": 0.001,
+    "steps": 364000,
+    "val_chf": 69493.4048130386
+  },
+  "candidates": [
+    {
+      "name": "ppo_A_250_742",
+      "learning_rate": 0.0003,
+      "steps": 416000,
+      "val_chf": 69787.302376198
+    },
+    {
+      "name": "ppo_B_250_742",
+      "learning_rate": 0.001,
+      "steps": 364000,
+      "val_chf": 69493.4048130386
+    }
+  ]
+}

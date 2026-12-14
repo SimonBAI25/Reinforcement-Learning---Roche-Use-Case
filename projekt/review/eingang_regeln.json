@@ -1,0 +1,9 @@
+{
+  "SAP": {
+    "lot": 50
+  },
+  "Forecast": {
+    "service": 0.95,
+    "gap": 50
+  }
+}

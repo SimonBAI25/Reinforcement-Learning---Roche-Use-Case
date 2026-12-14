@@ -1,0 +1,10 @@
+{
+  "Mittelwert": {
+    "service": 0.99,
+    "gap": 40
+  },
+  "Mit_Puffer": {
+    "service": 0.99,
+    "gap": 40
+  }
+}

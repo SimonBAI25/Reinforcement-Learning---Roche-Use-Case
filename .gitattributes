@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.zip binary
+*.mp4 binary
+*.gz binary
+*.png binary
+*.pdf binary
+*.docx binary
+*.csv text eol=lf linguist-generated=true
+*.svg linguist-generated=true
+projekt/Simulation.html linguist-generated=true -diff
+vortrag/Vortrag.html linguist-generated=true -diff

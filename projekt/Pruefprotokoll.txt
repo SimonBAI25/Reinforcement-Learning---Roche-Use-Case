@@ -1,0 +1,56 @@
+test_a2c_evaluation (test_actor_critic.TestFinal.test_a2c_evaluation) ... ok
+test_bias_can_cancel (test_actor_critic.TestFinal.test_bias_can_cancel) ... ok
+test_horizons (test_actor_critic.TestFinal.test_horizons) ... ok
+test_test_window_and_budget (test_actor_critic.TestFinal.test_test_window_and_budget) ... ok
+test_api (test_inventory.TestInventory.test_api) ... ok
+test_backlog_and_older_orders_first (test_inventory.TestInventory.test_backlog_and_older_orders_first) ... ok
+test_capacity_reservation (test_inventory.TestInventory.test_capacity_reservation) ... ok
+test_common_random_numbers (test_inventory.TestInventory.test_common_random_numbers) ... ok
+test_lead_and_no_overtaking (test_inventory.TestInventory.test_lead_and_no_overtaking) ... ok
+test_moments_and_forecast (test_inventory.TestInventory.test_moments_and_forecast) ... ok
+test_notice_four_decisions (test_inventory.TestInventory.test_notice_four_decisions) ... ok
+test_policies_and_visibility (test_inventory.TestInventory.test_policies_and_visibility) ... ok
+test_random_mass_budget (test_inventory.TestInventory.test_random_mass_budget) ... ok
+test_split (test_inventory.TestInventory.test_split) ... ok
+test_terminal_and_bad_action (test_inventory.TestInventory.test_terminal_and_bad_action) ... ok
+test_all_scenarios (test_review.ReviewTests.test_all_scenarios) ... ok
+test_calendar_quality (test_review.ReviewTests.test_calendar_quality) ... ok
+test_coupling (test_review.ReviewTests.test_coupling) ... ok
+test_early_warnings (test_review.ReviewTests.test_early_warnings) ... ok
+test_eight_weeks (test_review.ReviewTests.test_eight_weeks) ... ok
+test_fixed_print (test_review.ReviewTests.test_fixed_print) ... ok
+test_forecast_target (test_review.ReviewTests.test_forecast_target) ... ok
+test_new_split (test_review.ReviewTests.test_new_split) ... ok
+test_receipt_limit (test_review.ReviewTests.test_receipt_limit) ... ok
+test_release_quality (test_review.ReviewTests.test_release_quality) ... ok
+test_disjoint_seeds (test_servicecheck.ServiceCheckTests.test_disjoint_seeds) ... ok
+test_identical_measurement_window (test_servicecheck.ServiceCheckTests.test_identical_measurement_window) ... ok
+test_still_open_receipt_prevents_overtaking (test_servicecheck.ServiceCheckTests.test_still_open_receipt_prevents_overtaking) ... ok
+test_threshold_and_infeasibility (test_servicecheck.ServiceCheckTests.test_threshold_and_infeasibility) ... ok
+test_written_off_receipt_does_not_delay_order (test_servicecheck.ServiceCheckTests.test_written_off_receipt_does_not_delay_order) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.796s
+
+OK
+Warnwochen 334, mehr 210, gleich 124, weniger 0
+Zusatzmenge ab Stichtag 3780 von 3940 Tsd. Stück (95.94%)
+Signal minus ausgeblendetes Signal, CHF -1204.3019067433565 [-2671.12253735   140.66741119]
+          total_chf  otif_pct  fill_pct  backlog_weeks  mean_inventory  scrap_chf
+policy                                                                           
+SAP       81184.336    88.205    91.962           5.95          37.337   1888.191
+Forecast  74116.072    88.315    92.799           5.88          34.424   1774.086
+PPO       76250.845    88.201    92.592           5.92          35.456   1846.086
+Datenprüfung erfolgreich.
+basis 15600 Wochen, 1500 Jahreswerte geprüft
+eingang 15600 Wochen, 1500 Jahreswerte geprüft
+abrufe 15600 Wochen, 1500 Jahreswerte geprüft
+lieferzeit 15600 Wochen, 1500 Jahreswerte geprüft
+prognose 15600 Wochen, 1500 Jahreswerte geprüft
+druck 15600 Wochen, 1500 Jahreswerte geprüft
+stabil 15600 Wochen, 1500 Jahreswerte geprüft
+service 5200 Wochen, 500 Jahreswerte geprüft
+114400 Wochen insgesamt
+Sechs Trainingsprotokolle vollständig.
+Servicetest geprüft. 36 Varianten, 26000 Wochen, 3000 Jahreswerte einschliesslich der Kontrollauswahl.
+Abschlussprüfung erfolgreich. 4’500 Jahreswerte, 26’000 Wochen, sechs Modelle, Prognosen und gepaarte Intervalle.
