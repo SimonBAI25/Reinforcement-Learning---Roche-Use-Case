@@ -1,8 +1,10 @@
 # Management Summary zur Packmittelplanung
 
+[Alle Dokumente und Downloads](DOWNLOADS.md) · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/dokumentation/Management_Summary.docx)
+
 **Empfehlung.** Für ein bedrucktes Packmittel und einen Markt sollte die Disposition zuerst eine dynamische Prognoseregel mit der heutigen Bestellpraxis vergleichen. Ein lernender Agent kann im selben Rücktest Vorschläge liefern. Für eine automatische Bestellfreigabe reicht die Evidenz nicht aus.
 
-[Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm in 44 Sekunden](vortrag/Bestellprozess.mp4) · [Studienbericht](dokumentation/Studienbericht.pdf)
+[Prozessfilm in 44 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Studienbericht](dokumentation/Studienbericht.pdf)
 
 ## Welche Entscheidung heute schwerfällt
 

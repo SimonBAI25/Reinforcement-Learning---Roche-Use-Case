@@ -1,23 +1,26 @@
 # Packmittelplanung mit Reinforcement Learning
 
-**[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm ansehen](vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
+**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Teams-Paket herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.1.0.zip)
+
+**[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
 
 Wie viel bedrucktes Verpackungsmaterial soll die Disposition heute bestellen, wenn die Lieferung erst in drei bis fünf Wochen eintrifft und das Druckbild wechseln kann?
 
 In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenigsten. Die auf Verfügbarkeit ausgelegte Variante erfüllt mehr Bedarfswochen vollständig. PPO kostet gegenüber der festen Regel CHF 15’972 weniger, verursacht aber 6’657 zusätzliche Schachteln Ausschuss pro Jahr. Der Besteller nutzt unter anderem die Bedarfsplanung aus OMP. Der Prototyp trennt die Messung der Prognosegüte von der Wahl der Bestellmenge. Die Daten sind **vollständig synthetisch**. Der Anwendungsfall orientiert sich an der Packmittelplanung in Kaiseraugst. Die Referenzregel bildet keine reale SAP-Konfiguration ab. Dies ist ein unabhängiges Studienprojekt.
 
-[![Bestellen im Blindflug? Fiktives 3D-Lager](dokumentation/bilder/titel.png)](vortrag/Vortrag_8min.mp4)
+[![Bestellen im Blindflug? Fiktives 3D-Lager](dokumentation/bilder/titel.png)](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4)
 
 ## Abgabe
 
 | Für wen | Einstieg |
 |:--|:--|
-| Fachliche Beurteilung | [Studienbericht als PDF](dokumentation/Studienbericht.pdf) · [Word-Fassung](dokumentation/Studienbericht.docx) |
-| Entscheidung | [Management Summary](MANAGEMENT_SUMMARY.md) · [PDF](dokumentation/Management_Summary.pdf) · [Word](dokumentation/Management_Summary.docx) |
-| Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
-| Video | [Achtminütige Bildspur mit zwei Lageranimationen](vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
-| Präsentation | [14 Folien und sechs Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](vortrag/Vortrag.html) · [Bedienung](vortrag/) |
-| Interaktiver Vergleich | [Offline-Simulation](projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
+| Fachliche Beurteilung | [Studienbericht als PDF](dokumentation/Studienbericht.pdf) · [Word-Fassung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/dokumentation/Studienbericht.docx) |
+| Entscheidung | [Management Summary](MANAGEMENT_SUMMARY.md) · [PDF](dokumentation/Management_Summary.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/dokumentation/Management_Summary.docx) |
+| Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
+| Video | [Achtminütige Bildspur mit zwei Lageranimationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
+| Teams-Aufnahme | [Skript mit Zeitmarken und Anleitung](vortrag/Sprechskript.md) · [PDF](vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) |
+| Präsentation | [14 Folien und sechs Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Interaktiver Vergleich | [Offline-Simulation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
 | Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [3D-Szenen](medien/) |
 
 GitHub zeigt PDFs direkt an. Für die beiden HTML-Dateien die Datei herunterladen und im Browser öffnen. Beide enthalten ihre Daten und funktionieren offline.
@@ -25,7 +28,7 @@ GitHub zeigt PDFs direkt an. Für die beiden HTML-Dateien die Datei herunterlade
 ## In zwei Minuten ausprobieren
 
 1. [Repository herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/heads/main.zip) und entpacken oder den Git-Befehl unten verwenden.
-2. [Simulation](projekt/Simulation.html) lokal im Browser öffnen. Die HTML-Datei enthält alle Daten. Im Abschnitt «Wie bewertet der Critic diese Woche?» die erste Bestellung aus dem Vortrag nachrechnen. In «Abgabe · PPO und A2C» mit **Start** durch ein Jahr gehen. Die Tabelle unten vergleicht 500 Jahre. Die Animation zeigt die ersten 100 davon.
+2. [Simulation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/projekt/Simulation.html) lokal im Browser öffnen. Die HTML-Datei enthält alle Daten. Im Abschnitt «Wie bewertet der Critic diese Woche?» die erste Bestellung aus dem Vortrag nachrechnen. In «Abgabe · PPO und A2C» mit **Start** durch ein Jahr gehen. Die Tabelle unten vergleicht 500 Jahre. Die Animation zeigt die ersten 100 davon.
 3. Für den Druckwechsel «Platz bei Wareneingang», Testjahr 50 und Woche 33 wählen. Die Spalte «Ausschuss» zeigt, wie viel die verschiedenen Regeln am Stichtag abschreiben. Das Beispiel stammt aus dem früheren Stresstest.
 
 ## Was der Algorithmus lernt

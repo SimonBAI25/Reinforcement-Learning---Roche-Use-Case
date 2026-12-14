@@ -1,5 +1,7 @@
 # Von der Vorlesung zur Bestellentscheidung
 
+[Alle Dokumente und Downloads](../DOWNLOADS.md)
+
 Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgestellten FHNW-Vorlesungen. Die [Folien](../vortrag/Folien.pdf) und der [Studienbericht](Studienbericht.pdf) verwenden dieselbe Beispielwoche wie die [Offline-Simulation](../projekt/Simulation.html). Die Kursunterlagen selbst werden nicht veröffentlicht.
 
 | Woche und PDF-Seiten | Theorie | Umsetzung oder Vergleich | Folien |

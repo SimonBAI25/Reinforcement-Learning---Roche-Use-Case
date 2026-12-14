@@ -1,8 +1,12 @@
 # Vortrag und Wiedergabe
 
-- [Bestellen im Blindflug?](Vortrag_8min.mp4) ist die vollständige stumme Bildspur zur eigenen Moderation in Teams. Sie dauert genau acht Minuten, in Full HD mit 24 Bildern pro Sekunde.
-- [Bestellprozess](Bestellprozess.mp4) erklärt den Ist-Prozess in 44 Sekunden und zeigt den möglichen Beitrag von RL. Der Film kann separat abgespielt werden. Seine Laufzeit kommt nicht zu den acht Minuten hinzu.
-- [Vortrag.html](Vortrag.html) enthält beide 3D-Lagerfilme, ein fiktives Bild des Bestellers und die zeitgesteuerten Einblendungen. Herunterladen und in einem aktuellen Browser mit H.264-Unterstützung öffnen.
+**[Teams-Paket mit Film und Dokumenten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Alle Projektdateien](../DOWNLOADS.md)
+
+Das [Sprechskript](Sprechskript.md) enthält die Anleitung zur Teams-Aufnahme, den Text für alle 14 Hauptfolien und Antworten auf Rückfragen. Für die Aufnahme die [PDF-Fassung](Sprechskript.pdf) auf einem zweiten Gerät öffnen oder die [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) anpassen.
+
+- [Bestellen im Blindflug?](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) ist die vollständige stumme Bildspur zur eigenen Moderation in Teams. Sie dauert genau acht Minuten, in Full HD mit 24 Bildern pro Sekunde.
+- [Bestellprozess](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) erklärt den Ist-Prozess in 44 Sekunden und zeigt den möglichen Beitrag von RL. Der Film kann separat abgespielt werden. Seine Laufzeit kommt nicht zu den acht Minuten hinzu.
+- [Vortrag.html](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) enthält beide 3D-Lagerfilme, ein fiktives Bild des Bestellers und die zeitgesteuerten Einblendungen. Herunterladen und in einem aktuellen Browser mit H.264-Unterstützung öffnen.
 - [Folien.pdf](Folien.pdf) enthält die 14 Hauptfolien und sechs Anhangseiten. Die Filme erscheinen als Standbilder.
 
 ## Tastatur

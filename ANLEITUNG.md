@@ -1,5 +1,7 @@
 # Technische Prüfung vor einer Änderung
 
+[Alle Dokumente und Downloads](DOWNLOADS.md)
+
 Die Referenzwerte stehen unter `projekt/vergleich`. Für Änderungen einen eigenen Branch verwenden. Die Tests laufen mit `python pruefen.py` im Stammverzeichnis. Der Befehl trainiert kein neues Modell.
 
 Bei geänderter Simulationslogik sind die betroffenen Versuche mit den dokumentierten Seeds neu zu berechnen. Parameter ausschliesslich anhand der Validierung festlegen. Für neue Fragestellungen weitere Testjahre reservieren und die frühere Stichprobe als explorativ kennzeichnen. Modellstart und Szenario-Seed sind verschiedene Grössen.

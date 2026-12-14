@@ -1,8 +1,14 @@
 # Fiktives Packmittellager
 
-Der [Prozessfilm](../vortrag/Bestellprozess.mp4) zeigt den Weg vom Plan bis zur Bestellentscheidung. Die beiden 3D-Szenen im [Vortrag](../vortrag/Vortrag.html) zeigen einen autonomen Transporter und eine Rollenbahn mit zwei Druckversionen. Die Lagergasse, die Fahrzeuge und die Kennzeichnungen sind illustrativ. Das KI-generierte Bild des Bestellers stellt keine reale Person aus dem Unternehmen dar. Es ist kein Bildschirmfoto von OMP.
+Der [Prozessfilm](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) zeigt den Weg vom Plan bis zur Bestellentscheidung. Die beiden 3D-Szenen im [Vortrag](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) zeigen einen autonomen Transporter und eine Rollenbahn mit zwei Druckversionen. Die Lagergasse, die Fahrzeuge und die Kennzeichnungen sind illustrativ. Das KI-generierte Bild des Bestellers stellt keine reale Person aus dem Unternehmen dar. Es ist kein Bildschirmfoto von OMP.
 
 Die Lageraufnahmen verwenden eigens definierte dreidimensionale Geometrie, eine bewegliche Kamera, materialspezifische Schattierung und Tiefenschärfe. Die Animation rendert 24 eigenständige Bilder pro Sekunde. Das quadratische Ausgangsmaterial wird für die rechte Hälfte des 16:9-Vortrags zugeschnitten. Das animierte HTML enthält die beiden Dateien bereits.
+
+## Einzeldateien
+
+[Lagerfahrt · 13 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/medien/Lagerfahrt.mp4) · [Druckwechsel · 11 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/medien/Druckwechsel.mp4) · [Besteller · PNG](Besteller.png) · [Alle Downloads](../DOWNLOADS.md)
+
+Beide MP4-Dateien zeigen den vollständigen quadratischen Bildausschnitt mit 1’080 × 1’080 Pixeln und 24 Bildern pro Sekunde.
 
 ## Lagersequenzen erneut rendern
 
