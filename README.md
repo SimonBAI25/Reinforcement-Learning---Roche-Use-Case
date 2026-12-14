@@ -4,6 +4,20 @@ Wie viel bedrucktes Verpackungsmaterial soll die Disposition heute bestellen, we
 
 In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenigsten. Die auf Verfügbarkeit ausgelegte Variante erfüllt mehr Bedarfswochen vollständig. PPO und A2C liefern eine lernende Vergleichsbasis. Die Daten sind **vollständig synthetisch**. Der Anwendungsfall orientiert sich an der Packmittelplanung in Kaiseraugst. Die Referenzregel bildet keine reale SAP-Konfiguration ab. Dies ist ein unabhängiges Studienprojekt.
 
+[![Bestellen im Blindflug? Fiktives 3D-Lager](dokumentation/bilder/titel.png)](vortrag/Vortrag_8min.mp4)
+
+## Abgabe
+
+| Für wen | Einstieg |
+|:--|:--|
+| Fachliche Beurteilung | [Studienbericht als PDF](dokumentation/Studienbericht.pdf) · [Word-Fassung](dokumentation/Studienbericht.docx) |
+| Video | [Achtminütige Bildspur mit zwei Lageranimationen](vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
+| Präsentation | [14 Folien und vier Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Interaktiver Vergleich | [Offline-Simulation](projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
+| Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [Blender-Szenen](medien/) |
+
+GitHub zeigt PDFs direkt an. Für die beiden HTML-Dateien die Datei herunterladen und im Browser öffnen. Beide enthalten ihre Daten und funktionieren offline.
+
 ## In zwei Minuten ausprobieren
 
 1. [Repository herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/heads/main.zip) und entpacken oder den Git-Befehl unten verwenden.
@@ -25,6 +39,15 @@ Die Lagergrenze greift bei Anlieferung. Je Jahr vergehen zwölf Vorlaufwochen, d
 Wochen-OTIF bezeichnet den mittleren Anteil vollständig und sofort gedeckter Bedarfswochen. Der Kostenvorsprung der Prognoseregel gegenüber PPO beträgt CHF 486. Das gepaarte 95-%-Intervall reicht von −249 bis +1’228 CHF für PPO abzüglich Prognoseregel. Ein Kostenvorteil von RL ist damit in diesem Versuch nicht belegt.
 
 [Alle Modellstarts](projekt/vergleich/ergebnis.csv) · [Gepaarte Differenzen](projekt/vergleich/differenzen.csv) · [Prognosequalität](projekt/vergleich/prognose.csv) · [Prüfprotokoll](projekt/Pruefprotokoll.txt)
+
+<details>
+<summary>Wie entsteht Ausschuss bei einem Druckwechsel?</summary>
+
+![Bestand vor dem Druckwechsel im ausgewählten Testjahr](dokumentation/bilder/wechsel.png)
+
+Dieses Beispiel illustriert den Zielkonflikt. Beim Wechsel vermeidet die Prognoseregel die Entsorgung, hat aber 751 Stück Rückstand. PPO verschrottet 9’249 Stück und die statische Regel 39’249 Stück. Schon die vorherigen Lieferungen unterscheiden sich. Eine einzelne Woche belegt keinen allgemeinen Vorteil des Lernverfahrens.
+
+</details>
 
 ## Installation und Prüfung
 

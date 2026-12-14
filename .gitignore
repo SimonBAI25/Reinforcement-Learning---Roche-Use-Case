@@ -21,3 +21,6 @@ privat/
 **/*.xlsx
 !projekt/vorlagen/wochen.csv
 !projekt/vorlagen/lieferungen.csv
+medien/blend/
+medien/shot*/
+medien/Lager*.mp4
