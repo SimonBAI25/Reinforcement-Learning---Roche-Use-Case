@@ -58,11 +58,12 @@ python -m unittest -v
 python audit.py
 python audit_review.py
 python audit_service.py
+python audit_final.py
 ```
 
 Windows PowerShell verwendet `./.venv/Scripts/Activate.ps1` für die Aktivierung. Unter macOS kann PyTorch direkt über die requirements-Datei installiert werden.
 
-30 Tests prüfen u. a. Gymnasium und Stable-Baselines3, die Massenbilanz, überholungsfreie und achtwöchige Lieferungen, den Lieferantenpuffer, den Versionswechsel, die Qualität von Eingabedaten und die Trennung der Stichproben. Die vier Prüfprogramme kontrollieren Wochen- und Jahresdateien sowie die Auswahl der Serviceregel. Weitere 400 Testjahre je Szenario liegen als Jahreswerte vor. Die Wochen können mit den mitgelieferten Modellen reproduziert werden.
+34 Tests prüfen unter anderem Gymnasium und Stable-Baselines3, die Massenbilanz, überholungsfreie und achtwöchige Lieferungen, den Lieferantenpuffer, den Versionswechsel, die Qualität von Eingabedaten und die Trennung der Stichproben. Die vier Prüfprogramme kontrollieren Wochen- und Jahresdateien sowie die Auswahl der Serviceregel. Weitere 400 Testjahre je Szenario liegen als Jahreswerte vor. Die Wochen können mit den mitgelieferten Modellen reproduziert werden.
 
 ## Reproduktion mit gespeicherten Modellen
 
@@ -76,6 +77,7 @@ python audit_review.py
 python audit_service.py
 python actor_critic.py --reuse
 python audit_final.py
+python lernbeispiel.py
 python dashboard.py
 ```
 
@@ -83,7 +85,7 @@ python dashboard.py
 
 ## Vollständiges Training
 
-Die vier ursprünglichen Läufe sowie fünf neue Läufe sind in `models/` und `results/` gespeichert. Die Schulung der ursprünglichen PPO-Modelle ist in `Erstlauf.md` erläutert. Die Auswahl der Trainingsstarts für das Review ist fixiert. Seed 742 ist Referenz, 194 und 2026 dienen der Streuungsprüfung. Jeder Lauf enthält 10’000 synthetische Trainingsjahre. Die verschiedenen Starts nutzen dieselben Trainingspfade. Die 90’000 Episoden über alle neun Modelle sind keine 90’000 voneinander unabhängigen Jahre.
+Die neun PPO- und drei A2C-Läufe sind in `models/` und `results/` gespeichert. Die ursprünglichen PPO-Modelle sind im [Erstlauf](../dokumentation/archiv/Erstlauf.md) erläutert. Die Auswahl der Trainingsstarts für das Review ist fixiert. Seed 742 ist Referenz, 194 und 2026 dienen der Streuungsprüfung. Jeder Lauf enthält 10’000 synthetische Trainingsjahre. Die verschiedenen Starts nutzen dieselben Trainingspfade. Über alle zwölf Läufe ergeben sich 120’000 Episoden auf denselben 10’000 synthetischen Jahresszenarien.
 
 ```bash
 python train.py
@@ -105,6 +107,7 @@ python audit_review.py
 python audit_service.py
 python actor_critic.py
 python audit_final.py
+python lernbeispiel.py
 python dashboard.py
 ```
 
