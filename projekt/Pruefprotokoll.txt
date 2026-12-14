@@ -13,6 +13,10 @@ test_policies_and_visibility (test_inventory.TestInventory.test_policies_and_vis
 test_random_mass_budget (test_inventory.TestInventory.test_random_mass_budget) ... ok
 test_split (test_inventory.TestInventory.test_split) ... ok
 test_terminal_and_bad_action (test_inventory.TestInventory.test_terminal_and_bad_action) ... ok
+test_actor_critic (test_lernbeispiel.TestLernbeispiel.test_actor_critic) ... ok
+test_forecast_alignment (test_lernbeispiel.TestLernbeispiel.test_forecast_alignment) ... ok
+test_replay (test_lernbeispiel.TestLernbeispiel.test_replay) ... ok
+test_tradeoffs (test_lernbeispiel.TestLernbeispiel.test_tradeoffs) ... ok
 test_all_scenarios (test_review.ReviewTests.test_all_scenarios) ... ok
 test_calendar_quality (test_review.ReviewTests.test_calendar_quality) ... ok
 test_coupling (test_review.ReviewTests.test_coupling) ... ok
@@ -30,7 +34,7 @@ test_threshold_and_infeasibility (test_servicecheck.ServiceCheckTests.test_thres
 test_written_off_receipt_does_not_delay_order (test_servicecheck.ServiceCheckTests.test_written_off_receipt_does_not_delay_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 4.796s
+Ran 34 tests in 13.548s
 
 OK
 Warnwochen 334, mehr 210, gleich 124, weniger 0

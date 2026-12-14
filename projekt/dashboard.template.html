@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Packmittel in Kaiseraugst · Simulation und Modellprüfung</title>
 <style>
-:root{--ink:#122d45;--sub:#4c6679;--teal:#007565;--edge:#d9e4e9;--paper:#fff;--accent:#b44321;--blue:#315bc1;--soft:#eef4f7}
+:root{--ink:#06294e;--sub:#4c6679;--teal:#005bb8;--edge:#d9e4e9;--paper:#fff;--accent:#b44321;--blue:#315bc1;--soft:#eef4f7}
 *{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font:16px/1.48 "Open Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{width:min(1210px,94%);margin:auto}.bar{background:#102d45;color:white}.bar>.wrap,.line,.links,.options,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.bar>.wrap,.line{justify-content:space-between}
-.bar>.wrap{padding:15px 0}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.02em;font-weight:650}.brand span{font-size:13px;font-weight:400;color:#c4dbe7}.sign{display:inline-flex;align-items:end;gap:3px;transform:skew(-12deg)}.sign i{width:6px;background:#89e2c7;display:block;height:19px}.sign i:first-child{height:12px}.sign i:last-child{height:26px}
+.wrap{width:min(1210px,94%);margin:auto}.bar{background:#00356c;color:white}.bar>.wrap,.line,.links,.options,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.bar>.wrap,.line{justify-content:space-between}
+.bar>.wrap{padding:15px 0}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.02em;font-weight:650}.brand span{font-size:13px;font-weight:400;color:#c4dbe7}.sign{display:inline-flex;align-items:end;gap:3px;transform:skew(-12deg)}.sign i{width:6px;background:#badeff;display:block;height:19px}.sign i:first-child{height:12px}.sign i:last-child{height:26px}
 a{color:#2350a1}button,a.btn,select{font:inherit;border-radius:7px;padding:10px 14px;background:white;color:var(--ink);border:1px solid #c0d2dd;cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}
-a.btn{border-color:#69849b;background:transparent;color:white}a.main{background:#a9efdc;color:#0c3740;border-color:#a9efdc}
+a.btn{border-color:#69849b;background:transparent;color:white}a.main{background:#c6e9ff;color:#0c3740;border-color:#c6e9ff}
 .links{gap:9px}button:hover,select:hover{background-color:#f0f5fa}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dd812b;outline-offset:3px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.045em;line-height:1.24}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}p{color:var(--sub)}
 .intro{padding:26px 0 19px}.intro p{margin-top:5px}.tag{display:inline-block;padding:5px 10px;font-size:12px;font-weight:600;border-radius:20px;background:#fff1d7;color:#874209}
@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <p class="note" id="scenario"></p>
 <div class="line"><h2>Nettobestand <span class="small"> &nbsp;·&nbsp; Tsd. Stück</span></h2><div class="legend" id="legend"></div></div>
 <svg class="chart" id="chart" role="img" aria-label="Bestände zum Ende jeder Woche nach Verbrauch und Verschrottung. Die Bedarfssäulen zeigen die gemeinsame Nachfrage."></svg>
-<div class="controls"><button id="go" class="play" type="button">▶︎ Start</button><button type="button" class="step" id="prev" aria-label="Vorherige Woche">‹</button><output id="week" for="slider"></output><button class="step" type="button" id="next" aria-label="Nächste Woche">›</button><input id="slider" aria-label="Simulationswoche" type="range" min="1" max="52" value="28"><select id="speed" aria-label="Abspieltempo"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="300">2×</option></select></div>
+<div class="controls"><button id="go" class="play" type="button">▶︎ Start</button><button type="button" class="step" id="prev" aria-label="Vorherige Woche">‹</button><output id="week" for="slider"></output><button class="step" type="button" id="next" aria-label="Nächste Woche">›</button><input id="slider" aria-label="Simulationswoche" type="range" min="1" max="52" value="1"><select id="speed" aria-label="Abspieltempo"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="300">2×</option></select></div>
 <div class="line week"><strong id="headline"></strong><small id="weekinfo"></small></div>
 <div class="table"><table><thead><tr><th>Verfahren</th><th>Eingang</th><th>Bestellwunsch</th><th>Bestellt</th><th>Fällig</th><th>Ausschuss</th><th>Saldo</th><th>CHF / Woche</th><th>CHF bisher</th></tr></thead><tbody id="detail"></tbody></table></div>
 <p id="detailnote" class="hint"></p>
@@ -51,6 +51,15 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <p class="note">Die Balken zeigen die Wahrscheinlichkeiten des trainierten Netzes für alle sieben Aktionen vor einer möglichen Kürzung. Im Test wird stets die wahrscheinlichste Aktion gewählt. Mengen in Tsd. Stück.</p>
 <div id="act" class="actiongrid" aria-label="Wahrscheinlichkeiten der sieben PPO-Aktionen"></div>
 <p class="hint" id="impact"></p><p class="footnote">Der Wochen-Reward entspricht den negativen Kosten in Tsd. CHF. Die heutige Bestellung beeinflusst den Lagerbestand erst bei ihrer Ankunft. Die Wahrscheinlichkeiten beschreiben die Entscheidung des Modells. Sie sagen nichts über die Zuverlässigkeit der Lieferung aus.</p>
+<div id="theory" style="margin-top:20px;border-top:1px solid #cdddea;padding-top:18px">
+<div class="line"><h3>Wie bewertet der Critic diese Woche?</h3><button type="button" id="resetex">Beispiel aus dem Vortrag</button></div>
+<p id="state" class="note"></p><p id="valueexample" class="hint" style="font-variant-numeric:tabular-nums;overflow-wrap:anywhere"></p>
+<p class="footnote" id="deltaex"></p>
+<details style="margin-top:12px"><summary style="cursor:pointer;color:#0057b5;font-weight:600">Von der Vorlesung zum Lager</summary>
+<p class="footnote">Wochen 3 und 10. Der Agent beobachtet Bestand, Zuläufe, Prognosen und Druckwechsel. Die Bestellung verändert erst spätere Bestände. Gymnasium liefert nach jedem Schritt die neue Beobachtung und den Reward.</p>
+<p class="footnote">Wochen 4, 9 und 11. Das Netz schätzt Wahrscheinlichkeiten für sieben Bestellmengen. Im Training zieht der Actor Aktionen. Im Test gilt die häufigste Aktion der Verteilung. Der Informationsstand bleibt derselbe wie zum Bestellzeitpunkt.</p>
+<p class="footnote">Wochen 6, 7 und 12. Der TD-Fehler verbindet die aktuelle Belohnung mit dem abgezinsten Folgewert. Im Training gewichtet GAE mehrere solcher Fehler mit γ = 0.99 und λ = 0.95. Die Testsimulation zeigt nur den einzelnen TD-Fehler. Alle Modellgewichte bleiben fest.</p>
+</details></div>
 </section>
 <section class="panel"><div class="line"><div><div class="kicker">500 Testjahre · nach 12 Wochen Vorlauf</div><h2>Jahresvergleich im gewählten Szenario</h2></div><label class="small">Kennzahl &nbsp;<select id="score"><option value="total_chf">Mittlere Jahreskosten</option><option value="p95_chf">95. Kostenperzentil</option><option value="otif_pct">Vollständig bediente Wochen</option><option value="complete_year_pct">Jahre ohne Rückstand</option></select></label></div>
 <div class="table"><table><thead><tr><th>Verfahren</th><th id="scoreunit">Kosten in CHF</th><th>OTIF</th><th>Füllrate</th><th>Rückstandswochen</th><th>Ø Bestand in Tsd.</th><th>Ausschuss in CHF</th></tr></thead><tbody id="summary"></tbody></table></div>
@@ -66,11 +75,11 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <article><h3>Wofür steht die SAP-Regel?</h3><p>Sie fordert unter dem Bestellpunkt ein festes Los an. Die Prognoseregel passt Schwelle und Zielmenge an die erwartete Nachfrage an. Beide Regeln wurden auf der Validierung eingestellt. Die tatsächliche lokale SAP-Konfiguration ist unbekannt.</p></article>
 <article><h3>Was müsste Roche prüfen?</h3><p>Je Material und Länderfassung braucht es ursprüngliche Planstände, Sollbedarf, tatsächliche Freigaben, Druckversionen, Lagergrenzen und Kosten. Die Fehlschätzungen und Lieferzeiten in den Stresstests sind bewusst gesetzte Annahmen. Der Prüfbericht enthält die Quellen und das Vorgehen für einen historischen Vergleich.</p></article>
 </div></section>
-<div class="fine">Studienprojekt · Abschlussvergleich 3.0 · Ein einzelnes Sekundärpackmittel · Keine operative Bestellfreigabe</div>
+<div class="fine">Studienprojekt · Abschlussvergleich 4.0 · Ein einzelnes Sekundärpackmittel · Keine operative Bestellfreigabe</div>
 </main>
 <script>
 const data=__PAYLOAD__;
-const by=id=>document.getElementById(id), colors={A2C:'#934892',Service_neu:'#ae4317',SAP:'#617187',Forecast:'#00806b',PPO:'#3159ce',Service:'#96449b',Service_vorher:'#96449b',Mit_Puffer:'#b34419'},names={A2C:'A2C',Service_neu:'Serviceziel',SAP:'SAP-Regel',Forecast:'Forecast',PPO:'PPO',Service:'Servicevariante',Service_vorher:'Service bisher',Mit_Puffer:'Service neu'};
+const by=id=>document.getElementById(id), colors={A2C:'#934892',Service_neu:'#ae4317',SAP:'#617187',Forecast:'#00806b',PPO:'#0066cc',Service:'#96449b',Service_vorher:'#96449b',Mit_Puffer:'#b34419'},names={A2C:'A2C',Service_neu:'Serviceziel',SAP:'SAP-Regel',Forecast:'Forecast',PPO:'PPO',Service:'Servicevariante',Service_vorher:'Service bisher',Mit_Puffer:'Service neu'};
 const f=(v,d=1)=>Number(v).toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d}), cash=v=>f(v,0),week=v=>'W '+String(v).padStart(2,'0');
 const messages={
 kurs:'Abschlussvergleich auf 500 neuen Testjahren mit Lagergrenze am Wareneingang. PPO und A2C lernen mit denselben simulierten Bestelljahren. Die Regel «Serviceziel» plant mehr Reserve ein. Die Ergebniswerte entsprechen dem Abschlussbericht.',
@@ -83,7 +92,7 @@ prognose:'Alle Prognosen liegen 20 % unter ihrem ursprünglichen Wert. Die tats�
 druck:'Vor der Ankündigung bestellte Mengen mit Fälligkeit ab dem Stichtag tragen die alte Version. Bei Ankündigung werden diese Mengen abgeschrieben und aus den offenen Lieferungen entfernt.',
 stabil:'Der Bedarf bleibt unverändert. Während des gesamten Jahres gibt es keine Vorgabe für ein neues Druckbild.'};
 const key=()=>by('mode').value, src=()=>data[key()], keys=()=>['SAP','Forecast','PPO','A2C','Service_neu','Service','Service_vorher','Mit_Puffer'].filter(k=>k in src().p);
-let w=27,yr=4,handle=null,layout;
+let w=0,yr=0,handle=null,layout;
 
 if(location.protocol==='file:')by('downloads').style.display='none';
 for(let i=0;i<100;i++) by('year').add(new Option(String(i+1).padStart(2,'0')+' / 100',i));
@@ -91,8 +100,17 @@ by('year').value=yr;
 const chip=(col,s)=>'<span><i class="swatch" style="background:'+col+'"></i>'+s+'</span>';
 const row=(a)=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 by('act').innerHTML=Array.from({length:7},(_,i)=>'<div class="actionitem"><strong></strong><div class="mast"><span></span></div><div class="lot">'+(i*10)+'</div></div>').join('');
+by('resetex').onclick=()=>{by('mode').value='kurs';by('year').value='0';w=0;refresh()};
 function showPolicy(){
  const p=src().prob[yr][w],r=src().p.PPO[yr][w],chosen=r[3]/10;
+ by('theory').hidden=key()!=='kurs';
+ if(key()==='kurs'){
+  const [net,inbound,four,v,next,delta]=src().theory[yr][w];
+  const plan=src().d[yr][w][1];
+  by('state').textContent='Woche '+(w+1)+' vor Verbrauch, in Tsd. Stück. Netto '+f(net,2)+', offene Lieferungen '+f(inbound,2)+', Forecast für diese Woche '+f(plan,2)+', für Woche '+(w+5)+' '+f(four,2)+'.';
+  by('valueexample').textContent='TD-Fehler δ = '+f(-r[6]/10000,4)+' + 0.99 × ('+f(next,4)+') − ('+f(v,4)+') ≈ '+(delta>0?'+':'')+f(delta,4);
+  by('deltaex').textContent='Der Schritt fällt gegenüber der bisherigen Wertschätzung '+(delta>0?'besser':delta<0?'schlechter':'gleich gut')+' aus. Der Trainings-Reward ist der oben gezeigte Umgebungs-Reward geteilt durch zehn. Die Werte V beziehen sich auf diese Trainingsskala. Ein einzelner Schritt belegt keine optimale Bestellung.'+(w===51?' Der Jahreswechsel ist ein Zeitlimit. Der Critic bewertet den Folgezustand vor dem Neustart.':'');
+ }
  by('agentLabel').textContent='PPO · Woche '+(w+1)+' · Testjahr '+(yr+1);
  by('agentReward').textContent='Reward  '+f(-r[6]/1000,3);
  Array.from(by('act').children).forEach((it,i)=>{

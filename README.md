@@ -1,8 +1,10 @@
 # Packmittelplanung mit Reinforcement Learning
 
+**[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm ansehen](vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
+
 Wie viel bedrucktes Verpackungsmaterial soll die Disposition heute bestellen, wenn die Lieferung erst in drei bis fünf Wochen eintrifft und das Druckbild wechseln kann?
 
-In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenigsten. Die auf Verfügbarkeit ausgelegte Variante erfüllt mehr Bedarfswochen vollständig. PPO und A2C liefern eine lernende Vergleichsbasis. Die Daten sind **vollständig synthetisch**. Der Anwendungsfall orientiert sich an der Packmittelplanung in Kaiseraugst. Die Referenzregel bildet keine reale SAP-Konfiguration ab. Dies ist ein unabhängiges Studienprojekt.
+In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenigsten. Die auf Verfügbarkeit ausgelegte Variante erfüllt mehr Bedarfswochen vollständig. PPO kostet gegenüber der festen Regel CHF 15’972 weniger, verursacht aber 6’657 zusätzliche Schachteln Ausschuss pro Jahr. Der Besteller nutzt unter anderem die Bedarfsplanung aus OMP. Der Prototyp trennt die Messung der Prognosegüte von der Wahl der Bestellmenge. Die Daten sind **vollständig synthetisch**. Der Anwendungsfall orientiert sich an der Packmittelplanung in Kaiseraugst. Die Referenzregel bildet keine reale SAP-Konfiguration ab. Dies ist ein unabhängiges Studienprojekt.
 
 [![Bestellen im Blindflug? Fiktives 3D-Lager](dokumentation/bilder/titel.png)](vortrag/Vortrag_8min.mp4)
 
@@ -11,18 +13,24 @@ In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenig
 | Für wen | Einstieg |
 |:--|:--|
 | Fachliche Beurteilung | [Studienbericht als PDF](dokumentation/Studienbericht.pdf) · [Word-Fassung](dokumentation/Studienbericht.docx) |
+| Entscheidung | [Management Summary](MANAGEMENT_SUMMARY.md) · [PDF](dokumentation/Management_Summary.pdf) · [Word](dokumentation/Management_Summary.docx) |
+| Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
 | Video | [Achtminütige Bildspur mit zwei Lageranimationen](vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
-| Präsentation | [14 Folien und vier Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Präsentation | [14 Folien und sechs Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](vortrag/Vortrag.html) · [Bedienung](vortrag/) |
 | Interaktiver Vergleich | [Offline-Simulation](projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
-| Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [Blender-Szenen](medien/) |
+| Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [3D-Szenen](medien/) |
 
 GitHub zeigt PDFs direkt an. Für die beiden HTML-Dateien die Datei herunterladen und im Browser öffnen. Beide enthalten ihre Daten und funktionieren offline.
 
 ## In zwei Minuten ausprobieren
 
 1. [Repository herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/heads/main.zip) und entpacken oder den Git-Befehl unten verwenden.
-2. [Simulation](projekt/Simulation.html) lokal im Browser öffnen. Die HTML-Datei enthält alle Daten. In «Abgabe · PPO und A2C» mit **Start** durch ein Jahr gehen. Die Tabelle unten vergleicht 500 Jahre. Die Animation zeigt die ersten 100 davon.
+2. [Simulation](projekt/Simulation.html) lokal im Browser öffnen. Die HTML-Datei enthält alle Daten. Im Abschnitt «Wie bewertet der Critic diese Woche?» die erste Bestellung aus dem Vortrag nachrechnen. In «Abgabe · PPO und A2C» mit **Start** durch ein Jahr gehen. Die Tabelle unten vergleicht 500 Jahre. Die Animation zeigt die ersten 100 davon.
 3. Für den Druckwechsel «Platz bei Wareneingang», Testjahr 50 und Woche 33 wählen. Die Spalte «Ausschuss» zeigt, wie viel die verschiedenen Regeln am Stichtag abschreiben. Das Beispiel stammt aus dem früheren Stresstest.
+
+## Was der Algorithmus lernt
+
+Die Prognose ist eine Eingabe. WAPE und Bias beschreiben, wie gross und in welche Richtung die Planwerte vom Bedarf abweichen. Der Agent lernt aus Bestell-, Lager-, Rückstands- und Ausschusskosten. Das [Lernbeispiel](projekt/lernbeispiel.py) liest die Aktionswahrscheinlichkeiten und Wertschätzungen aus dem eingefrorenen PPO-Netz aus. Die [erste Testwoche](projekt/vergleich/lernbeispiel.csv) ist auf Seite 5 des Berichts und in den Folien 5 und 6 erläutert.
 
 ## Ergebnis des Abschlussvergleichs
 
@@ -38,7 +46,7 @@ Die Lagergrenze greift bei Anlieferung. Je Jahr vergehen zwölf Vorlaufwochen, d
 
 Wochen-OTIF bezeichnet den mittleren Anteil vollständig und sofort gedeckter Bedarfswochen. Der Kostenvorsprung der Prognoseregel gegenüber PPO beträgt CHF 486. Das gepaarte 95-%-Intervall reicht von −249 bis +1’228 CHF für PPO abzüglich Prognoseregel. Ein Kostenvorteil von RL ist damit in diesem Versuch nicht belegt.
 
-[Alle Modellstarts](projekt/vergleich/ergebnis.csv) · [Gepaarte Differenzen](projekt/vergleich/differenzen.csv) · [Prognosequalität](projekt/vergleich/prognose.csv) · [Prüfprotokoll](projekt/Pruefprotokoll.txt)
+[Kosten und Ausschuss](projekt/vergleich/kosten_und_ausschuss.csv) · [Alle Modellstarts](projekt/vergleich/ergebnis.csv) · [Gepaarte Differenzen](projekt/vergleich/differenzen.csv) · [Prognosequalität](projekt/vergleich/prognose.csv) · [Prüfprotokoll](projekt/Pruefprotokoll.txt)
 
 <details>
 <summary>Wie entsteht Ausschuss bei einem Druckwechsel?</summary>
@@ -77,10 +85,11 @@ Unter Windows PowerShell aktiviert `.\.venv\Scripts\Activate.ps1` die Umgebung. 
 | Wie reproduziere ich die Rechnungen? | [Anleitung und Versuchsplan](projekt/README.md) |
 | Was wäre für einen Praxistest nötig? | [Lokale Datenprüfung](projekt/datencheck.py) · [Leere Datenvorlagen](projekt/vorlagen/) |
 
-Für die erneute Auswertung reichen nach der Installation zwei Befehle im Ordner `projekt`.
+Für die erneute Auswertung reichen nach der Installation drei Befehle im Ordner `projekt`.
 
 ```bash
 python actor_critic.py --reuse
+python lernbeispiel.py
 python dashboard.py
 ```
 

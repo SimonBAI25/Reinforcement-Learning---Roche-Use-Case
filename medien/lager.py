@@ -1,210 +1,390 @@
-"""Zwei eigene 3D-Lagerszenen. Mit Blender 4.3 im Hintergrund rendern."""
-import bpy, math, random, sys, os
-from mathutils import Vector
+"""Fiktives Packmittellager. Zwei Kamerafahrten mit räumlicher Geometrie, 24 Vollbilder/s.
+Aufruf: python hall.py 1 oder python hall.py 2. Optional --probe für ein Einzelbild.
+Linux, EGL/Mesa, DejaVu Sans, Python 3.12, numpy, Pillow, moderngl 5.13.0, ffmpeg.
+"""
+import math, sys, subprocess, random, time
+from pathlib import Path
+import numpy as np
+import moderngl as gl
+from PIL import Image, ImageDraw, ImageFont
 from math import sin,cos,pi
-args=sys.argv[sys.argv.index('--')+1:]
-shot=int(args[0]); test=len(args)>1
-base=os.path.dirname(os.path.realpath(__file__))
-random.seed(448)
-bpy.ops.wm.read_factory_settings(use_empty=True)
-s=bpy.context.scene
-s.render.engine='BLENDER_WORKBENCH'
-s.display.render_aa='5'
-sh=s.display.shading
-sh.light='STUDIO'
-sh.studio_light='paint.sl'
-sh.color_type='MATERIAL'
-sh.show_cavity=True
-sh.cavity_type='BOTH'
-sh.curvature_ridge_factor=1.25
-sh.curvature_valley_factor=1.02
-sh.show_specular_highlight=True
-sh.show_object_outline=False
-sh.show_shadows=True
-sh.shadow_intensity=.26
-s.display.matcap_ssao_distance=.4
-
-s.cycles.samples=3 if not test else 2
-s.cycles.max_bounces=2
-s.cycles.diffuse_bounces=1
-s.cycles.glossy_bounces=1
-s.cycles.use_denoising=False
-s.cycles.use_adaptive_sampling=False
-s.render.use_persistent_data=True
-s.render.resolution_x=800;s.render.resolution_y=640;s.render.resolution_percentage=100
-s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode='RGB'
-s.render.image_settings.compression=15
-s.render.fps=15;s.frame_start=1;s.frame_end=151
-s.view_settings.view_transform='Standard'
-s.view_settings.look='None'
-s.view_settings.exposure=.07
-world=bpy.data.worlds.new("Oberlicht");s.world=world
-world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.61,.74,.93,1)
-world.node_tree.nodes['Background'].inputs[1].default_value=1.15
-def mat(name,color,metal=0,rough=.46,glow=0):
- m=bpy.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*color,1);m.metallic=metal;m.roughness=rough
- b=m.node_tree.nodes.get("Principled BSDF");b.inputs["Base Color"].default_value=(*color,1)
- b.inputs["Metallic"].default_value=metal;b.inputs["Roughness"].default_value=rough
- if glow:
-  b.inputs["Emission Color"].default_value=(*color,1);b.inputs["Emission Strength"].default_value=glow
- return m
-steel=mat('Aluminium',(.42,.52,.62),.63,.25);floor=mat('Boden',(.38,.46,.55),.13,.34)
-navy=mat('Lack',(.012,.053,.133),.22);blue=mat('Neu',(.032,.23,.68),.1)
-teal=mat('Petrol',(.008,.31,.34));coal=mat('Gummi',(.013,.02,.03));orange=mat('Orange',(.98,.18,.025),.12)
-safety=mat('Gelb',(.97,.52,.012));white=mat('Papier',(.96,.96,.91));pale=mat('Weiss',(.72,.81,.92))
-wood=mat('Palette',(.53,.30,.13));led=mat('Licht',(.75,.93,1),glow=4)
-green=mat('Signal',(.01,1,.37),glow=4)
-brown=[mat('Kraftpapier'+str(i),(.52+i*.042,.31+i*.03,.14+i*.024)) for i in range(4)]
-tape=mat('Klebeband',(.65,.44,.24),0,.23)
-def empty(n):
- e=bpy.data.objects.new(n,None);s.collection.objects.link(e);return e
-cache={}
-batches={}
-def box(x,y,z,w,d,h,m,parent=None,b=0,angle=(0,0,0)):
- key=(w,d,h,m,b)
- if not b and not any(angle):
-  verts,faces=batches.setdefault((parent,m),([],[]))
-  n=len(verts)
-  verts.extend([(x+i*w/2,y+j*d/2,z+k*h/2) for i,j,k in [(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]])
-  faces.extend([tuple(n+i for i in f) for f in [(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]])
-  return
- if key not in cache:
-  mesh=bpy.data.meshes.new(m.name)
-  mesh.from_pydata([(i*w/2,j*d/2,k*h/2) for i,j,k in [(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]],[],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
-  mesh.materials.append(m);cache[key]=mesh
- ob=bpy.data.objects.new(m.name,cache[key]);s.collection.objects.link(ob)
- ob.location=(x,y,z);ob.parent=parent;ob.rotation_euler=angle
- if b:
-  v=ob.modifiers.new("Kante",'BEVEL');v.width=b;v.segments=3
- return ob
-def cyl(x,y,z,r,h,m,par=None,angle=(0,pi/2,0)):
- bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r,depth=h,location=(x,y,z),rotation=angle)
- ob=bpy.context.object;ob.parent=par;ob.data.materials.append(m)
- for f in ob.data.polygons:f.use_smooth=len(f.vertices)==4
- return ob
-def label(text,x,y,z,size,m,par=None,angle=(pi/2,0,0)):
- t=bpy.data.curves.new(text,'FONT');t.body=text;t.align_x='CENTER';t.align_y='CENTER';t.size=size;t.extrude=.001
- o=bpy.data.objects.new(text,t);s.collection.objects.link(o);o.location=(x,y,z);o.rotation_euler=angle;o.parent=par
- t.materials.append(m)
-def key(o,p,i):
- o.location=p;o.keyframe_insert(data_path='location',frame=i)
-def lamp(x,y,z,power,w,col):
- d=bpy.data.lights.new('Licht','AREA');d.energy=power;d.shape='DISK';d.size=w;d.color=col
- o=bpy.data.objects.new('Licht',d);s.collection.objects.link(o);o.location=(x,y,z)
-def pallet(x,y,z,p=None):
- for j in [-.46,0,.46]:box(x,y+j,z+.055,1.05,.105,.11,wood,p)
- for i in range(6): box(x-.465+i*.186,y,z+.132,.16,1.12,.044,wood,p)
-def load(x,y,z,p=None,face=0):
- pallet(x,y,z,p)
- m=random.choice(brown)
+shot=int(sys.argv[1])
+probe='--probe' in sys.argv
+base=Path(__file__).parent
+seconds=13 if shot==1 else 11
+w,h=(1080,1080)
+ctx=gl.create_standalone_context(backend='egl')
+rng=random.Random(42)
+# Texturen für Lagerplätze, Gebinde und die Bedienelemente des Fahrzeugs.
+atlas=Image.new('RGB',(2048,2048),'white')
+D=ImageDraw.Draw(atlas)
+def printlabel(i,line,size,x,y,c,bold=True):
+ f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',size)
+ D.text((512*(i%4)+x,256*(i//4)+y),line,fill=c,font=f,anchor='lm')
+def rect(i,x,y,X,Y,col):
+ a,b=512*(i%4),256*(i//4)
+ D.rectangle((a+x,b+y,a+X,b+Y),fill=col)
+def barcode(i,x,y,count,height):
+ r=random.Random(4+i)
+ for j in range(count):
+  b=r.choice((1,2,3,5))
+  rect(i,x,y,x+b,y+height,'#10212f');x+=b+r.choice((3,4,6))
+for i in range(1,16):
+ rect(i,0,0,511,255,'#004682')
+ printlabel(i,'A %02d'%i,169,30,121,'white')
+for i in [16,17,18]:
+ rect(i,0,0,511,255,'#f6f6f1')
+ printlabel(i,'PACKMITTEL',35,22,36,'#152940')
+ printlabel(i,'LOT  27 184   |   CH   01',24,25,88,'#101924')
+ barcode(i,23,120,63,72)
+ printlabel(i,'0 1 6 0 2 0 9 1 0 0 0 3 5 3 1 9',19,22,221,'#101924',False)
+for i in [19,20]:
+ c=['#436579','#0066ce'][i-19]
+ rect(i,0,0,511,255,'#f6f6f2');rect(i,0,0,511,11,c)
+ printlabel(i,'V'+str(i-18),124,11,112,c)
+ printlabel(i,'FALTSCHACHTEL',29,224,64,'#173953')
+ printlabel(i,'CH    01428   /   0'+str(i-18),22,226,110,'#172634',False)
+ barcode(i,227,140,34,54)
+ printlabel(i,'DRUCKVERSION',19,26,221,'#102d46')
+ printlabel(i,'0 0 3 5 1 2 8 0 0 0 3',16,229,218,'#172634',False)
+rect(21,0,0,511,255,'#004094');printlabel(21,'04',218,96,125,'white')
+rect(22,0,0,511,255,'#072135'); printlabel(22,'AGV   07',84,38,125,'white')
+for i in [23,24]:
+ rect(i,0,0,511,255,'#f0f1ec');printlabel(i,'A  04     |    0'+str(i-20),51,30,49,'#0a2344')
+ barcode(i,26,110,62,93)
+tex=ctx.texture(atlas.size,3,atlas.tobytes());tex.build_mipmaps();tex.anisotropy=8;tex.use(0)
+prog=ctx.program(vertex_shader="""#version 330
+uniform mat4 vp;
+uniform vec3 travel;
+in vec3 xyz,n,col;
+in vec4 uv;
+out vec3 P,N,C;out vec2 U;flat out float M;
+void main(){
+ P=xyz+travel*uv.w;N=n;C=col;M=uv.z;U=uv.xy;
+ gl_Position=vp*vec4(P,1);
+}
+""",fragment_shader="""#version 330
+uniform vec3 eye,travel;
+uniform sampler2D paper;
+uniform int shot;
+in vec3 P,N,C;in vec2 U;flat in float M;
+out vec4 color;
+float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float sq(float x){return x*x;}
+void main(){
+ vec3 n=normalize(N);vec3 v=normalize(eye-P); vec3 r=reflect(-v,n);
+ vec3 base=C; vec3 q=P-travel;
+ float d=length(P-eye);
+ float noise=hash((P.xy+P.z*vec2(1.224,.71))*642.);
+ float ao=1.;
+ vec2 edge=abs(2*U-1.);
+ float bevel=(1.-abs(n.z))*smoothstep(.976,1.,max(edge.x,edge.y));
+ float sheen=.065;
+ float metal=0.;
+ if(M>=1.){
+  vec2 a=vec2(mod(M,4.),floor(M/4.));
+  base=texture(paper,(a+clamp(vec2(U.x,1.-U.y),.005,.995))/vec2(4,8)).rgb;
+ }
+ if(M==-2. && abs(n.z)<.5){
+  // Kraftpapier mit gefalzten Kanten
+  base*=1.-.15*bevel+.027*(noise-.5)+.009*sin(895.*P.z);
+  ao*=.73+.27*smoothstep(0.,.23,U.y);
+  ao*=.89+.11*smoothstep(0.,.12,min(U.x,1.-U.x));
+  sheen=.016;
+ }
+ if(M==-3.){metal=1.;sheen=.26; base*=.96+.065*noise;}
+ if(M==-6.){base*=.95+.06*sin((P.x+P.y)*37.+P.z*520.)+.024*noise;sheen=.018;}
+ if(M==-5.){sheen=.23;}
+ if(M==-7.){base*=.91+.09*noise;sheen=.12;}
+ // Indirektes Licht und Umgebungsschatten zwischen den Regalen.
+ float side=abs(P.x);float rack=smoothstep(1.97,2.47,side);
+ float tier=mod(P.z-.17,1.68);
+ if(P.z<8.58)ao*=1.-rack*(.13+.4*smoothstep(2.26,3.18,side)+.28*sq(tier/1.68)+.11*exp(-5.*tier));
+ ao*=.72+.28*smoothstep(0.,.24,P.z);
+ float bay=mod(P.y+1.5,3.)-1.5;
+ vec3 key=normalize(vec3(-.91,-.44,1.35));
+ float lum=.67+.23*n.z+.21*max(0.,dot(n,key))+.15*max(0.,dot(n,normalize(vec3(-P.x,-bay,8.4-P.z))));
+ lum+=.065*sin(P.y*1.047+P.x*.72)+.033*cos(P.y*2.09);
+ lum+=.07*pow(max(0.,1.-abs(P.y-6.)/8.),3.);
+ // Diffuse Oberlichter und Spiegelungen im Epoxidboden.
+ if(M==-1.){
+  vec2 f=P.xy;
+  vec2 ij=abs(fract(f/vec2(2.08,3.)+.5)-.5);
+  vec2 fw=fwidth(f)/vec2(2.08,3.);
+  float groove=1.-smoothstep(.0002,.0009+max(fw.x,fw.y),min(ij.x,ij.y));
+  float u=abs(P.x);base*=.84;
+  ao=1.-.38*smoothstep(1.42,2.43,u);
+  ao*=1.-.22*exp(-5.*length(vec2(u-2.17,bay)));
+  vec2 footprint=max(abs(q.xy)-vec2(.56,.68),0.);
+  if(shot==1)ao*=1.-.84*exp(-5.*length(footprint))-.094*exp(-1.3*length(footprint));
+  base*=1.-.21*groove+.04*(noise-.5)+.012*sin(f.x*5.+sin(f.y*8.));
+  vec3 rp=P+r*(8.4/max(.01,r.z));
+  float glint=exp(-sq((abs(rp.x)-1.18)/1.3))*exp(-sq((mod(rp.y,3.)-1.5)/1.55));
+  base+=vec3(.075,.084,.093)*glint;
+  base+=.018*vec3(.54,.73,.98)*(1.-smoothstep(1.3,2.45,u));
+  if(shot==1)base*=1.-.21*exp(-2.4*length(max(abs(q.xy+vec2(0.,.73))-vec2(.5,.58),0.)));
+  sheen=.03;
+ }
+ if(shot==1 && side<1.75 && P.z>.01){
+  ao*=.86+.14*smoothstep(.12,.66,P.z);
+  if(P.z>.515 && P.z<.74)ao*=.70+.30*smoothstep(.51,.8,P.z);
+ }
+ if(shot==2 && P.z>1.03 && P.z<1.11 && abs(P.y)<.5){
+  float a=abs(mod(q.x+.50,1.)-.5);
+  ao*=.44+.56*smoothstep(.35,.52,a);
+ }
+ if(shot==2 && P.z>=1.10 && abs(P.y)<.41){ao*=.77+.23*smoothstep(1.10,1.22,P.z);}
+ vec3 sun=vec3(.93,.978,1.05)+.088*vec3(1.,.61,.21)*max(0.,-n.x);
+ vec3 clr=base*lum*ao*sun;
+ vec3 halfV=normalize(key+v);
+ float stripe=exp(-29.*sq(r.z-.77))*(.3+.7*sq(cos(r.x*5.)));
+ float spec=pow(max(dot(n,halfV),0.),36.)+.48*stripe+metal*(.32+.35*cos(11.*r.z+2.*r.x));
+ clr+=sheen*(spec+pow(1.-max(0.,dot(n,v)),4.)*.38)*vec3(.86,.95,1.)*ao;
+ if(M==-4.)clr=C*1.35;
+ if(shot==1 && P.z>.507 && P.z<.525 && n.z>.7)clr*=.76+.22*smoothstep(.42,.60,abs(q.x));
+ if(shot==2 && P.z>1.11 && P.z<1.625 && abs(P.y)<.4)clr*=.97;
+ if(shot==1 && P.z>1.065 && P.z<1.335 && abs(q.y+.55)<.01)clr*=.97;
+ if(M==-5.)clr+=.065*bevel;
+ clr=mix(clr,vec3(.69,.81,.93),min(.39,.007*d+.00037*d*d));
+ clr=clamp(1.08*clr-.034,0.,1.);
+ color=vec4(clr,1.);
+}""")
+# Achsen x quer, y entlang der Gasse, z nach oben. Alle Masse in Metern.
+B=[]
+moving=0
+def quad(a,b,c,d,n,col,m,norm=None):
+ rgb=tuple(t/255 for t in bytes.fromhex(col))
+ pts=[a,b,c,d]
+ for i in (0,1,2,0,2,3):
+  B.append((*pts[i],*(norm[i] if norm else n),*rgb, int(i in [1,2]),int(i>1),m,moving))
+def box(x,y,z,w,l,h,col,m=0):
+ x0,x1=x-w/2,x+w/2;y0,y1=y-l/2,y+l/2;z0,z1=z-h/2,z+h/2
+ p=(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)
+ for n,i in (((0,-1,0),'0154'),((1,0,0),'1265'),((0,1,0),'2376'),((-1,0,0),'3047'),((0,0,1),'4567'),((0,0,-1),'3210')):
+  quad(*(p[int(k)] for k in i),n,col,m)
+def cylinder(x,y,z,r,h,ax,col,m=-3,k=32):
+ def pair(t,sgn):
+  a=[cos(t),sin(t)];a.insert(ax,0)
+  v=[c+r*n for c,n in zip([x,y,z],a)];v[ax]+=sgn*h/2
+  return tuple(v),tuple(a)
+ for j in range(k):
+  p,n=pair(2*pi*j/k,-1);q,l=pair(2*pi*(j+1)/k,-1)
+  s,_=pair(2*pi*(j+1)/k,1);t,_=pair(2*pi*j/k,1)
+  quad(p,q,s,t,n,col,m,[n,l,l,n])
+  for sg,i,b in [(-1,p,q),(1,s,t)]:
+   f=[x,y,z];f[ax]+=sg*h/2;u=[0,0,0];u[ax]=sg
+   quad(f,i,b,f,u,col,m)
+def plate(x,y,z,w,h,m,side=0):
+ a=(0,side*w/2) if side else (w/2,0)
+ def p(k,t):return (x+k*a[0],y+k*a[1],z+t*h/2)
+ quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),(side,0 if side else -1,0),'ffffff',m)
+def rounded(x,y,z,w,l,h,c,r,m=0):
+ p=[]
+ for j in range(4):
+  a=(w/2-r)*(1 if j in [0,3] else -1);b=(l/2-r)*(1 if j<2 else -1)
+  for i in range(7):
+   t=j*pi/2+i*pi/12
+   p.append((x+a+r*cos(t),y+b+r*sin(t),(cos(t),sin(t),0)))
+ for (a,b,n),(u,v,l1) in zip(p,p[1:]+p[:1]):
+  f=z-h/2;g=z+h/2
+  quad((a,b,f),(u,v,f),(u,v,g),(a,b,g),n,c,m,[n,l1,l1,n])
+  for q,t in ((f,-1),(g,1)):quad((x,y,q),(a,b,q),(u,v,q),(x,y,q),(0,0,t),c,m)
+steel='a8b8c5';white='f5f7fc';blue='0755a5';navy='063665';black='19202b';safety='ffba20';wood='c29b70'
+def pallet(x,y,z,front=False):
+ for i in [-.46,0,.46]:
+  box(x+i,y,z+.011,.14,1.15,.022,wood,-6)
+  for j in [-.49,0,.49]:box(x+i,y+j,z+.066,.14,.14,.09,'b48e68',-6)
+ for j in [-.49,0,.49]:box(x,y+j,z+.123,1.06,.14,.024,wood,-6)
+ for i in range(7):box(x-.465+i*.155,y,z+.146,.128,1.15,.022,'d5ad78',-6)
+ c=rng.choice(['d3ab80','d8ad7d','d9b28c','bc9163','f5f3ed','e3c198'])
+ if front:c='d5a471'
  for k in range(3):
-  for j in [-.267,.267]:
-   zz=z+.326+.355*k
-   box(x,y+j,zz,.98,.519,.346,m,p,.009 if p else 0)
-   if face:
-    xx=x+.492*face
-    box(xx,y+j+.045,zz,.003,.196,.108,white,p)
-    box(xx+face*.003,y+j+.045,zz+.023,.002,.15,.018,navy,p)
-    box(xx+face*.003,y+j+.041,zz-.018,.002,.102,.022,coal,p)
-   else:
-    box(x+.18,y+j-.262,zz,.26,.003,.152,white,p)
-    box(x+.18,y+j-.265,zz+.029,.194,.002,.022,teal,p)
-    for q in range(8):box(x+.11+q*.019,y+j-.265,zz-.031,.004*(1+q%3),.002,.04,coal,p)
- for a in [-.31,.31]:
-  box(x+a,y,z+.69,.032,1.064,1.09,teal if p else tape,p)
-  box(x+a,y,z+1.215,.032,1.064,.012,teal if p else tape,p)
-# Hallenboden und Regale
-box(0,7,-.12,21,51,.235,floor)
+  for i in [-1,1]:
+   yy=y+.274*i; zz=z+.346+k*.385
+   box(x,yy,zz,1.014,.54,.375,c,-2)
+   if front:
+    box(x,yy,zz+.17,.058,.543,.036,'b18452')
+    box(x,yy,zz+.189,.058,.54,.004,'bf905d')
+    if i<0:plate(x+.08,yy-.272,zz,.308,.154,16)
+   face=1 if x<0 else -1
+   plate(x+face*.509,yy,zz+.005,.196,.098,16,face)
+ for a in [-.35,.35]:
+  box(x+a,y,z+.733,.028,1.098,1.154,blue if front else 'ad895e',-5)
+  box(x+a,y,z+1.313,.028,1.098,.009,blue if front else 'ad895e',-5)
+ if front:
+  plate(x-.158,y-.552,z+.78,.255,.128,24)
+# Halle, gekennzeichnete Stellplätze, Metallprofile, Unterzüge und Lichtbänder.
+box(0,6,-.055,13,40,.11,'acb5bd',-1)
 for side in [-1,1]:
- for k in range(-3,7):
+ for k in range(-2,7):
   y=3*k
-  for x in [2.2,3.5]:
-   box(side*x,y,4,.116,.112,8,navy)
-   box(side*x,y,.29,.174,.163,.58,safety)
+  for x in [2.16,3.53]:
+   box(side*x,y,4.3,.106,.135,8.6,blue,-5)
+   box(side*x,y,.031,.20,.22,.06,steel,-3)
+   box(side*x,y,.28,.16,.19,.49,safety,-5)
   if k==6:continue
-  for level in range(5):
-   h=level*1.59+.12
-   for x in [2.2,3.5]: box(side*x,y+1.5,h,.1,2.96,.135,orange)
-   box(side*2.84,y+1.5,h+.039,1.24,2.95,.046,steel)
-   for j in [.78,2.22]:
-    if random.random()<.88:load(side*2.84,y+j,h+.066,None,-side)
-    box(side*2.14,y+j,h,.013,.4,.099,white)
-   box(side*2.84,y,h+.81,.06,.066,1.96,steel,angle=(0,side*(-1)**level*.67,0))
-  if k>-2:
-   box(side*2.19,y-.068,2.95,.48,.06,.68,navy)
-   label('A%02d'%(k+2),side*2.19,y-.104,2.95,.205,white)
- box(side*1.68,4,.003,.084,35,.009,safety)
- for j in range(-7,17):box(side*1.54,1.6*j,.002,.033,.69,.008,white)
- box(side*4.7,4,4.1,.16,32,8.2,pale)
-for k in range(-3,7):
- box(0,k*3,8.18,9.5,.17,.19,steel)
- for x in [-1.1,1.1]:box(x,3*k+1.5,8,.145,2.68,.045,led)
-box(0,18.3,4.2,10,.2,8.45,pale)
-box(0,18.15,1.86,3.86,.2,3.73,navy)
-for i in range(14):box(0,18.03,.17+.246*i,3.58,.07,.23,steel)
-label("04",0,17.99,4.6,1.16,navy)
-for y in [-5,1,7,13,17]:lamp(0,y,7.8,1100,5.5,(.83,.91,1))
-cam=bpy.data.cameras.new('Tracking');obj=bpy.data.objects.new('Kamera',cam)
-s.collection.objects.link(obj);s.camera=obj;cam.lens=31
-def view(i,p,target):
- key(obj,p,i);obj.rotation_euler=(Vector(target)-Vector(p)).to_track_quat('-Z','Y').to_euler();obj.keyframe_insert(data_path='rotation_euler',frame=i)
+  for j in range(5):
+   z=.11+1.68*j
+   box(side*2.845,y+1.50,z+.025,1.35,2.95,.062,steel,-3)
+   box(side*2.16,y+1.50,z,.103,2.91,.126,'63809a',-3)
+   box(side*2.16,y+1.50,z+.05,.113,2.91,.022,'60a5d1',-5)
+   for l in [.75,2.25]:
+    if rng.random()>.10:pallet(side*2.845,y+l,z+.06)
+    plate(side*2.103,y+l,z,.23,.105,23,-side)
+   for off in [.1,.32,.54,.76,.98,1.2,1.42]:
+    box(side*2.105,y,z+off,.008,.033,.065,'082947')
+   a=(side*2.16,y,z+.06);b=(side*3.53,y,z+1.57)
+   quad(a,b,(b[0],y,b[2]+.079),(a[0],y,a[2]+.079),(0,-1,0),steel,-3)
+  box(side*2.031,y-.10,2.944,.57,.05,.31,white)
+  plate(side*2.031,y-.126,2.944,.552,.286,k+4)
+  for dz in (1.79,3.47,5.15,6.83):
+   box(side*2.152,y,dz,.15,.27,.199,blue)
+   for o in [-.084,.084]:box(side*2.072,y+o,dz,.02,.028,.027,steel,-3)
+ box(side*1.648,5.5,.003,.058,28,.005,safety)
+ for i in range(-6,18):box(side*1.56,i,.003,.025,.42,.005,'f5ffff')
+ box(side*4,5,4.3,.15,30,8.65,'d6e5ee')
+ for y in range(-6,18,3):
+  box(0,y,8.72,8,.21,.25,steel,-3)
+  box(side*1.22,y+1.5,8.46,.171,2.63,.09,'9eb7cb')
+  box(side*1.22,y+1.5,8.41,.146,2.59,.016,'ddf6ff',-4)
+  box(side*1.22,y+1.5,8.67,.022,.026,.36,'b7bfc9')
+ for x in [.5,.59,2.0]:box(side*x,5,8.655,.051,30,.054,'9eacb8',-3)
+box(0,18.44,4.39,10,.13,8.78,'d0dae5')
+box(0,18.31,1.78,3.58,.18,3.58,'153657')
+for j in range(16):
+ box(0,18.18,.111+j*.219,3.31,.102,.207,'91a5ba',-3)
+ if j==8:
+  for x in (-1,0,1):box(x,18.121,.111+j*.219,.8,.022,.161,'293949')
+plate(0,18.20,4.63,1.62,.81,21)
+for x in [-1.94,1.94]:
+ cylinder(x,17.84,.56,.077,1.12,2,safety,-5)
+ for z in (.68,1.):cylinder(x,17.84,z,.078,.11,2,'233344',0)
+box(0,6,8.94,10,33,.12,'e6eff6')
+hall_end=len(B)
 if shot==1:
- car=empty('Autonomer Ladungstraeger')
- box(0,0,.205,1.29,1.64,.32,navy,car,.075)
- box(0,0,.31,1.315,1.66,.23,safety,car,.064)
- box(0,0,.455,1.21,1.39,.09,steel,car,.026)
- box(0,-.837,.3,.85,.018,.147,coal,car,.008)
- box(0,-.85,.32,.52,.018,.025,green,car)
- box(0,-.859,.26,.17,.019,.052,navy,car)
- for side in [-1,1]:
-  box(side*.537,-.838,.29,.087,.015,.07,led,car)
-  for y in [-.49,.49]:
-   cyl(side*.55,y,.152,.148,.16,coal,car)
-   cyl(side*.633,y,.152,.074,.011,steel,car)
- load(0,0,.505,car)
- key(car,(.42,8.6,0),1);key(car,(.42,-1.96,0),151)
- for i,p,t in [(1,(-.96,-.6,3.57),(.25,6.5,1.7)),(76,(-.61,-1.45,2.3),(.2,3.7,1.22)),(151,(-.82,-4.75,1.47),(.4,-1.6,1.03))]:view(i,p,t)
- lamp(-1.3,-3,4.3,360,3.8,(1,.79,.57))
+ moving=1
+ for s in [-1,1]:
+  for y in [-.506,.506]:
+   cylinder(s*.497,y,.142,.141,.158,0,black,0)
+   cylinder(s*.578,y,.142,.074,.009,0,steel,-3)
+ rounded(0,0,.165,1.23,1.51,.16,black,.118)
+ rounded(0,0,.221,1.316,1.59,.156,blue,.153,-5)
+ rounded(0,0,.304,1.32,1.61,.024,'3edaff',.14,-4)
+ rounded(0,0,.381,1.326,1.616,.13,white,.135,-5)
+ rounded(0,0,.461,1.287,1.52,.03,navy,.111)
+ rounded(0,0,.495,1.15,1.30,.04,steel,.06,-3)
+ for s in [-1,1]:
+  for y in [-.4,.4]:
+   box(s*.666,y,.38,.008,.117,.057,black)
+  box(s*.44,-.811,.381,.126,.008,.048,'defcff',-4)
+  box(s*.418,-.798,.198,.157,.022,.061,black)
+  for x in range(5):box(s*(.362+.028*x),-.816,.198,.007,.01,.03,'53e1ff',-4)
+  box(s*.664,.02,.24,.013,.39,.075,'203c5c')
+  cylinder(s*.445,-.73,.462,.036,.027,2,'e84b24',0)
+ plate(.0,-.81,.381,.238,.109,22)
+ box(0,-.808,.191,.348,.07,.106,black)
+ for x in [-.11,0,.11]:
+  cylinder(x,-.844,.20,.03,.016,1,'718ba5',-3)
+  cylinder(x,-.857,.20,.023,.018,1,'0b1b33',0)
+ pallet(0,0,.516,True)
 else:
- # Rollenbahn entlang x, Kartons mit zwei unterschiedlichen Druckversionen
- for n in [-1,1]:
-  box(0,n*.47,.94,4.2,.093,.21,navy)
-  box(0,n*.47,1.054,4.2,.093,.03,steel)
-  for x in [-1.5,.2,1.53]:
-   box(x,n*.45,.465,.11,.12,.93,steel)
-   box(x,n*.45,.054,.19,.21,.108,coal)
- for j in range(35):
-  cyl((j-17)*.119,0,1.014,.055,.87,steel,None,(pi/2,0,0))
- for q in range(8):
-  c=empty('Karton')
-  m=orange if q<4 else blue
-  box(0,0,.245,.72,.62,.49,white,c,.015)
-  box(0,0,.121,.725,.623,.096,m,c,.004)
-  box(0,0,.003,.70,.618,.006,steel,c)
-  box(0,0,.49,.718,.081,.006,pale,c)
-  box(.21,-.313,.338,.195,.006,.107,pale,c)
-  for n in range(16):
-   box(.132+n*.0102,-.317,.336,.0024*(1+n%3),.002,.073,navy,c)
-  label("V1" if q<4 else "V2",-.194,-.315,.32,.154,navy,c)
-  for sign in [-1,1]:label("V1" if q<4 else "V2",sign*.362,0,.32,.12,navy,c,(pi/2,0,sign*pi/2))
-  key(c,(1.17-q*.96,0,1.071),1);key(c,(6.03-q*.96,0,1.071),151)
- for side in [-1,1]:
-  box(side*2.04,0,1.25,.16,1.5,2.5,steel)
-  box(side*1.95,0,1.405,.05,.812,.7,coal)
-  box(side*1.91,-.63,1.95,.08,.075,.122,green)
- lamp(-1.6,-1.9,3,90,3,(1,.87,.74))
- cam.lens=43
- cam.dof.use_dof=True;cam.dof.focus_distance=2.30;cam.dof.aperture_fstop=5
- view(1,(-1.22,-1.94,1.84),(-.12,0,1.33));view(151,(.94,-1.99,2.0),(.12,0,1.3))
-for (par,m),(verts,faces) in batches.items():
- mesh=bpy.data.meshes.new(m.name)
- mesh.from_pydata(verts,[],faces);mesh.materials.append(m)
- o=bpy.data.objects.new(m.name,mesh);s.collection.objects.link(o);o.parent=par
-for o in s.objects:
- if o.animation_data:
-  for f in o.animation_data.action.fcurves:
-   for k in f.keyframe_points:k.interpolation='LINEAR'
-if test:
- s.frame_set(95);s.render.filepath=f'{base}/work{shot}.png';bpy.ops.render.render(write_still=True)
+ # Rollenbahn und beidseitige Führung, Farb- und Versionswechsel bei laufendem Band.
+ for sign in [-1,1]:
+  y=sign*.468
+  box(0,y,.956,6.7,.069,.213,navy,-5)
+  for z in [.89,1.043]:box(0,y,z,6.7,.078,.026,steel,-3)
+  for x in [-2.53,-1.24,0,1.24,2.53]:
+   box(x,y,.437,.112,.09,.853,steel,-3)
+   box(x,y,.052,.2,.15,.092,black)
+   box(x,y,.93,.153,.09,.14,blue)
+   for dx in [-.049,.049]:cylinder(x+dx,y+sign*.05,.93,.017,.018,1,'cdd6df',-3,10)
+ for i in range(-29,30):
+  cylinder(i*.112,0,1.043,.054,.881,1,'b4c3ce',-3,24)
+  cylinder(i*.112,-.498,1.025,.014,.033,1,'bbc9d4',-3,12)
+ for x in [-1.69,1.69]:
+  for y in [-.585,.585]:
+   box(x,y,1.45,.118,.089,1.28,steel,-3)
+   box(x,y,1.35,.147,.119,.167,navy)
+   box(x,y-.063,1.36,.075,.007,.017,'3affc4',-4)
+  box(x,0,2.05,.179,1.305,.139,white)
+  box(x,0,1.96,.089,.78,.039,blue)
+ moving=1
+ for i in range(-7,8):
+  c='4f7187' if i>=0 else '0066d2'
+  rounded(i,0,1.36,.756,.622,.522,'eee9df',.012,-2)
+  box(i,0,1.174,.758,.625,.066,c,-5)
+  box(i,0,1.23,.758,.625,.008,c,-5)
+  box(i,0,1.622,.756,.079,.003,'dbc8ae',-5)
+  box(i,0,1.624,.756,.002,.001,'756d56')
+  for j in (-1,1):
+   box(i+j*.379,0,1.568,.003,.079,.113,'dbc8ae')
+   plate(i+j*.38,0,1.375,.335,.168,16,j)
+  plate(i,-.314,1.417,.58,.286,19 if i>=0 else 20)
+B=B[hall_end:]+B[:hall_end]
+vbo=ctx.buffer(np.asarray(B,dtype='f4').tobytes())
+vao=ctx.vertex_array(prog,[(vbo,'3f 3f 3f 4f','xyz','n','col','uv')])
+fb=ctx.simple_framebuffer((w,h),components=4,samples=4)
+resolve=ctx.framebuffer(ctx.texture((w,h),4),ctx.depth_texture((w,h)))
+# Tiefenschärfe. Der Fokus folgt der Palette bzw. den Faltschachteln.
+final=ctx.simple_framebuffer((w,h),components=4)
+post=ctx.program(vertex_shader="""#version 330
+out vec2 texcoord;
+void main(){texcoord=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(2*texcoord-1.,0.,1.);}
+""",fragment_shader="""#version 330
+in vec2 texcoord; uniform sampler2D rgb,zdepth;
+uniform float focus,aperture;out vec4 pix;
+void main(){
+ vec2 tc=texcoord;
+ float z=.16032/(1.004-(texture(zdepth,tc).r*2.-1.));
+ float radius=aperture*max(0.,1.-focus/z);
+ vec3 c=texture(rgb,tc).rgb;
+ if(radius>.42){
+  const mat2 rotate=mat2(-.73737,.67549,-.67549,-.73737);
+  vec2 q=vec2(.00021,0.)*radius;
+  for(int i=0;i<19;i++){q=rotate*q;c+=texture(rgb,tc+q*sqrt(float(i+1))).rgb;}
+  c*=.05;
+ }
+ c*=1.03-.23*dot(tc-.5,tc-.5);
+ pix=vec4(c,1.);
+}""")
+post['rgb']=1;post['zdepth']=2
+resolve.depth_attachment.compare_func=''
+resolve.color_attachments[0].use(1);resolve.depth_attachment.use(2)
+filter_vao=ctx.vertex_array(post,[])
+fb.use();ctx.enable(gl.DEPTH_TEST)
+def norm(x):return x/np.linalg.norm(x)
+def camera(eye,target,fov):
+ z=norm(np.array(eye)-target);x=norm(np.cross([0,0,1],z));y=np.cross(z,x)
+ view=np.eye(4);view[:3,:3]=[x,y,z];view[:3,3]=-view[:3,:3]@eye
+ s=1/math.tan(pi*fov/360.)
+ proj=np.array([[s*h/w,0,0,0],[0,s,0,0],[0,0,-1.004,-.16032],[0,0,-1,0]])
+ prog['vp'].write(np.array((proj@view).T,dtype='f4').tobytes())
+ prog['eye'].value=tuple(eye)
+prog['shot'].value=shot
+def render(t):
+ u=t*t*(3-2*t)
+ if shot==1:
+  pos=(.21,10.55-11.9*t,0)
+  camera((-1.01+.49*sin(t*pi),pos[1]-(5.07-2.49*u),3.05-1.96*u),np.array((.20,pos[1]+.49-.34*u,1.48-.45*u)),57.-5*u)
+ else:
+  pos=(-2.84+6.67*t,0,0)
+  camera((-1.03+1.88*u,-1.67-.25*sin(pi*t),1.85+.23*sin(pi*t)),np.array((-.03+.2*t,0.,1.326)),43.8)
+ prog['travel'].value=pos
+ fb.use();fb.clear(.76,.85,.94);vao.render()
+ ctx.copy_framebuffer(resolve,fb)
+ final.use();final.clear()
+ post['aperture']=3.6 if shot==1 else 9.5
+ post['focus']=5.3-2.45*u if shot==1 else 2.26
+ filter_vao.render(vertices=3)
+ return final.read(components=3,alignment=1)
+start=time.time()
+if probe:
+ for i,t in enumerate([.03,.52,.96]):
+  Image.frombytes('RGB',(w,h),render(t),'raw','RGB',0,-1).save(base/f'probe{shot}_{i}.jpg',quality=95)
 else:
- s.render.filepath=f'{base}/shot{shot}/';s.frame_end=150;s.frame_step=2;bpy.ops.render.render(animation=True)
+ out=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r','24','-i','-','-an','-vf','vflip,format=yuv420p','-c:v','libx264','-threads','2','-preset','fast','-crf','19','-movflags','+faststart',str(base/f'Lager{shot}.mp4')],stdin=subprocess.PIPE)
+ for i in range(seconds*24):
+  out.stdin.write(render(i/(seconds*24-1)))
+  if not i%60:print(i,time.time()-start,flush=True)
+ out.stdin.close();assert out.wait()==0
+print('Sekunden',time.time()-start)

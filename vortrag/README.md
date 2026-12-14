@@ -1,14 +1,25 @@
 # Vortrag und Wiedergabe
 
-Die HTML-Präsentation ist für 8 Minuten ausgelegt. Die ersten 14 Folien bilden den Vortrag, die vier Anhangfolien beantworten methodische Fragen. Die Datei funktioniert offline mit aktuellen Browsern, die H.264 unterstützen. Sie enthält zwei selbst erstellte Lageranimationen sowie animierte Diagramme.
+- [Bestellen im Blindflug?](Vortrag_8min.mp4) ist die vollständige stumme Bildspur zur eigenen Moderation in Teams. Sie dauert genau acht Minuten, in Full HD mit 24 Bildern pro Sekunde.
+- [Bestellprozess](Bestellprozess.mp4) erklärt den Ist-Prozess in 44 Sekunden und zeigt den möglichen Beitrag von RL. Der Film kann separat abgespielt werden. Seine Laufzeit kommt nicht zu den acht Minuten hinzu.
+- [Vortrag.html](Vortrag.html) enthält beide 3D-Lagerfilme, ein fiktives Bild des Bestellers und die zeitgesteuerten Einblendungen. Herunterladen und in einem aktuellen Browser mit H.264-Unterstützung öffnen.
+- [Folien.pdf](Folien.pdf) enthält die 14 Hauptfolien und sechs Anhangseiten. Die Filme erscheinen als Standbilder.
 
-1. `Vortrag.html` herunterladen, lokal in Edge oder Chrome öffnen und mit **F** ins Vollbild wechseln.
-2. **T** oder **Leertaste** startet und pausiert den automatischen Ablauf. **Pos1** setzt die Uhr auf den Anfang.
-3. Die Pfeiltasten wechseln manuell die Folie und unterbrechen den Zeitablauf. **H** zeigt die Steuerung. **A** öffnet den Anhang.
-4. `Folien.pdf` enthält die Standbilder und alle 18 Seiten für den direkten Blick in GitHub.
+## Tastatur
 
-Die Lagerbilder sind fiktiv. Für den Vergleich in Woche 33 dient der Pfad 3’000’049 aus dem ersten Wareneingangstest. Die Haupttabelle basiert auf 500 neuen Testjahren ab Seed 6’000’000. Alle Quellen stehen im Bericht.
+| Taste | Funktion |
+|---|---|
+| F | Vollbild |
+| T oder Leertaste | Vortrag starten, pausieren oder fortsetzen |
+| Pfeile links und rechts | Manuell zwischen Folien wechseln |
+| Pos1 | Zurück zum Anfang |
+| A | Methodischen Anhang öffnen |
+| H | Steuerung einblenden |
 
-Die lokal eingebetteten Schriften DM Sans und Oswald stammen aus Fontsource. Die zugehörigen OFL-Lizenztexte liegen in der HTML-Datei und im Ordner `schriften`.
+## Wo die Theorie sichtbar wird
 
-Die Datei `Vortrag_8min.mp4` ist eine stumme Bildspur für die persönliche Moderation. Sie zeigt die 14 Hauptfolien in 480 Sekunden. Die Auflösung beträgt 1280 × 720 Pixel bei 30 Bildern pro Sekunde.
+Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Der Verlauf zum Druckwechsel auf Folie 9 stammt aus einem früheren Versuch. Die Jahresergebnisse ab Folie 10 basieren auf den neuen Testjahren ab 6’000’000. Folie 13 zeigt einen eigenständigen Stresstest.
+
+[Vorlesungsbezug mit PDF-Seiten und Code](../dokumentation/Vorlesungsbezug.md) · [Studienbericht](../dokumentation/Studienbericht.pdf) · [3D-Szenen](../medien/)
+
+Die eingebettete Schrift DM Sans stammt aus Fontsource. Die Lizenz steht in der HTML-Datei sowie im Ordner `schriften`.

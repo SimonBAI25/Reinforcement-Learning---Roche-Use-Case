@@ -1,0 +1,50 @@
+# Von der Vorlesung zur Bestellentscheidung
+
+Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgestellten FHNW-Vorlesungen. Die [Folien](../vortrag/Folien.pdf) und der [Studienbericht](Studienbericht.pdf) verwenden dieselbe Beispielwoche wie die [Offline-Simulation](../projekt/Simulation.html). Die Kursunterlagen selbst werden nicht veröffentlicht.
+
+| Woche und PDF-Seiten | Theorie | Umsetzung oder Vergleich | Folien |
+|---|---|---|---|
+| 3 · 10, 15–20, 30–34 | MDP, Policy und modellfreies Lernen | [Zustand und Übergang](../projekt/inventory.py). Die simulierte Umgebung erzeugt Zustandsfolgen. Die Agenten lernen ohne eigenes Übergangsmodell. | 4, A1 |
+| 4 · 23–31, 39–46 | Banditen, Exploration und Exploitation | Eine Bestellung beeinflusst spätere Wochen. Das [Training](../projekt/train.py) zieht Aktionen aus der Policy. Der [Test](../projekt/review.py) nimmt ihr Maximum. | 4, 7 |
+| 6 · 18–23, 30–37 | State Value, Action Value, Monte Carlo und TD | Der [Critic](../projekt/lernbeispiel.py) schätzt die künftige Belohnung. Ein TD-Ziel nutzt zusätzlich eine Folgeschätzung, Monte Carlo den ganzen beobachteten Return. | 5, 6, A2 |
+| 7 · 26–33, 56–64 | Bellman-Rekursion, dynamische Programmierung und TD | Der [Rechenweg](../projekt/vergleich/lernbeispiel.csv) stellt Belohnung und abgezinsten Folgewert der bisherigen Erwartung gegenüber. Die Übergangsmatrix wird nicht tabelliert. | 6, A2 |
+| 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, A3 |
+| 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 4, 5, A1 |
+| 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 13 |
+| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, A2–A4 |
+
+## Ein Schritt mit echten Modellausgaben aus synthetischen Daten
+
+Im Szenario 6’000’000, Messwoche 1, liegen 56’712 Stück netto vor. Weitere 60’000 Stück sind offen. Der PPO-Actor des Modellstarts 742 gibt der Aktion 60’000 Stück 98.42 % Wahrscheinlichkeit. Die Lieferung kommt erst vier Wochen später. Nach 28’079 Stück Bedarf bleiben 28’633 Stück übrig. Wochenkosten von CHF 1’229.49 ergeben einen Gymnasium-Reward von −1.22949 und einen skalierten Trainingswert von −0.12295.
+
+Die [ersten 52 Wochen](../projekt/vergleich/lernbeispiel.csv) enthalten je sieben Aktionswahrscheinlichkeiten, beide Wertschätzungen und den einzelnen TD-Fehler. Die Beispiele verwenden die Trainingsskala des Critics. Die Testauswertung aktualisiert keine Gewichte.
+
+```text
+δ = r + γ V(s′) − V(s)
+  ≈ −0.12295 + 0.99 × (−12.65062) − (−12.71699)
+  ≈ +0.06992
+```
+
+Das Vorzeichen zeigt, dass der Schritt besser ausfiel als erwartet. Es beweist keine optimale Entscheidung. Generalized Advantage Estimation kombiniert im Training mehrere TD-Fehler mit den Gewichten 1, γλ, (γλ)² und so weiter. Dabei gelten γ = 0.99 und λ = 0.95. Die vollständige Rechnung steht im Bericht auf Seite 5.
+
+## Übertragung der A2C-Übung
+
+Das Unterrichtsbeispiel `vector_a2c.py` von Till Zemann erklärt den gemeinsamen Verarbeitungsschritt mehrerer Umgebungen. Hier führt Stable-Baselines3 die Lernschritte aus. `DummyVecEnv` verwaltet zwanzig Umgebungen synchron im selben Prozess. Bei A2C ergeben sich pro Aktualisierung 20 × 13 Übergänge. Das asynchrone A3C aus Mnih et al. (2016) dient als Literaturvergleich.
+
+## Grenzen der Abbildung
+
+- Die 15 Beobachtungen nähern einen Markov-Zustand an. Eine kostenpflichtige Verschiebung ist im ersten Zulauf nicht gesondert sichtbar. Auch reale Qualitätssperren fehlen.
+- Die Episode endet nach 52 Trainingswochen mit einem Zeitlimit. Stable-Baselines3 berücksichtigt den geschätzten Folgewert. Die Auswertung summiert die ungewichteten Kosten von 52 Messwochen nach zwölf Vorlaufwochen.
+- Die [Prognosefehler](../projekt/vergleich/prognose.csv) messen die Güte synthetischer Eingaben. OMP liefert im geschilderten Ist-Prozess einen Plan. Der Lernalgorithmus entscheidet über Mengen und erzeugt keine neue Prognose.
+
+## Reproduktion
+
+Die Befehle laufen nach der [Installation](../README.md) im Ordner `projekt`.
+
+```bash
+python lernbeispiel.py
+python -m unittest -v test_lernbeispiel
+python dashboard.py
+```
+
+Die Berechnung testet alle 5’200 sichtbaren Wochen des PPO-Referenzmodells gegen die gespeicherten Entscheidungen. In der Simulation unter «Abgabe · PPO und A2C» öffnet «Beispiel aus dem Vortrag» die erste Messwoche. Die Auswahl einer anderen Woche aktualisiert Aktionswahrscheinlichkeiten und Wertschätzungen gemeinsam.

@@ -1,6 +1,7 @@
 """Vorschau ohne Server-Abhängigkeiten aus den Review-Dateien erzeugen."""
 import json
 import torch
+from lernbeispiel import nachvollziehen, verify
 from ppo_einblick import probabilities
 from evaluate import load
 from pathlib import Path
@@ -26,6 +27,10 @@ def build():
         ref=df[df.policy=="SAP"].sort_values(["seed","week"])
         x={"d":ref[["demand","f0","countdown"]].round(4).to_numpy().reshape((100,52,3)).tolist(),"s":{},"p":{}}
         if mode=="kurs":
+            learning = nachvollziehen()
+            verify(learning)
+            cols = ["net","inbound","f4","v","v_next","td"]
+            x["theory"] = learning[cols].round(6).to_numpy().reshape(100,52,len(cols)).tolist()
             x["quality"]=pd.read_csv("vergleich/prognose.csv").round(5).to_dict("records")
             x["target"]=int(kurs.query("policy=='Service_neu'").jahre_ab_95.iloc[0])
         if mode=="service":

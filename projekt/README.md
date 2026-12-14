@@ -1,8 +1,16 @@
 # Versuchsplan und Reproduktion
 
-## Abschlussvergleich 3.0
+## Abschlussvergleich 4.0
 
-Alle Befehle in diesem Dokument laufen im Ordner `projekt`. Für den aktuellen Stand zuerst `Simulation.html` öffnen und «Abgabe · PPO und A2C» wählen. Das vollständige Protokoll steht in `Pruefprotokoll.txt`. Von der Repository-Wurzel startet `python pruefen.py` alle 30 Tests und vier Rechenprüfungen.
+Die Referenzmodelle und die Szenarien entsprechen der Version 3.0. Alle vier Ergebnisordner wurden mit den gespeicherten Modellen erneut berechnet und mit den ursprünglichen CSV-Dateien abgeglichen. Die Erweiterung ergänzt eine Auswertung zu Kosten und Materialverlust und den [Bezug zur Vorlesung](../dokumentation/Vorlesungsbezug.md).
+
+- `python lernbeispiel.py` erzeugt `vergleich/lernbeispiel.csv` und `vergleich/kosten_und_ausschuss.csv`. Der erste Datensatz zeigt ein vollständiges Messjahr des PPO-Modells 742. Die zweite Datei enthält Mittelwertdifferenzen und 95-%-Intervalle mit 10’000 paarweise gezogenen Jahresstichproben. `scrap_units` steht in Tausend Stück. Bei der Interpretation in Stück mit 1’000 multiplizieren.
+- `python dashboard.py` integriert die Werte des Actors und Critics für alle 100 sichtbaren Abschlussjahre in die Offline-Simulation. Der TD-Fehler verwendet die skalierte Trainingsbelohnung und das geschätzte V des Folgezustands. Er ist ein einzelner Schritt und keine vollständige GAE-Schätzung.
+- [Management Summary](../MANAGEMENT_SUMMARY.md) und [Studienbericht](../dokumentation/Studienbericht.pdf) trennen Prognosefehler, Kosten und Ausschuss. Der beschriebene OMP-Prozess ist eine Illustration. Die Simulation hat keinen Zugriff auf OMP.
+
+### Versuchsaufbau
+
+Alle Befehle in diesem Dokument laufen im Ordner `projekt`. Für den aktuellen Stand zuerst `Simulation.html` öffnen und «Abgabe · PPO und A2C» wählen. Das vollständige Protokoll steht in `Pruefprotokoll.txt`. Von der Repository-Wurzel startet `python pruefen.py` alle 34 Tests und vier Rechenprüfungen.
 
 - Die fünf Verfahren werden auf denselben 500 neuen Jahren mit Seeds 6’000’000–6’000’499 geprüft. Pro Pfad dienen zwölf Wochen als Vorlauf. Danach zählen 52 Messwochen. Die ausführbare Definition steht in `actor_critic.py`. Das Skript liest die festgelegten Regeln aus `review/eingang_regeln.json` und `servicecheck/auswahl.json`.
 - Für PPO und A2C bestehen je drei Modellstarts mit 742 als vorab gewählter Referenz und 194 sowie 2026 als Kontrolle. Alle sehen dieselben 10’000 Trainingsjahre in 20 synchron verwalteten Gymnasium-Umgebungen. Die A2C-Implementierung in Stable-Baselines3 nutzt 13 Schritte pro Umgebung, 2’000 Updates, normalisierte Advantages, RMSprop und Lernrate 0.0007. Beide Algorithmen verwenden γ = 0.99, GAE λ = 0.95 und Entropiegewicht 0.005. Die Modellwahl verwendet 40 separate Validierungsjahre. Aufgrund unterschiedlicher Rolloutlängen prüft der Callback A2C alle 26’000 Schritte und PPO alle 52’000 Schritte. Der Vergleich kontrolliert das Datenbudget. Rechenaufwand und Anzahl der Modellprüfungen unterscheiden sich.
