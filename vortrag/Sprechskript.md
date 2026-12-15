@@ -1,6 +1,6 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Alle Downloads](../DOWNLOADS.md) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.1.0/vortrag/Sprechskript.docx) · [Film herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.1.0/vortrag/Vortrag_8min.mp4)
+[Alle Downloads](../DOWNLOADS.md) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Sprechskript.docx) · [Film herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag_8min.mp4)
 
 Der gesprochene Teil dauert acht Minuten. Die 14 Hauptfolien wechseln automatisch. Sechs zusätzliche Folien stehen für Rückfragen bereit.
 
