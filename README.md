@@ -1,6 +1,10 @@
 # Packmittelplanung mit Reinforcement Learning
 
-**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Teams-Paket herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.2.0.zip)
+**[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
+
+Jeder Klick zeigt den nächsten Teil der Folie. Die Präsentation funktioniert nach dem Download offline und wartet auf die nächste Eingabe.
+
+**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Teams-Paket herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.3.0.zip)
 
 **[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
 
@@ -10,7 +14,7 @@ In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenig
 
 [![24 Sekunden aus dem Vortrag über Packmittelplanung](vortrag/Vorschau.webp)](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4)
 
-[Vorschau als MP4 · 24 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) · [Animierte Präsentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) · [PDF-Folien](vortrag/Folien.pdf)
+[Vorschau als MP4 · 24 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) · [Zeitgesteuerte Fassung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) · [PDF-Folien](vortrag/Folien.pdf)
 
 ## Abgabe
 
@@ -21,7 +25,7 @@ In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenig
 | Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
 | Video | [Achtminütiger Vortrag mit Lagerfilmen und animierten Diagrammen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
 | Teams-Aufnahme | [Skript mit Zeitmarken und Anleitung](vortrag/Sprechskript.md) · [PDF](vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) |
-| Präsentation | [14 Folien und sechs Anhangseiten](vortrag/Folien.pdf) · [Animierter Vortrag für acht Minuten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Präsentation | [Manuell mit Animationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html) · [14 Folien und sechs Anhangseiten](vortrag/Folien.pdf) · [Vortrag mit Zeitsteuerung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
 | Interaktiver Vergleich | [Offline-Simulation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
 | Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [3D-Szenen](medien/) |
 

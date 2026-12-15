@@ -1,6 +1,6 @@
 # Packmittelplanung · Dokumente und Downloads
 
-**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.2.0.zip)** · **[Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.2](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.2.0) · [Zur Projektübersicht](README.md)
+**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.3.0.zip)** · **[Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.3](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.3.0) · [Zur Projektübersicht](README.md)
 
 Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket enthält auch die Simulation, die animierten Folien, den Code, die trainierten Modelle und alle synthetischen Testergebnisse. Beide ZIP-Dateien vor dem Öffnen entpacken.
 
@@ -13,9 +13,17 @@ Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket e
 | Theorie aus acht Vorlesungswochen | [Vorlesungsseiten, Folien und Code](dokumentation/Vorlesungsbezug.md) | [Markdown](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/dokumentation/Vorlesungsbezug.md) |
 | Ergebnisse und Prüfungen | [Versuchsplan](projekt/README.md) · [Anleitung](ANLEITUNG.md) | [Prüfprotokoll](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/projekt/Pruefprotokoll.txt) |
 
-## Vortrag, Teams und Simulation
+## Präsentation zum Weiterklicken
 
-[Einen ersten Eindruck in 24 Sekunden gewinnen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) oder die [bewegte Vorschau auf GitHub](vortrag/Vorschau.webp) öffnen. Die vollständige Präsentation zeigt die Bestellentscheidung, den Druckwechsel und die Ergebnisse in zeitgesteuerten Schritten.
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
+
+Ein Klick, die Leertaste oder die rechte Pfeiltaste löst den nächsten Schritt aus. **F** öffnet das Vollbild, **R** wiederholt eine Animation und **A** wechselt zwischen Vortrag und Anhang. Die Folien wechseln ausschliesslich auf Eingabe. Die acht Minuten im Sprechskript dienen der Orientierung.
+
+[Weitere Tasten und Bedienung](vortrag/README.md) · [Private Browserfassung mit Anmeldung](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/Praesentation.html)
+
+## Weitere Dateien für Vortrag, Teams und Simulation
+
+[Einen ersten Eindruck in 24 Sekunden gewinnen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) oder die [bewegte Vorschau auf GitHub](vortrag/Vorschau.webp) öffnen. Die zeitgesteuerte Fassung aus Version 4.2 folgt dem Sprechskript automatisch.
 
 Das [Teams-Paket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip) enthält den stummen Acht-Minuten-Film, die PDF-Folien, das Skript, den Studienbericht, das Management Summary und eine Starthilfe. Die drei Textdokumente liegen als PDF und Word-Datei bei.
 
@@ -24,10 +32,10 @@ Das [Teams-Paket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-U
 | [Sprechskript auf GitHub](vortrag/Sprechskript.md) · [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Sprechskript.docx) | Seite 1 erklärt die Teams-Aufnahme. Auf den Seiten 2 bis 5 stehen die Zeitmarken und der Text. Seite 6 beantwortet Rückfragen. |
 | [Vortrag · MP4 · 08:00](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag_8min.mp4) | In Teams das Videofenster teilen, das Mikrofon einschalten und zum Film sprechen. |
 | [Folien ansehen](vortrag/Folien.pdf) · [PDF laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Folien.pdf) | 14 Hauptfolien und sechs Anhangseiten mit Standbildern der Animationen. |
-| [Animierte Präsentation · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) | Mit **F** ins Vollbild, mit **T** starten oder pausieren und mit **A** den Anhang öffnen. [Alle Tasten](vortrag/README.md) |
+| [Zeitgesteuerte Fassung · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) | Mit **F** ins Vollbild, mit **T** starten oder pausieren und mit **A** den Anhang öffnen. [Alle Tasten](vortrag/README.md) |
 | [Interaktive Simulation · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/projekt/Simulation.html) | In «Abgabe · PPO und A2C» das «Beispiel aus dem Vortrag» wählen. Die erste Testwoche zeigt die Bestellwahrscheinlichkeiten und die Bewertung des Critics. |
 
-**Falls beim Klick auf HTML nur Text erscheint**, die Datei mit der Endung `.html` speichern oder das Gesamtpaket entpacken. Darin `vortrag/Vortrag.html` oder `projekt/Simulation.html` in Chrome oder Edge öffnen. Beide funktionieren offline ohne Python.
+**Falls beim Klick auf HTML nur Text erscheint**, die Datei mit der Endung `.html` speichern oder das Gesamtpaket entpacken. Für die manuelle Präsentation `vortrag/Praesentation.html` in Chrome oder Edge öffnen. Für die Simulation `projekt/Simulation.html` wählen.
 
 ## Filme und Bilder einzeln verwenden
 
@@ -63,7 +71,7 @@ Die [Zuordnung zur Vorlesung](dokumentation/Vorlesungsbezug.md) verweist auf die
 
 Diese Links öffnen externe Dienste. Je nach Dienst sind Anmeldung und bestehende Projektberechtigungen erforderlich. Die GitHub-Dateien oben sind frei zugänglich.
 
-- **ChatGPT Sites** · [Simulation im Browser](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/) · [Geschützter Abgabebereich](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/) · [Animierte Folien](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/Vortrag.html)
+- **ChatGPT Sites** · [Simulation im Browser](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/) · [Geschützter Abgabebereich](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/) · [Zeitgesteuerte Folien](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/Vortrag.html)
 - **InVideo, früherer Stand 4.0** · [Projektübersicht](https://invideo.io/@sim-745881/packmittelplanung-teams-vortrag-8-minuten/notebook/page-2) · [Bestellprozess](https://invideo.io/@sim-745881/packmittelplanung-teams-vortrag-8-minuten/notebook/seq-3.1) · [Acht-Minuten-Vortrag](https://invideo.io/@sim-745881/packmittelplanung-teams-vortrag-8-minuten/notebook/seq-4.1)
 - **Frühere Entwürfe aus Version 3** · [Canva-Folien](https://www.canva.com/d/Uhg8EFzCOTOBCgp) · [Erster Videoschnitt](https://invideo.io/@sim-745881/packmittelplanung-teams-vortrag-8-minuten/tree/main/seq-1.1) · [Zweiter Videoschnitt](https://invideo.io/@sim-745881/packmittelplanung-teams-vortrag-8-minuten/notebook/seq-2.1)
 
@@ -71,4 +79,4 @@ Diese Links öffnen externe Dienste. Je nach Dienst sind Anmeldung und bestehend
 
 Die frühen Versuche verwenden andere Testjahre und teilweise andere Lagerregeln. Für die aktuellen Zahlen gilt der [Abschlussvergleich](projekt/vergleich/).
 
-[Erstbericht als PDF](dokumentation/archiv/Erstbericht.pdf) · [Erstbericht als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/dokumentation/archiv/Erstbericht.html) · [Erstlauf](dokumentation/archiv/Erstlauf.md) · [Modellprüfung](dokumentation/archiv/Modellpruefung.pdf) · [Abbildungen](dokumentation/archiv/figures/) · [Release 3.0](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v3.0.0) · [Release 4.0](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.0.0) · [Release 4.1](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.1.0)
+[Erstbericht als PDF](dokumentation/archiv/Erstbericht.pdf) · [Erstbericht als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/dokumentation/archiv/Erstbericht.html) · [Erstlauf](dokumentation/archiv/Erstlauf.md) · [Modellprüfung](dokumentation/archiv/Modellpruefung.pdf) · [Abbildungen](dokumentation/archiv/figures/) · [Release 3.0](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v3.0.0) · [Release 4.0](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.0.0) · [Release 4.1](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.1.0) · [Release 4.2](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.2.0)

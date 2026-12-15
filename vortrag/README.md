@@ -1,4 +1,26 @@
-# Vortrag und Wiedergabe
+# Präsentation zum Weiterklicken
+
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+
+Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
+
+| Eingabe | Wirkung |
+|---|---|
+| Klick oder Tippen auf die Folie, Leertaste, Pfeil rechts, Bild ab | Nächste Animation oder nächste Folie |
+| Pfeil links, Bild auf oder Rechtsklick auf die Folie | Einen Schritt zurück |
+| R | Aktuelle Animation wiederholen |
+| F | Vollbild ein- oder ausschalten |
+| H | Bedienelemente aus- oder einblenden |
+| Umschalt + Pfeil rechts oder links | Direkt zum Anfang der nächsten oder vorherigen Folie |
+| Pos1 oder Ende | Zum Titel oder zum Fazit springen |
+| A | Methodenanhang öffnen und zur gleichen Stelle im Vortrag zurückkehren |
+
+Die 14 Hauptfolien enthalten 48 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
+
+Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
+
+## Frühere Fassung mit Zeitsteuerung
+
 
 **[Teams-Paket mit Film und Dokumenten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Alle Projektdateien](../DOWNLOADS.md)
 
@@ -25,7 +47,7 @@ Das [Sprechskript](Sprechskript.md) enthält die Anleitung zur Teams-Aufnahme, d
 | 06:21 | Jedes der 500 Felder steht für ein Testjahr. Blau markiert die 384 Jahre, in denen die Variante mit Reserve das Serviceziel erreicht. |
 | 07:19 | Der Besteller prüft den Vorschlag und behält die Freigabe. |
 
-## Tastatur
+### Tasten der zeitgesteuerten Fassung
 
 | Taste | Funktion |
 |---|---|
