@@ -2,7 +2,7 @@
 
 **[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
 
-**[Präsentation und Sprechskript als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/download/v4.4.0/Klickpraesentation.zip)** · [Sprechtext für acht Minuten](vortrag/Sprechskript.md) · [Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json)
+**[Präsentation und Sprechskript als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Klickpraesentation.zip)** · [Sprechtext für acht Minuten](vortrag/Sprechskript.md) · [Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json)
 
 Nach dem Download die HTML-Datei im Browser öffnen. Mit **T** direkt zu Folie 6b springen. Zwei Klicks zeigen, wie sich die Bestellentscheidung in derselben Lagersituation nach 52’000 und 468’000 PPO-Schritten verändert. Die Datei funktioniert offline.
 

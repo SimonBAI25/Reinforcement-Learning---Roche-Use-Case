@@ -22,7 +22,7 @@ Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterk
 
 ## Trainingsdemo in 25 Sekunden
 
-[ZIP mit HTML und Sprechskript](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/download/v4.4.0/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML und Sprechskript](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|

@@ -17,7 +17,7 @@ Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket e
 
 **[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
 
-[Präsentation mit neutralem Sprechskript als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/download/v4.4.0/Klickpraesentation.zip) · [Modellstände](projekt/trainingsstaende/) · [PPO-Lauf prüfen](projekt/README.md#trainingsdemo-auf-folie-6b)
+[Präsentation mit neutralem Sprechskript als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Klickpraesentation.zip) · [Modellstände](projekt/trainingsstaende/) · [PPO-Lauf prüfen](projekt/README.md#trainingsdemo-auf-folie-6b)
 
 Mit **T** beginnt die Trainingsdemo auf Folie 6b. Zwei weitere Klicks zeigen den ersten geprüften und den ausgewählten Stand. Ein Klick, die Leertaste oder die rechte Pfeiltaste löst den nächsten Schritt aus. **F** öffnet das Vollbild, **R** wiederholt eine Animation und **A** wechselt zwischen Vortrag und Anhang. Die Folien wechseln ausschliesslich auf Eingabe. Die acht Minuten im Sprechskript dienen der Orientierung.
 
