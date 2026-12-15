@@ -1,6 +1,6 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
 Acht Minuten mit 14 Hauptfolien und der Trainingsdemo 6b. Du steuerst jede Animation selbst. Die sechs Anhangfolien sind für Rückfragen gedacht.
 
@@ -26,21 +26,21 @@ Plane 25 Sekunden für Folie 6b ein. Prüfe bei einer Probe drei Zeitmarken. Die
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Mache vorab eine kurze Probeaufnahme mit der Trainingsdemo. Die Zeiten gelten für die manuell gesteuerte HTML-Präsentation der Version 4.4.
+Mache vorab eine kurze Probeaufnahme mit der Trainingsdemo. Die Zeiten gelten für die manuell gesteuerte HTML-Präsentation der Version 4.5.
 
 ## Vom Blindflug zur Entscheidung
 
 ### 00:00–00:17 · 01 · Bestellen im Blindflug?
 
-*Auf die Titelfolie klicken. Die Lagerfahrt beginnt. Kurz in die Kamera schauen.*
+*Auf den Titel klicken. Während der Lagerfahrt zuerst das Lernziel, dann die Praxisfrage nennen.*
 
-Wie viel sollen wir heute bestellen? Der Lagerbestand ist bekannt, der Forecast liegt vor. Trotzdem bleibt die Entscheidung oft Gefühlssache. Woran erkennen wir, ob wir Engpässe vermeiden oder Material verschwenden?
+Warum bestellen wir manchmal nach Gefühl, obwohl ein Forecast vorliegt? Ich wollte Reinforcement Learning an einem konkreten Beispiel verstehen und prüfen, wie und wann es sich im Unternehmen sinnvoll einsetzen lässt.
 
 ### 00:17–00:57 · 02 · Wie heute bestellt wird
 
 *Nach dem Besteller mit dem nächsten Klick die Rollenbahn zeigen.*
 
-Stellen wir uns einen Besteller vor, der bedruckte Faltschachteln beschafft. Eine seiner Grundlagen ist der geplante Bedarf aus OMP. Für eine Woche im nächsten Monat sieht er hier rund zwanzigtausend Stück. Er prüft den Lagerbestand und die offenen Bestellungen. Doch wie verlässlich war der Forecast bisher? Ohne diese Kennzahl muss er die Reserve selbst einschätzen. Die Druckerei liefert erst in drei bis fünf Wochen. Wechselt dann der Aufdruck, kann der Rest der alten Version wertlos werden.
+Nehmen wir einen Besteller, der bedruckte Faltschachteln beschafft. Eine seiner Grundlagen ist der geplante Bedarf aus OMP. Für eine Woche im nächsten Monat sieht er hier rund zwanzigtausend Stück. Er prüft den Lagerbestand und die offenen Bestellungen. Doch wie verlässlich war der Forecast bisher? Ohne diese Kennzahl muss er die Reserve selbst einschätzen. Die Druckerei liefert erst in drei bis fünf Wochen. Wechselt dann der Aufdruck, kann der Rest der alten Version wertlos werden.
 
 ### 00:57–01:33 · 03 · Wie gut war der Forecast?
 
@@ -120,11 +120,11 @@ Wenn Lieferfähigkeit Vorrang hat, ist die Prognoseregel mit mehr Reserve intere
 
 Wie abhängig ist das Ergebnis vom Forecast? In einem separaten Stresstest habe ich den Plan um zwanzig Prozent gesenkt. Der tatsächliche Bedarf blieb gleich. Jetzt war die feste Regel am günstigsten. Sie nutzt die verzerrte Prognose gar nicht. Deshalb würde ich neben der Grösse des Fehlers auch seine Richtung überwachen.
 
-### 07:19–08:00 · 14 · Was der Besteller morgen sehen sollte
+### 07:19–08:00 · 14 · Was ich gelernt habe und wann sich RL lohnt
 
-*Mit der Entscheidung des Bestellers schliessen. Die letzten Sekunden für Blickkontakt nutzen.*
+*Auf die beiden Ziele vom Einstieg zurückkommen. Beim letzten Klick den Blick zur Kamera richten.*
 
-Was hilft also gegen den Blindflug? Ich würde dem Besteller zu jedem Plan den bisherigen Prognosefehler zeigen, und zwar passend zur Lieferzeit. Daneben sieht er einen Mengenvorschlag und die Folgen für Kosten, Verfügbarkeit und Ausschuss. Mit freigegebenen historischen Planständen würde ich zuerst die einfache Prognoseregel gegen die heutige Praxis testen. Anschliessend kann ein RL-Agent parallel Vorschläge machen. Die Freigabe bleibt beim Menschen. Mein Fazit ist, dass sich schon mit messbaren Prognosen und einer nachvollziehbaren Regel viel gewinnen lässt. Den zusätzlichen Nutzen von RL müssen echte Daten erst zeigen.
+Was habe ich gelernt? In der ersten Woche kosten vierzigtausend und sechzigtausend Schachteln im Modell gleich viel. Der Unterschied zeigt sich erst bei der Lieferung. Genau deshalb muss der Agent die Folgen über mehrere Wochen berücksichtigen. Was heisst das für die Praxis? Ich würde zuerst die Prognosefehler sichtbar machen und die einfache Regel mit bisherigen Bestellungen vergleichen. Ein RL-Agent könnte parallel Bestellmengen vorschlagen. Spart er bei gleicher Lieferfähigkeit genug, um den Aufwand zu rechtfertigen? Das müssen echte Daten zeigen. Die Freigabe bleibt beim Besteller.
 
 ## Fragen nach dem Vortrag
 

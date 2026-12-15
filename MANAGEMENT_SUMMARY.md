@@ -2,6 +2,8 @@
 
 [Alle Dokumente und Downloads](DOWNLOADS.md) · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/dokumentation/Management_Summary.docx)
 
+Die Fallstudie verfolgt zwei Ziele. Sie zeigt an einer Bestellentscheidung, wie ein Agent aus den späteren Folgen seiner Aktionen lernt. Sie prüft ausserdem, ob seine Mengenvorschläge dem Unternehmen gegenüber einer einfachen Prognoseregel einen messbaren Vorteil bringen.
+
 **Empfehlung.** Für ein bedrucktes Packmittel und einen Markt sollte die Disposition zuerst eine dynamische Prognoseregel mit der heutigen Bestellpraxis vergleichen. Ein lernender Agent kann im selben Rücktest Vorschläge liefern. Für eine automatische Bestellfreigabe reicht die Evidenz nicht aus.
 
 [Prozessfilm in 44 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Studienbericht](dokumentation/Studienbericht.pdf)

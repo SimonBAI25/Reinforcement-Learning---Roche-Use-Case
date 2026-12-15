@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -20,9 +20,15 @@ Die 14 Hauptfolien und der Einschub 6b enthalten zusammen 51 Schritte. Auf der S
 
 Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
 
+## Lernziel und Praxisfrage
+
+Auf der Titelfolie erscheinen mit der Lagerfahrt beide Ziele. Wie lernt der Agent aus den Folgen einer Bestellung? Wann rechtfertigt sein Nutzen im Unternehmen den Aufwand? Die Demo zeigt die Lernschritte. Das Fazit greift beide Fragen auf und schlägt vor, die Bestellmengen des Agenten bei gleicher Lieferfähigkeit mit denen einer einfachen Prognoseregel zu vergleichen.
+
+Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, einen Stand der Trainingsdemo 6b und sechs Anhangseiten. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
+
 ## Trainingsdemo in 25 Sekunden
 
-[ZIP mit HTML und Sprechskript](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
@@ -42,12 +48,11 @@ Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückst
 
 [24 Sekunden als MP4](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) zeigen eine Auswahl der Lagerszenen und Animationen. Die Kurzvorschau gehört nicht zur Vortragszeit.
 
-Das frühere Teams-Paket enthält das zum Film passende Skript der Version 4.2. Der Einschub 6b gehört ausschliesslich zur manuellen HTML-Präsentation.
+Das frühere Teams-Paket enthält das zum Film passende Skript der Version 4.2. Die beiden Projektziele und die Trainingsdemo 6b sind in der aktuellen Klickpräsentation und der zugehörigen PDF-Fassung enthalten.
 
 - [Bestellen im Blindflug?](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) ist die vollständige stumme Bildspur zur eigenen Moderation in Teams. Sie dauert genau acht Minuten, in Full HD mit 24 Bildern pro Sekunde.
 - [Bestellprozess](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) erklärt den Ist-Prozess in 44 Sekunden und zeigt den möglichen Beitrag von RL. Der Film kann separat abgespielt werden. Seine Laufzeit kommt nicht zu den acht Minuten hinzu.
 - [Vortrag.html](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) enthält beide 3D-Lagerfilme, neun KI-generierte Bildmotive und animierte Diagramme zu Prognosefehlern, Bestellmengen und Testergebnissen. Herunterladen und in einem aktuellen Browser mit H.264-Unterstützung öffnen.
-- [Folien.pdf](Folien.pdf) enthält die 14 Hauptfolien und sechs Anhangseiten. Die Filme erscheinen als Standbilder.
 
 ## Szenen im Vortrag
 

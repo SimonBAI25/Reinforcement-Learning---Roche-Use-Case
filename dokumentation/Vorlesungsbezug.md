@@ -2,6 +2,12 @@
 
 [Alle Dokumente und Downloads](../DOWNLOADS.md)
 
+## Lernziel und Anwendung im Unternehmen
+
+Ich wollte verstehen, wie aus einer betrieblichen Entscheidung eine Lernaufgabe wird. Im Simulator beobachtet der Agent unter anderem Bestand und Liefertermine, wählt eine Menge und erhält die negativen Wochenkosten als Belohnung. Das Beispiel auf den Folien 5 bis 6b zeigt, warum der Agent spätere Folgen einbeziehen muss.
+
+Mein zweites Ziel war zu prüfen, wie RL im Unternehmen die Disposition unterstützen könnte. Dazu vergleiche ich die Vorschläge der Agenten mit einfachen Bestellregeln. Die Folien 10 bis 14 zeigen, wie Kosten, Lieferfähigkeit und Ausschuss die Empfehlung beeinflussen. Der [Studienbericht](Studienbericht.pdf) greift beide Ziele auf den Seiten 1 und 10 auf.
+
 Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgestellten FHNW-Vorlesungen. Die [Folien](../vortrag/Folien.pdf) und der [Studienbericht](Studienbericht.pdf) verwenden dieselbe Beispielwoche wie die [Offline-Simulation](../projekt/Simulation.html). Die Kursunterlagen selbst werden nicht veröffentlicht.
 
 | Woche und PDF-Seiten | Theorie | Umsetzung oder Vergleich | Folien |
