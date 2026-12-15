@@ -45,7 +45,8 @@ def validation(model, cfg):
 
 
 class Track(BaseCallback):
-    def __init__(self, name, cfg, curves, checks):
+    def __init__(self, name, cfg, curves, checks, model_dir=MODEL_DIR):
+        self.model_dir = model_dir
         super().__init__()
         self.name, self.cfg, self.curves, self.checks = name, cfg, curves, checks
         self.best = float("inf")
@@ -64,7 +65,7 @@ class Track(BaseCallback):
         print(self.name, self.num_timesteps, "val CHF", round(cost), "stops", stops, flush=True)
         if cost < self.best:
             self.best = cost
-            self.model.save(MODEL_DIR / self.name)
+            self.model.save(self.model_dir / self.name)
 
     def _on_rollout_start(self):
         if self.num_timesteps and self.num_timesteps % (HORIZON * 500) == 0:
@@ -74,10 +75,11 @@ class Track(BaseCallback):
         self.assess()
 
 
-def train(run, stockout=250., seed=742, receipt=False):
+def train(run, stockout=250., seed=742, receipt=False, *, output=Path("."), tracker=Track):
     torch.set_num_threads(1)
-    MODEL_DIR.mkdir(exist_ok=True)
-    RESULTS.mkdir(exist_ok=True)
+    models, results = Path(output) / MODEL_DIR, Path(output) / RESULTS
+    models.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
     cfg = Config(stockout=stockout,on_receipt=receipt)
     name = ("receipt_" if receipt else "") + f"ppo_{run}_{stockout:g}_{seed}"
     vector = DummyVecEnv([lambda i=i: TrainingStream(i,cfg) for i in range(N_ENVS)])
@@ -85,12 +87,12 @@ def train(run, stockout=250., seed=742, receipt=False):
                 policy_kwargs=dict(net_arch=dict(pi=[64,64], vf=[64,64])),
                 learning_rate=RATES[run], gamma=.99, gae_lambda=.95,
                 ent_coef=.005, clip_range=.2, seed=seed, device="cpu", verbose=0)
-    with (RESULTS/f"{name}_train.csv").open("w", newline="") as a, \
-            (RESULTS/f"{name}_valid.csv").open("w", newline="") as b:
+    with (results/f"{name}_train.csv").open("w", newline="") as a, \
+            (results/f"{name}_valid.csv").open("w", newline="") as b:
         curves, checks = csv.writer(a), csv.writer(b)
         curves.writerow(["steps", "scenario_seed", "episode_reward"])
         checks.writerow(["steps", "mean_chf", "mean_backlog_weeks"])
-        model.learn(total_timesteps=TRAIN_YEARS*HORIZON, callback=Track(name,cfg,curves,checks))
+        model.learn(total_timesteps=TRAIN_YEARS*HORIZON, callback=tracker(name, cfg, curves, checks, models))
     vector.close()
 
 

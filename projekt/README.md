@@ -2,6 +2,24 @@
 
 [Alle Dokumente und Downloads](../DOWNLOADS.md)
 
+## Trainingsdemo auf Folie 6b
+
+Die [manuelle Präsentation](../vortrag/README.md) spielt gespeicherte Zustände des PPO-Laufs `receipt_ppo_B_250_742` ab. Sie benötigt weder Python noch eine Netzwerkverbindung. Für die Reproduktion aus dem Ordner `projekt` die [Projektumgebung](../README.md#installation-und-prüfung) verwenden.
+
+| Stand | Wahrscheinlichkeit für 60’000 Stück | Gewählte Menge | Lager Ende Woche 5 | Mittlere Jahreskosten der Validierung |
+|---|---:|---:|---:|---:|
+| Initialisierung | 14.27 % | 40’000 | 19’678 | CHF 277’521 |
+| 52’000 Schritte | 34.75 % | 60’000 | 39’678 | CHF 62’281 |
+| 468’000 Schritte | 98.42 % | 60’000 | 39’678 | CHF 60’832 |
+
+PPO trainiert mit Stable-Baselines3 in 20 Gymnasium-Umgebungen. 250 Rollouts mit je 104 Schritten pro Umgebung ergeben 520’000 Übergänge. Die [zehn regulären Validierungen](results/receipt_ppo_B_250_742_valid.csv) decken jeweils dieselben 40 separaten Jahre ab. Sie bestimmen die Modellwahl. Am Ende kostet der Stand bei 520’000 Schritten im Mittel CHF 62’832. Die nachträglich ausgewertete Initialisierung dient nur der Veranschaulichung.
+
+Der [Abspielcode](trainingsdemo.py) verwendet das erste synthetische Testjahr mit Seed 6’000’000. Die zwölf Vorlaufwochen folgen dem bereits ausgewählten Modell. Jeder Stand erhält danach eine Kopie derselben Umgebung. Die linke Kurve fragt jeden Actor für die **identische erste Beobachtung** ab. Die rechte Grafik simuliert fünf Wochen mit eigenen Folgeentscheidungen je Stand. Die Auswahl erfolgt deterministisch über das Maximum der sieben Wahrscheinlichkeiten. Der Reward im Training entspricht den negativen Wochenkosten geteilt durch 10’000. Modellwahl und Training verwenden keine Daten aus dem Testjahr.
+
+- `python trainingsdemo.py --pruefen` lädt die [14 Stände](trainingsstaende/), prüft Gewichte und Validierung und gleicht die [Daten](vergleich/trainingsdemo.json) mit HTML und [Beispielwoche](vergleich/lernbeispiel.csv) ab. Nur vertrauenswürdige Modelle laden.
+- `python trainingsdemo.py` wiederholt diesen einen Lauf auf der CPU, speichert die Stände in einem neuen Ordner `lokal/trainingsdemo` und vergleicht beide Protokolle und die ausgewählten Gewichte mit der Referenz. Für weitere Versuche einen neuen Ordner angeben, z. B. `python trainingsdemo.py lokal/wiederholung`. Andere Bibliotheksversionen oder CPU-Architekturen können zu abweichenden Rechenergebnissen führen.
+- `python trainingsdemo.py --auswerten lokal/trainingsdemo` prüft den vorhandenen Lauf ohne erneutes Training. Die Referenzmodelle und die veröffentlichten Testdaten bleiben unverändert.
+
 ## Abschlussvergleich 4.0
 
 Die Referenzmodelle und die Szenarien entsprechen der Version 3.0. Alle vier Ergebnisordner wurden mit den gespeicherten Modellen erneut berechnet und mit den ursprünglichen CSV-Dateien abgeglichen. Die Erweiterung ergänzt eine Auswertung zu Kosten und Materialverlust und den [Bezug zur Vorlesung](../dokumentation/Vorlesungsbezug.md).

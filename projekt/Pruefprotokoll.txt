@@ -58,3 +58,11 @@ service 5200 Wochen, 500 Jahreswerte geprüft
 Sechs Trainingsprotokolle vollständig.
 Servicetest geprüft. 36 Varianten, 26000 Wochen, 3000 Jahreswerte einschliesslich der Kontrollauswahl.
 Abschlussprüfung erfolgreich. 4’500 Jahreswerte, 26’000 Wochen, sechs Modelle, Prognosen und gepaarte Intervalle.
+
+Ergänzung 4.4 · Trainingsdemo
+34 Tests und vier Rechenprüfungen erneut bestanden.
+PPO B 742 mit Kapazitätsprüfung bei Eingang, 520’000 Schritte wiederholt.
+10’000 Trainingsjahre und 10 Validierungszeilen stimmen mit den CSV-Referenzen überein.
+Ausgewähltes Modell bei 468’000 Schritten, alle Policy- und Critic-Gewichte identisch.
+14 Stände, HTML-Daten und erste fünf Messwochen mit trainingsdemo.py --pruefen abgeglichen.
+Chromium im Offline-Test, 51 Schritte vorwärts und rückwärts, sechs Anhangseiten und Sprung per T geprüft.

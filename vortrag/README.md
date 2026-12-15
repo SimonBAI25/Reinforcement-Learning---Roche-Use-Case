@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -8,6 +8,7 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 |---|---|
 | Klick oder Tippen auf die Folie, Leertaste, Pfeil rechts, Bild ab | Nächste Animation oder nächste Folie |
 | Pfeil links, Bild auf oder Rechtsklick auf die Folie | Einen Schritt zurück |
+| T | Trainingsdemo auf Folie 6b von vorne starten |
 | R | Aktuelle Animation wiederholen |
 | F | Vollbild ein- oder ausschalten |
 | H | Bedienelemente aus- oder einblenden |
@@ -15,9 +16,22 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 | Pos1 oder Ende | Zum Titel oder zum Fazit springen |
 | A | Methodenanhang öffnen und zur gleichen Stelle im Vortrag zurückkehren |
 
-Die 14 Hauptfolien enthalten 48 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
+Die 14 Hauptfolien und der Einschub 6b enthalten zusammen 51 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
 
 Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
+
+## Trainingsdemo in 25 Sekunden
+
+[ZIP mit HTML und Sprechskript](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/download/v4.4.0/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx)
+
+| Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
+|---|---|---|
+| 03:13 | Nach Folie 6 weiterklicken oder T drücken | Alle Mengen sind fast gleich wahrscheinlich. Das untrainierte Netz wählt 40’000 Stück. |
+| 03:21 | Weiter | Nach 52’000 Schritten wählt das Netz 60’000 Stück. Der Bestand ändert sich erst beim Wareneingang in Woche 5. |
+| 03:28 | Weiter | Nach 468’000 Schritten entfallen 98.42 % auf diese Menge. Das Modell hat die niedrigsten mittleren Validierungskosten. |
+| 03:38 | Weiter zu Folie 7 | Training, Validierung und Test unterscheiden. |
+
+Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückstand in Woche 4. Die linke Kurve zeigt die Wahrscheinlichkeit **einer Aktion in einer festen Situation**. Für den Vergleich der Verfahren zählen die Jahresergebnisse. [Daten und Prüfablauf](../projekt/README.md#trainingsdemo-auf-folie-6b)
 
 ## Frühere Fassung mit Zeitsteuerung
 
@@ -28,7 +42,7 @@ Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterk
 
 [24 Sekunden als MP4](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) zeigen eine Auswahl der Lagerszenen und Animationen. Die Kurzvorschau gehört nicht zur Vortragszeit.
 
-Das [Sprechskript](Sprechskript.md) enthält die Anleitung zur Teams-Aufnahme, den Text für alle 14 Hauptfolien und Antworten auf Rückfragen. Für die Aufnahme die [PDF-Fassung](Sprechskript.pdf) auf einem zweiten Gerät öffnen oder die [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) anpassen.
+Das frühere Teams-Paket enthält das zum Film passende Skript der Version 4.2. Der Einschub 6b gehört ausschliesslich zur manuellen HTML-Präsentation.
 
 - [Bestellen im Blindflug?](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) ist die vollständige stumme Bildspur zur eigenen Moderation in Teams. Sie dauert genau acht Minuten, in Full HD mit 24 Bildern pro Sekunde.
 - [Bestellprozess](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) erklärt den Ist-Prozess in 44 Sekunden und zeigt den möglichen Beitrag von RL. Der Film kann separat abgespielt werden. Seine Laufzeit kommt nicht zu den acht Minuten hinzu.
@@ -60,7 +74,7 @@ Das [Sprechskript](Sprechskript.md) enthält die Anleitung zur Teams-Aufnahme, d
 
 ## Wo die Theorie sichtbar wird
 
-Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Folie 7 zeigt die Validierungskosten pro Prüfzeitpunkt für den Modellstart 742. Die Ausschussmengen beim Druckwechsel auf Folie 9 stammen aus einem früheren Versuch. Die Jahresergebnisse ab Folie 10 basieren auf den neuen Testjahren ab 6’000’000. Folie 13 zeigt einen eigenständigen Stresstest.
+Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Folie 6b wiederholt diese Entscheidung mit gespeicherten Modellständen. Folie 7 zeigt die Validierungskosten pro Prüfzeitpunkt für den Modellstart 742. Die Ausschussmengen beim Druckwechsel auf Folie 9 stammen aus einem früheren Versuch. Die Jahresergebnisse ab Folie 10 basieren auf den neuen Testjahren ab 6’000’000. Folie 13 zeigt einen eigenständigen Stresstest.
 
 [Vorlesungsbezug mit PDF-Seiten und Code](../dokumentation/Vorlesungsbezug.md) · [Studienbericht](../dokumentation/Studienbericht.pdf) · [3D-Szenen](../medien/)
 

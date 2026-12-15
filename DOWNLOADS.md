@@ -1,6 +1,6 @@
 # Packmittelplanung · Dokumente und Downloads
 
-**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.3.0.zip)** · **[Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.3](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.3.0) · [Zur Projektübersicht](README.md)
+**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.4.0.zip)** · **[Früheres Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.4](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.4.0) · [Zur Projektübersicht](README.md)
 
 Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket enthält auch die Simulation, die animierten Folien, den Code, die trainierten Modelle und alle synthetischen Testergebnisse. Beide ZIP-Dateien vor dem Öffnen entpacken.
 
@@ -15,23 +15,25 @@ Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket e
 
 ## Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.3.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
 
-Ein Klick, die Leertaste oder die rechte Pfeiltaste löst den nächsten Schritt aus. **F** öffnet das Vollbild, **R** wiederholt eine Animation und **A** wechselt zwischen Vortrag und Anhang. Die Folien wechseln ausschliesslich auf Eingabe. Die acht Minuten im Sprechskript dienen der Orientierung.
+[Präsentation mit neutralem Sprechskript als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/download/v4.4.0/Klickpraesentation.zip) · [Modellstände](projekt/trainingsstaende/) · [PPO-Lauf prüfen](projekt/README.md#trainingsdemo-auf-folie-6b)
+
+Mit **T** beginnt die Trainingsdemo auf Folie 6b. Zwei weitere Klicks zeigen den ersten geprüften und den ausgewählten Stand. Ein Klick, die Leertaste oder die rechte Pfeiltaste löst den nächsten Schritt aus. **F** öffnet das Vollbild, **R** wiederholt eine Animation und **A** wechselt zwischen Vortrag und Anhang. Die Folien wechseln ausschliesslich auf Eingabe. Die acht Minuten im Sprechskript dienen der Orientierung.
 
 [Weitere Tasten und Bedienung](vortrag/README.md) · [Private Browserfassung mit Anmeldung](https://packmittel-simulation-kau-7h2q.dear-degu-1307.chatgpt.site/abgabe/Praesentation.html)
 
 ## Weitere Dateien für Vortrag, Teams und Simulation
 
-[Einen ersten Eindruck in 24 Sekunden gewinnen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) oder die [bewegte Vorschau auf GitHub](vortrag/Vorschau.webp) öffnen. Die zeitgesteuerte Fassung aus Version 4.2 folgt dem Sprechskript automatisch.
+[Einen ersten Eindruck in 24 Sekunden gewinnen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) oder die [bewegte Vorschau auf GitHub](vortrag/Vorschau.webp) öffnen. Die zeitgesteuerte Fassung aus Version 4.2 verwendet das damalige Skript ohne Folie 6b.
 
 Das [Teams-Paket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip) enthält den stummen Acht-Minuten-Film, die PDF-Folien, das Skript, den Studienbericht, das Management Summary und eine Starthilfe. Die drei Textdokumente liegen als PDF und Word-Datei bei.
 
 | Datei | Wofür sie gedacht ist |
 |---|---|
-| [Sprechskript auf GitHub](vortrag/Sprechskript.md) · [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Sprechskript.docx) | Seite 1 erklärt die Teams-Aufnahme. Auf den Seiten 2 bis 5 stehen die Zeitmarken und der Text. Seite 6 beantwortet Rückfragen. |
+| [Sprechskript auf GitHub](vortrag/Sprechskript.md) · [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.4.0/vortrag/Sprechskript.docx) | Seite 1 erklärt die Teams-Aufnahme. Auf den Seiten 2 bis 5 stehen die Zeitmarken und der Text. Seite 6 beantwortet Rückfragen. |
 | [Vortrag · MP4 · 08:00](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag_8min.mp4) | In Teams das Videofenster teilen, das Mikrofon einschalten und zum Film sprechen. |
-| [Folien ansehen](vortrag/Folien.pdf) · [PDF laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Folien.pdf) | 14 Hauptfolien und sechs Anhangseiten mit Standbildern der Animationen. |
+| [Folien ansehen](vortrag/Folien.pdf) · [PDF laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Folien.pdf) | Die statischen Folien der Version 4.2 enthalten keine Trainingsdemo. |
 | [Zeitgesteuerte Fassung · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) | Mit **F** ins Vollbild, mit **T** starten oder pausieren und mit **A** den Anhang öffnen. [Alle Tasten](vortrag/README.md) |
 | [Interaktive Simulation · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/projekt/Simulation.html) | In «Abgabe · PPO und A2C» das «Beispiel aus dem Vortrag» wählen. Die erste Testwoche zeigt die Bestellwahrscheinlichkeiten und die Bewertung des Critics. |
 

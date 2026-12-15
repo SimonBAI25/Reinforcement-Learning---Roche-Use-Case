@@ -7,13 +7,13 @@ Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgest
 | Woche und PDF-Seiten | Theorie | Umsetzung oder Vergleich | Folien |
 |---|---|---|---|
 | 3 · 10, 15–20, 30–34 | MDP, Policy und modellfreies Lernen | [Zustand und Übergang](../projekt/inventory.py). Die simulierte Umgebung erzeugt Zustandsfolgen. Die Agenten lernen ohne eigenes Übergangsmodell. | 4, A1 |
-| 4 · 23–31, 39–46 | Banditen, Exploration und Exploitation | Eine Bestellung beeinflusst spätere Wochen. Das [Training](../projekt/train.py) zieht Aktionen aus der Policy. Der [Test](../projekt/review.py) nimmt ihr Maximum. | 4, 7 |
+| 4 · 23–31, 39–46 | Banditen, Exploration und Exploitation | Eine Bestellung beeinflusst spätere Wochen. Das [Training](../projekt/train.py) zieht Aktionen aus der Policy. Der [Test](../projekt/review.py) nimmt ihr Maximum. | 4, 6b, 7 |
 | 6 · 18–23, 30–37 | State Value, Action Value, Monte Carlo und TD | Der [Critic](../projekt/lernbeispiel.py) schätzt die künftige Belohnung. Ein TD-Ziel nutzt zusätzlich eine Folgeschätzung, Monte Carlo den ganzen beobachteten Return. | 5, 6, A2 |
 | 7 · 26–33, 56–64 | Bellman-Rekursion, dynamische Programmierung und TD | Der [Rechenweg](../projekt/vergleich/lernbeispiel.csv) stellt Belohnung und abgezinsten Folgewert der bisherigen Erwartung gegenüber. Die Übergangsmatrix wird nicht tabelliert. | 6, A2 |
 | 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, A3 |
 | 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 4, 5, A1 |
 | 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 13 |
-| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, A2–A4 |
+| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, A2–A4 |
 
 ## Ein Schritt mit echten Modellausgaben aus synthetischen Daten
 
@@ -28,6 +28,12 @@ Die [ersten 52 Wochen](../projekt/vergleich/lernbeispiel.csv) enthalten je siebe
 ```
 
 Das Vorzeichen zeigt, dass der Schritt besser ausfiel als erwartet. Es beweist keine optimale Entscheidung. Generalized Advantage Estimation kombiniert im Training mehrere TD-Fehler mit den Gewichten 1, γλ, (γλ)² und so weiter. Dabei gelten γ = 0.99 und λ = 0.95. Die vollständige Rechnung steht im Bericht auf Seite 5.
+
+## Vom Training zur Entscheidung auf Folie 6b
+
+In der [Klickpräsentation](../vortrag/README.md) öffnet **T** die PPO-Demo. Während des Trainings zieht das Verfahren Aktionen aus der Policy und sammelt dadurch unterschiedliche Erfahrungen. In der Wiedergabe wird die wahrscheinlichste Menge gewählt. Vor dem Training hat 40’000 Stück mit 14.38 % einen knappen Vorsprung. Nach 52’000 und 468’000 Schritten liegt 60’000 vorn. Die Kurve zeigt nur die Wahrscheinlichkeit für 60’000 Stück in der vorgegebenen Lagersituation. Sie misst weder Forecastgüte noch Lieferfähigkeit.
+
+Die Bestellung löst einmalig CHF 800 aus, unabhängig von der positiven Menge. Der Bestand bis zur Lieferung ist in diesem Beispiel gleich. Daher ist auch der skalierte Reward der ersten Woche identisch. Erst vier Wochen später trifft die abweichende Bestellung ein. Diese Verzögerung erklärt, warum der Agent künftige Kosten berücksichtigen muss. [Rechenweg und Modellstände](../projekt/README.md#trainingsdemo-auf-folie-6b)
 
 ## Übertragung der A2C-Übung
 
