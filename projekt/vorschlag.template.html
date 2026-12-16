@@ -1,0 +1,118 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packmittelplanung · Bestellvorschlag prüfen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4fa;color:#093253;font:16px/1.4 Arial,sans-serif}header{background:#00376c;color:#fff}
+header>div,main{max-width:1120px;margin:auto;padding:16px 24px}
+header>div,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header>div{justify-content:space-between}
+small,.sub,summary{font-size:14px;color:#40607a}header small{color:#cde8ff}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,3.1vw,39px);letter-spacing:-.9px;line-height:1.12;margin-top:7px}
+h2{font-size:22px;letter-spacing:-.3px}a{color:#035eb9}nav{margin:17px 0}
+button,select{font:inherit;color:#0052a4;background:white;border:1px solid #aabed3;border-radius:5px;padding:8px 12px;cursor:pointer}
+button:hover{background:#dcefff}button.active,button.blue{background:#005eb8;color:white;border-color:#005eb8}button:disabled{opacity:.35;cursor:default}#jump{margin-left:auto}
+section{background:white;padding:22px 24px;margin-bottom:17px}article{min-width:0}
+.grid{display:grid;grid-template-columns:46% 1fr;gap:26px;padding-top:7px}
+canvas{display:block;width:100%;aspect-ratio:760/414;background:#e4f2fa}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpis>div{display:flex;flex-direction:column;justify-content:space-between}
+.kpis b{font-size:clamp(17px,2.1vw,25px);font-weight:550;line-height:1.3;letter-spacing:-.6px}
+.teal{color:#006960}.line{display:flex;justify-content:space-between;border-bottom:1px solid #dde7f1;padding:8px 0;gap:16px}
+.line b{white-space:nowrap}.label{font-size:13px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#005db5;margin-bottom:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;column-gap:17px;margin:16px 0}
+.pair>div{background:#eef4fc;padding:13px 17px;border-top:3px solid #146ec5}.pair>div:last-child{background:#e3f6f4;border-color:#00796c;color:#00615a}
+.pair strong{display:block;font-size:32px}.decision{font-size:15px;color:#385875;margin-top:12px}
+#status{font-weight:600;min-height:22px;color:#006961;margin:9px 0}
+summary{cursor:pointer;color:#0059b2;font-weight:bold}details>p{margin:10px 0 0;font-size:15px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #dbe5ec}
+td:first-child,th:first-child{text-align:left}th{color:#45637d;font-weight:500}tbody tr:first-child{background:#e4f6f4;color:#005a51;font-weight:bold}tbody tr:nth-child(2){background:#edf5ff}#outcome{background:#eff5fb;padding:13px;margin-top:9px}
+@media(max-width:845px){.grid{grid-template-columns:1fr}.pair>div{padding:9px}.pair strong{font-size:25px}main,section,header>div{padding:14px}#jump{margin:0}.kpis small{font-size:13px}.line{font-size:15px}nav{gap:6px}button,select{padding:8px;font-size:15px}}
+</style></head>
+<body><header><div><b>Packmittelplanung &nbsp; / &nbsp; Disposition</b><small>Studienprojekt · synthetische Daten · keine echte Bestellung</small></div></header>
+<main>
+<h1>Welche Menge würdest du bestellen?</h1>
+<p>Die Prognose liefert den Bedarf. PPO passt die Reserve an. Du prüfst den Vorschlag. <a href="#bilanz">Zum 95-%-Test</a></p>
+<nav><label>Testjahr <select id="year"></select></label><label>Woche <select id="week"></select></label>
+<button id="prev" aria-label="Vorige Woche">←</button><button id="next" aria-label="Nächste Woche">→</button>
+<button id="jump">Nächste Abweichung</button><button id="switch">Druckwechsel</button></nav>
+<section><div class="grid">
+<article><div class="label">01 &nbsp; Lager und Plan</div>
+<h2 id="date"></h2>
+<canvas width="1520" height="828" aria-label="Schematische Lagerhalle mit dem Bestand vor dem Verbrauch"></canvas>
+<div class="kpis"><div><small>Nettobestand</small><b id="net"></b></div><div><small>Im Zulauf</small><b id="pipe"></b></div><div><small>Plan in 4 Wochen</small><b id="forecast"></b></div></div>
+<p id="notice"></p>
+<details><summary id="quality"></summary>
+<p id="hist"></p><p>WAPE misst die Summe der absoluten Fehler im Verhältnis zum Gesamtbedarf. Ein positiver Bias bedeutet, dass der Plan den Bedarf insgesamt überschätzt. Die Kennzahlen dienen der Person, die den Vorschlag prüft.</p></details></article>
+<article><div class="label">02 &nbsp; Bestellvorschlag</div>
+<h2>Wie verändert PPO die Reserve?</h2>
+<div class="line">Bestand mit offenen Lieferungen<b id="pos"></b></div>
+<div class="line">Bestellgrenze ohne PPO<b id="point"></b></div>
+<div class="line">Anpassung durch PPO<b class="teal" id="offset"></b></div>
+<div class="line">Neue Bestellgrenze<b id="new"></b></div>
+<div class="pair"><div>Ohne PPO<strong id="rule"></strong>Stück</div><div>Mit PPO<strong id="ppo"></strong>Stück</div></div>
+<p id="reason"></p><div class="row"><button id="ok">Vormerken</button><button id="check">Rückfrage</button><button id="later" class="blue">Verlauf ansehen</button></div>
+<p id="status" role="status"></p>
+<p id="outcome" hidden></p>
+<p class="sub">Deine Markierung gilt nur bis zum Neuladen. Die Wiedergabe folgt dem gespeicherten PPO-Lauf. Kein Auftrag wird ausgelöst.</p></article>
+</div>
+<details style="margin-top:12px"><summary>Wie wird die Bestellmenge berechnet?</summary>
+<p>Die Bestellgrenze berücksichtigt Verbrauch und Unsicherheit während der Lieferfrist sowie den erwarteten Restbestand beim Druckwechsel. PPO kann sie um bis zu 15’000 Stück verändern. Liegt der Bestand einschliesslich Zulauf auf oder unter der Grenze, füllt die Regel bis zur Grenze plus 40’000 Stück auf. Die Bestellung wird auf 10’000er-Lose aufgerundet und auf 60’000 Stück begrenzt.</p>
+<p>Beide Vorschläge oben gelten für denselben beobachteten Lagerzustand. Der Jahresvergleich unten lässt dagegen jedes Verfahren seine eigenen Bestände aufbauen. Die ersten zehn Testjahre sind auswählbar. Fahrzeuge und Paletten sind symbolisch. Zahlen in Stück sind einzeln gerundet.</p></details>
+</section>
+<section id="bilanz"><div class="label">03 &nbsp; Unabhängige Testjahre</div>
+<h2>Welche Verfahren erreichen im Mittel 95 %?</h2>
+<p class="sub">1’000 gleiche Jahresverläufe pro Verfahren · 52 Messwochen je Jahr · Beträge in Modellfranken</p>
+<div style="overflow:auto"><table><thead><tr><th>Verfahren</th><th>Bedarf gedeckt</th><th>Jahre ≥ 95 %</th><th>Kosten</th><th>davon Lager</th><th>Ausschuss</th></tr></thead><tbody></tbody></table></div>
+<p id="summary" style="margin-top:14px"></p>
+<p class="sub">«Bedarf gedeckt» misst den durchschnittlichen Anteil vollständig und sofort belieferter Bedarfswochen. Die Spalte daneben zählt einzelne Jahre, die das Ziel erreichen. «Regel 95» ist die separat für dieses Ziel ausgewählte Regel. «Ohne PPO» nutzt die identische Ausgangsformel des Hybridmodells. Ausschuss in Stück pro Jahr.</p>
+</section></main>
+<script>
+__SCENE95__
+const dataset=__DATA95__;
+const rows=dataset.rows.map(a=>Object.fromEntries(dataset.cols.map((c,i)=>[c,a[i]])));
+const $=id=>document.getElementById(id);
+const fmt=x=>Math.round(x).toLocaleString('en-US').replaceAll(',','’'), qty=x=>fmt(x*1000), pct=x=>x.toFixed(2)+' %';
+const put=(id,text)=>$(id).textContent=text;
+const draw=Halle(document.querySelector('canvas')),marks=new Map();
+let ix=0,frame=0;
+for(let y=1;y<=10;y++)$('year').add(new Option(y,y));
+for(let w=1;w<=52;w++)$('week').add(new Option(w,w));
+function mark(s){
+ if(s)marks.set(ix,s);
+ let state=marks.get(ix);
+ for(const key of ['ok','check'])$(key).classList.toggle('active',key===state);
+ put('status',!state?'':state==='ok'?'Für die Prüfung vorgemerkt.':'Rückfrage an Planung vorgemerkt.');
+}
+function show(i){
+ ix=i;const d=rows[ix];
+ $('year').value=d.year;$('week').value=d.week;$('prev').disabled=!i;$('next').disabled=i===rows.length-1;
+ put('date','Testjahr '+d.year+'  /  Woche '+d.week);
+ for(const [key,val] of Object.entries({net:d.net,pipe:d.pipeline,forecast:d.forecast,pos:d.position,point:d.point,new:d.point+d.adjustment,rule:d.neutral,ppo:d.order}))put(key,qty(val));
+ put('offset',(d.adjustment>0?'+':'')+qty(d.adjustment));
+ put('notice',d.notice===0?'Kein Druckwechsel angekündigt.':d.notice===1?'Der Aufdruck wechselt am Ende dieser Woche.':'Druckwechsel in '+d.notice+' Wochen, diese Woche eingeschlossen.');
+ put('quality','4-Wochen-Prognose · WAPE '+pct(d.wape)+' · Bias '+pct(d.bias));
+ put('hist','Vergleich von '+d.n+' bereits abgeschlossenen Wochen einschliesslich Vorlauf. Für jede Woche zählt der vier Wochen zuvor verfügbare Plan.');
+ put('reason',!d.order?'Die Bestandsposition liegt über der neuen Grenze. PPO schlägt vor, diese Woche abzuwarten.':'Die Bestandsposition erreicht oder unterschreitet die neue Grenze. Bestellvorschlag in 10’000er-Losen.');
+ $('outcome').hidden=true;put('later','Verlauf ansehen');mark();
+ cancelAnimationFrame(frame);const start=performance.now();
+ function paint(t){
+   const k=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,Math.max(0,(t-start)/1300));
+   draw(0,k,[1000*d.net,0,0,0],150000,'#006cc2');
+   if(k<1)frame=requestAnimationFrame(paint);
+ }paint(start);
+}
+function find(fn){for(let k=1;k<=rows.length;k++){let i=(ix+k)%rows.length;if(fn(rows[i])){show(i);return}}}
+$('jump').onclick=()=>find(d=>d.order!==d.neutral);
+$('switch').onclick=()=>find(d=>d.notice===1);
+$('prev').onclick=()=>show(ix-1);$('next').onclick=()=>show(ix+1);
+$('year').onchange=$('week').onchange=()=>show(52*($('year').value-1)+Number($('week').value)-1);
+$('ok').onclick=()=>mark('ok');$('check').onclick=()=>mark('check');
+$('later').onclick=()=>{
+ const d=rows[ix];$('outcome').hidden=!$('outcome').hidden;
+ put('later',$('outcome').hidden?'Verlauf ansehen':'Ausblenden');
+ put('outcome','Tatsächlicher Bedarf dieser Woche '+qty(d.actual)+' Stück. Rückstand am Ende '+qty(d.missing)+', Ausschuss '+qty(d.scrap)+'. Eine heutige Bestellung trifft frühestens in drei Wochen ein.');
+};
+const names={PPO95:'Hybrid mit PPO',Regel95:'Regel 95',OhnePPO:'Ohne PPO',Reserve:'Bisherige Reserve',Prognose:'Prognoseregel',Material:'PPO Material',Kosten:'PPO Kosten'};
+document.querySelector('tbody').innerHTML=dataset.results.map(r=>'<tr>'+[names[r.plan],pct(r.service),fmt(r.year95*10),fmt(r.cost),fmt(r.holding),fmt(r.scrap)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+const a=dataset.results[0];
+put('summary','Hybrid mit PPO · Das 95-%-Intervall für die mittlere Lieferfähigkeit reicht von '+pct(a.lo)+' bis '+pct(a.hi)+'. In '+fmt(1000-a.year95*10)+' Jahren liegt der Wert unter 95 %.');
+show(0);
+</script></body></html>

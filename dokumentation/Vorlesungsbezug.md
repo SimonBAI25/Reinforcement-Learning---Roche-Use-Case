@@ -21,6 +21,12 @@ Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgest
 | 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 11 |
 | 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 12–13, A2–A4 |
 
+## Serviceziel auf Folie 13b
+
+Die [Gymnasium-Umgebung](../projekt/hybrid95.py) aus dem 95-%-Test erweitert den Zustand um drei abgeleitete Merkmale. Sie verwendet sieben diskrete Aktionen zur Anpassung der Reserve (Woche 3 und 10). Die Belohnung berücksichtigt Kosten, Ausschuss und eine im Training veränderliche Strafe für verfehlte Bedarfswochen. PPO passt mit Actor und Critic die Policy und die Wertschätzung an (Woche 6, 7 und 12). Der Agent verbessert keine Prognosen.
+
+Die [Evaluation](Serviceziel.md) trennt Training, Auswahl und Test. Die Servicevorgabe ist eine projektspezifische Erweiterung. Der Studienbericht zeigt die Resultate auf Seite 14. Das [Beispiel in der Disposition](../projekt/Bestellvorschlag.html) stellt zwei Entscheidungen im selben Zustand gegenüber.
+
 ## Anwendung in der Fortsetzung
 
 Auf Folie 12 wird sichtbar, wie frühere Aktionen den Lagerbestand beim Druckwechsel bestimmen. Das ist der Bezug zur zeitlichen Folge von Entscheidungen aus Woche 3 und 4. Folie 13 zeigt, wie sich die gewählte Belohnung auswirkt. Der [Actor und der Critic](../projekt/weiterlernen.py) werden mit PPO weitertrainiert. Verglichen wird anschliessend zu einheitlichen Preisen. So bleiben verändertes Lernziel und wirtschaftliche Bewertung getrennt.

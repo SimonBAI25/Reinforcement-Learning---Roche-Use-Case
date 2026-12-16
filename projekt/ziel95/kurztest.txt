@@ -1,0 +1,2 @@
+ppo_2026 52000 Training, letzte 40 Jahre 95.45 Gewicht 5336
+52’000 Trainingsschritte neu berechnet. Die Netzgewichte sind bitgleich.

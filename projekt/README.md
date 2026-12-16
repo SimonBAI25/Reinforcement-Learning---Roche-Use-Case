@@ -1,5 +1,19 @@
 # Versuchsplan und Reproduktion
 
+## Serviceziel und Hybridmodell 4.7
+
+[Versuchsplan, Resultate und Reproduktion](../dokumentation/Serviceziel.md) · [Entscheidungsbeispiele](Bestellvorschlag.html) · [Datengrundlage](ziel95/)
+
+Im Verzeichnis `projekt` startet `python testlauf95.py --kurz` die ersten 52’000 Lernschritte des gewählten Netzstarts. `python testlauf95.py` prüft die Ergebnisse auf 1’000 unabhängigen Jahren. Eine vollständige Wiederholung aus zufälligen Startgewichten in neuen Verzeichnissen ist wie folgt möglich.
+
+```bash
+python hybrid95.py lokal/service
+python testlauf95.py --vergleich lokal/service
+python testlauf95.py --quelle lokal/service --ziel lokal/resultate
+```
+
+`python vorschlag.py` erzeugt die interaktive HTML-Datei aus dem archivierten Test. `python dashboard.py` integriert sie zusätzlich in die vollständige Simulation.
+
 ## Weitertraining und Reproduktion 4.6
 
 Die [Anleitung mit Ergebnissen](../dokumentation/Weitertraining.md) erklärt die drei Trainingsvarianten. Im Ordner `projekt` stehen folgende Befehle bereit.

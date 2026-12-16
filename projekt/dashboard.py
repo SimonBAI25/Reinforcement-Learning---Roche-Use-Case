@@ -1,5 +1,6 @@
 """Vorschau ohne Server-Abhängigkeiten aus den Review-Dateien erzeugen."""
 import html
+from vorschlag import build as build_offer
 import json
 from lager.bauen import build as build_warehouse
 import torch
@@ -49,6 +50,7 @@ def build():
         payload[mode]=x
     template=Path("dashboard.template.html").read_text(encoding="utf-8")
     template=template.replace("__WAREHOUSE__",html.escape(build_warehouse(),quote=True))
+    template=template.replace("__OFFER__",html.escape(build_offer(),quote=True))
     text=template.replace("__PAYLOAD__",json.dumps(payload,separators=(',',':'),allow_nan=False))
     Path("Simulation.html").write_text(text,encoding="utf-8")
 

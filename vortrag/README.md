@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -8,6 +8,7 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 |---|---|
 | Klick oder Tippen auf die Folie, Leertaste, Pfeil rechts, Bild ab | Nächste Animation oder nächste Folie |
 | Pfeil links, Bild auf oder Rechtsklick auf die Folie | Einen Schritt zurück |
+| Z | Serviceziel und Jahresvergleich auf Folie 13b |
 | L | Zwei Lager vor dem Druckwechsel auf Folie 12 vergleichen |
 | T | Trainingsdemo auf Folie 6b von vorne starten |
 | R | Aktuelle Animation wiederholen |
@@ -17,7 +18,7 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 | Pos1 oder Ende | Zum Titel oder zum Fazit springen |
 | A | Methodenanhang öffnen und zur gleichen Stelle im Vortrag zurückkehren |
 
-Die 14 Hauptfolien und der Einschub 6b enthalten zusammen 51 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
+Die 14 Hauptfolien und die beiden Einschübe 6b und 13b enthalten zusammen 55 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
 
 Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
 
@@ -25,11 +26,11 @@ Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterk
 
 Auf der Titelfolie erscheinen mit der Lagerfahrt beide Ziele. Wie lernt der Agent aus den Folgen einer Bestellung? Wann rechtfertigt sein Nutzen im Unternehmen den Aufwand? Die Demo zeigt die Lernschritte. Das Fazit greift beide Fragen auf und schlägt vor, die Bestellmengen des Agenten bei gleicher Lieferfähigkeit mit denen einer einfachen Prognoseregel zu vergleichen.
 
-Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, einen Stand der Trainingsdemo 6b und sechs Anhangseiten. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
+Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, die Trainingsdemo 6b, das Serviceziel 13b und sechs Anhangseiten. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
 
 ## Trainingsdemo in 25 Sekunden
 
-[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
@@ -42,9 +43,13 @@ Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückst
 
 ## Lagervergleich ab 05:50
 
-Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/projekt/Lager.html).
+Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Lager.html).
 
-Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/dokumentation/Trainingspaket.zip).
+Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/dokumentation/Trainingspaket.zip).
+
+## Serviceziel ab 06:47
+
+**Z** startet den Vergleich auf Folie 13b. Die ersten beiden Klicks zeigen die kombinierte Regel mit PPO und die neu abgestimmte einfache Regel. Der dritte Klick stellt die Unterschiede bei Kosten, Ausschuss und einzelnen Jahren gegenüber. Bei 07:27 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Bestellvorschlag.html)
 
 ## Frühere Fassung mit Zeitsteuerung
 

@@ -73,3 +73,10 @@ Neutraining ab Initialisierung mit denselben Seeds. Die Gewichte aller 14 Ausgan
 Siehe fortsetzung/nachweis.txt, fortsetzung/kurztest.txt und fortsetzung/wiederholung.txt.
 Alle 33’000 zusätzlichen Trainingsjahre, Auswahl, sechs Verfahren und 312’000 Messwochen kontrolliert.
 51 Schritte und sechs Anhangseiten in Chromium geprüft. Lagervergleich in Präsentation und Simulation geprüft.
+
+Ergänzung 4.7 · 95-%-Test
+40 Unit-Tests und Auswertungen der bisherigen und neuen Modelle bestanden.
+Drei neue Trainingsläufe zu 416’000 Schritten. Auswahl unter je 24 Regeln und Modellständen auf 500 Validierungsjahren.
+Gewählter Modellstart 2026 unabhängig neu trainiert. Neun Zustände bitgleich, 8’000 Trainingsjahre bestätigt.
+Sieben Verfahren, 364’000 Messwochen, 520 Bestellbeispiele und beide eingebetteten Ansichten geprüft.
+55 Präsentationsschritte, sechs Anhangsseiten und Tastatursteuerung in Chromium überprüft.

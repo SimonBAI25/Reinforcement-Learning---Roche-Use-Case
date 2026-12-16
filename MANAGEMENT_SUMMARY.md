@@ -4,7 +4,13 @@
 
 Die Fallstudie verfolgt zwei Ziele. Sie zeigt an einer Bestellentscheidung, wie ein Agent aus den späteren Folgen seiner Aktionen lernt. Sie prüft ausserdem, ob seine Mengenvorschläge dem Unternehmen gegenüber einer einfachen Prognoseregel einen messbaren Vorteil bringen.
 
-**Empfehlung.** Für ein bedrucktes Packmittel und einen Markt sollte die Disposition zuerst eine dynamische Prognoseregel mit der heutigen Bestellpraxis vergleichen. Ein lernender Agent kann im selben Rücktest Vorschläge liefern. Für eine automatische Bestellfreigabe reicht die Evidenz nicht aus.
+**Empfehlung.** Für den Praxistest die einfache Prognoseregel auf das vereinbarte Serviceziel abstimmen. PPO im Parallelbetrieb beobachten und Bestellungen durch eine Person freigeben.
+
+## Entscheidung für 95 % Lieferfähigkeit
+
+In [1’000 weiteren Testjahren](dokumentation/Serviceziel.md) liegt die Lieferfähigkeit der neu abgestimmten Regel bei 95.29 % und die des Hybridmodells mit PPO bei 95.33 %. Ein Servicevorteil für PPO ist statistisch unsicher. Bei vergleichbarer Versorgung spart die Regel im Jahresmittel CHF 709 Gesamtkosten und 3’414 Schachteln Ausschuss. Das Hybridmodell löst pro Jahr rund drei Bestellungen weniger aus.
+
+Das Ziel wird für den Durchschnitt erreicht. Nur 611 der 1’000 Jahre erreichen mit der Regel mindestens 95 %, mit PPO sind es 605. Für eine jährliche Mindestvorgabe müssten Einkauf und Planung einen eigenen Risikogrenzwert definieren und erneut testen.
 
 [Prozessfilm in 44 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Studienbericht](dokumentation/Studienbericht.pdf)
 
@@ -14,7 +20,7 @@ Der Besteller nutzt unter anderem den Bedarf aus OMP, den verfügbaren Vorrat un
 
 Die erste Verbesserung wäre, zu jedem historischen Planstand den später fälligen Bedarf zu erfassen. Die Summe der absoluten Abweichungen geteilt durch den Gesamtbedarf (WAPE) zeigt die Grösse der Fehler. Der Bias zeigt ihre Richtung. Im Modell beträgt der WAPE vier Wochen im Voraus **36.65 %**, obwohl der Bias bei nur **−0.07 %** liegt. Diese Werte beschreiben simulierte Pläne. Über die Genauigkeit von OMP im Betrieb sagen sie nichts aus.
 
-## Was der Vergleich zeigt
+## Was die ursprünglichen 500 Jahre zeigen
 
 Pro Jahr und Artikel, im Mittel über dieselben 500 simulierten Jahre. Die drei hervorgehobenen Werte zeigen, dass die günstigste, die lieferfähigste und die abfallärmste Variante unterschiedliche Regeln sind.
 

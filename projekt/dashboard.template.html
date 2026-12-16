@@ -34,6 +34,16 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <div class="links" id="downloads"><a class="btn" href="Simulation.html" download="Simulation.html">Simulation offline</a><a class="btn" href="Studienbericht.pdf" download="Studienbericht.pdf">Bericht PDF</a><a class="btn main" href="abgabe/">Vortrag und Git</a></div></div></header>
 <main class="wrap">
 <div class="line intro"><div><h1>Wann wird das Packmittel knapp?</h1><p>Ein Artikel, mehrere Bestellstrategien und dieselben 52 Wochen. Negative Werte zeigen Rückstände.</p></div><span class="tag">Simulation · keine Roche-Betriebsdaten</span></div>
+<div class="line" style="margin:0 0 12px;gap:12px;background:#e5efff;padding:16px 20px;border-left:4px solid #005eb8"><div style="flex:1 1 470px"><h2>Wie verändert PPO die Bestellmenge?</h2><p>95 % Lieferfähigkeit als Ziel · Vergleiche den Vorschlag mit der einfachen Regel und prüfe die vergangenen Prognosefehler.</p></div><button type="button" id="offerOpen" style="background:#005eb8;color:white">Vorschlag prüfen →</button></div>
+<dialog id="offerDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
+<div style="text-align:right;background:#003c77;padding:5px 12px"><button id="offerClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>
+<iframe id="offerFrame" title="Bestellvorschlag prüfen" style="width:100%;height:calc(100% - 45px);border:none" data-offer="__OFFER__"></iframe></dialog>
+<script>
+(()=>{const d=document.getElementById('offerDialog'),f=document.getElementById('offerFrame');
+function openOffer(){if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.offer;d.showModal()}
+document.getElementById('offerOpen').onclick=openOffer;document.getElementById('offerClose').onclick=()=>d.close();
+if(location.hash==='#vorschlag')openOffer()})();
+</script>
 <div class="line" style="margin:0 0 18px;gap:12px;background:#e1f3f4;padding:16px 20px;border-left:4px solid #00726e"><div style="flex:1 1 470px"><h2>Was bringt das Weitertraining?</h2><p>1’000 neue Testjahre · PPO Material spart gegenüber dem bisherigen PPO 13.0 % Ausschuss. Die Kosten steigen um CHF 1’634 pro Jahr, das Wochen-OTIF sinkt um 2.12 Prozentpunkte.</p></div><button type="button" id="hallOpen" style="background:#00655f;color:white">Lageranimation öffnen →</button></div>
 <dialog id="hallDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
 <div style="text-align:right;background:#003c77;padding:5px 12px"><button id="hallClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>

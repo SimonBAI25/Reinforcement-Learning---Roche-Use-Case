@@ -1,5 +1,11 @@
 # Technische Prüfung vor einer Änderung
 
+## Hybridmodell und 95-%-Test
+
+[Verfahren und Auswertung](dokumentation/Serviceziel.md) · [Protokoll](projekt/ziel95/pruefung.txt)
+
+`python projekt/testlauf95.py --kurz` trainiert 52’000 Schritte erneut. `python pruefen.py` enthält sechs weitere Unit-Tests zum Hybridmodell sowie den vollständigen Test mit 364’000 Messwochen.
+
 ## Neues Training belegen
 
 [Anleitung und Vergleich](dokumentation/Weitertraining.md) · [Prüfprotokoll](projekt/fortsetzung/nachweis.txt)

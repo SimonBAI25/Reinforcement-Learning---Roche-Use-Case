@@ -1,8 +1,8 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
-Acht Minuten mit 14 Hauptfolien und der Trainingsdemo 6b. Du steuerst jede Animation selbst. Die sechs Anhangfolien sind für Rückfragen gedacht.
+Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Du steuerst die Animationen selbst. Sechs Anhangfolien sind für Rückfragen vorgesehen.
 
 ### Präsentation vorbereiten
 
@@ -12,9 +12,9 @@ Mit F schaltest du ins Vollbild. Ein Klick auf die Folie, die Leertaste oder der
 
 ### Trainingsdemo und Lager proben
 
-T startet die Trainingsdemo. Klicke zweimal weiter und warte jeweils auf die Lieferung. Mit L springst du zum Lager auf Folie 12. Der erste Klick zeigt den Verbrauch, der zweite den Druckwechsel. Die Standbilder im PDF zeigen jeweils das Ergebnis. Mit Pos1 kehrst du zum Beginn zurück.
+T startet die Trainingsdemo. Mit L springst du zum Lager auf Folie 12. Klicke jeweils zweimal weiter. Z öffnet Folie 13b zum 95-%-Ziel. Drei Klicks blenden PPO, die Vergleichsregel und die Empfehlung ein. Mit Pos1 kehrst du zum Beginn zurück.
 
-Kontrolliere bei der Probe drei Zeitmarken. Die Trainingsdemo beginnt bei 03:13, der Lagervergleich bei 05:50 und das Fazit bei 07:19. Für einen Trainingsnachweis ausserhalb der acht Minuten eignet sich der Kurztest auf Seite 6.
+Kontrolliere die Zeitmarken. Die Trainingsdemo beginnt bei 03:13, das Lager bei 05:50, der Test zum Serviceziel bei 06:47 und das Fazit bei 07:27.
 
 ### Aufnahme in Microsoft Teams
 
@@ -26,7 +26,7 @@ Kontrolliere bei der Probe drei Zeitmarken. Die Trainingsdemo beginnt bei 03:13,
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Mache eine kurze Probeaufnahme mit beiden Animationen. Die Zeiten gelten für die manuell gesteuerte HTML-Präsentation 4.6.
+Nimm vorab eine kurze Probe mit beiden Animationen auf. Die Zeitmarken gelten für die manuelle Präsentation 4.7.
 
 ## Vom Blindflug zur Entscheidung
 
@@ -108,23 +108,29 @@ Wenn die Produktion zuverlässig beliefert werden muss, hilft eine zusätzliche 
 
 Was, wenn der Plan systematisch zu tief liegt? In einem separaten Versuch senke ich die Prognose um zwanzig Prozent. Der tatsächliche Bedarf bleibt gleich. Jetzt gewinnt die feste Regel. Deshalb sollten wir die Planqualität regelmässig messen.
 
-### 05:50–06:33 · 12 · Zwei Lager vor dem Druckwechsel
+### 05:50–06:19 · 12 · Zwei Lager vor dem Druckwechsel
 
-*Erst die Bestände vergleichen. Beim Bedarf einmal klicken, beim Wechsel nochmals.*
+*Beim Verbrauch und beim Wechsel je einmal klicken.*
 
-Kann der Agent lernen, weniger wegzuwerfen? Ich habe vom gleichen Modell aus drei Varianten weitertrainiert. Bei zwei davon zählt Abfall im Training stärker. Schauen wir in beide Lager. Links steht der bisherige Agent. Rechts hat der neue durch frühere Bestellungen weniger auf Lager. Beide liefern die benötigten achttausendfünfhundertachtundfünfzig Schachteln. Jetzt wechselt der Aufdruck. Die Reste werden unbrauchbar. Rechts sind es zwanzigtausend Schachteln weniger. Das ist ein ausgewähltes Beispiel. Bei anderen Wechseln kann es auch umgekehrt sein.
+Kann PPO lernen, weniger wegzuwerfen? Ich habe drei Varianten weitertrainiert. Bei zwei davon zählt Abfall stärker. Rechts liegt durch frühere Entscheidungen weniger auf Lager. Beide liefern die benötigten Schachteln. Beim neuen Aufdruck werden die Reste unbrauchbar. Rechts entsorgen wir in diesem Beispiel zwanzigtausend Stück weniger. Andere Wechsel können anders ausgehen.
 
-### 06:33–07:19 · 13 · Was über 1’000 Jahre übrig bleibt
+### 06:19–06:47 · 13 · Der Preis für weniger Ausschuss
 
-*Kostenmodell einblenden, dann Materialmodell, zuletzt die drei Unterschiede.*
+*Kostenmodell, Materialmodell und abschliessend die Unterschiede einblenden.*
 
-Für den Nachtest verwende ich tausend neue simulierte Jahre und rechne für alle mit denselben Preisen. Das Kostenmodell spart gegenüber dem bisherigen PPO gut sieben Prozent Ausschuss. Der kleine Kostenvorteil ist statistisch unsicher. Beim Materialmodell sind es dreizehn Prozent weniger Ausschuss, etwa sechstausendfünfhundert Schachteln im Jahr. Dafür zahlen wir rund sechzehnhundert Franken mehr. Der Anteil vollständig belieferter Wochen fällt um gut zwei Prozentpunkte. Die Prognoseregel bleibt im Mittel am günstigsten. Längeres Training allein löst den Zielkonflikt also nicht.
+In tausend neuen Jahren spart das Materialmodell gegenüber dem bisherigen PPO dreizehn Prozent Ausschuss. Dafür steigen die jährlichen Kosten um rund sechzehnhundert Franken. Die Lieferfähigkeit fällt auf neunzig Prozent. Das wäre problematisch, wenn wir mindestens fünfundneunzig Prozent der Bedarfswochen vollständig beliefern wollen. Also habe ich die Aufgabe verändert.
 
-### 07:19–08:00 · 14 · Was ich gelernt habe und wann sich RL lohnt
+### 06:47–07:27 · 13b · Wer erreicht das Serviceziel?
 
-*Auf die beiden Ziele vom Einstieg zurückkommen. Beim letzten Klick den Blick zur Kamera richten.*
+*Zielmarke zeigen. PPO, Regel und Ergebnis nacheinander einblenden.*
 
-Was nehme ich mit? Eine Bestellung kommt erst Wochen später an. Ein lernendes Modell kann diese Folgen berücksichtigen. Was es bevorzugt, hängt davon ab, wie wir Kosten, Abfall und Lieferfähigkeit gewichten. Für einen Praxistest würde ich zuerst alte Planstände mit dem tatsächlichen Verbrauch vergleichen. Dann würde ich den Agenten parallel zur einfachen Regel Bestellungen vorschlagen lassen. Nur wenn er bei gleicher Lieferfähigkeit messbar besser abschneidet, lohnt sich der zusätzliche Aufwand. Die Entscheidung bleibt beim Menschen.
+Die Prognoseregel berechnet, wann bestellt wird. PPO darf die Reserve erhöhen oder senken. Für beide Varianten prüfe ich vorab das gleiche Serviceziel. In nochmals tausend neuen Jahren liefern beide im Mittel gut fünfundneunzig Prozent. Die einfache Regel kostet jährlich siebenhundertneun Franken weniger und spart rund dreitausendvierhundert Schachteln. Wichtig ist das Wort Durchschnitt. PPO schafft das Ziel in sechshundertfünf Jahren. Eine Garantie für jedes Jahr gibt es also nicht.
+
+### 07:27–08:00 · 14 · Was ich gelernt habe
+
+*Auf die Praxisfrage vom Anfang zurückkommen. Beim letzten Klick zur Kamera schauen.*
+
+Was habe ich gelernt? Die Belohnung bestimmt, welche Entscheidungen der Agent bevorzugt. Und erst ein fairer Vergleich zeigt, ob sich das Lernen lohnt. Für einen Pilotversuch würde ich zuerst alte Prognosen mit dem echten Bedarf vergleichen. Dann würde ich die einfache Regel testen und PPO parallel Vorschläge machen lassen. Der Besteller behält die Entscheidung.
 
 ## Fragen nach dem Vortrag
 
@@ -144,7 +150,7 @@ Beide nutzen einen Actor und einen Critic. A2C aktualisiert das Modell synchron 
 
 ### Warum gibt es im Bericht mehrere Kostenniveaus?
 
-Folien 8 bis 10 zeigen 500 gemeinsame Testjahre, Folie 11 einen Stresstest. Folien 12 und 13 verwenden 1’000 weitere Jahre mit separat ausgewählten PPO-Modellen.
+Folien 8 bis 10 zeigen 500 Jahre, Folie 11 einen Stresstest. Folien 12 und 13 vergleichen das Weitertraining. Folie 13b prüft die 95-%-Vorgabe an weiteren 1’000 neuen Jahren.
 
 ### Sind das echte Roche Daten?
 
@@ -160,4 +166,4 @@ Sie zeigt, wie stark der Actor im selben Zustand 60’000 Stück bevorzugt. Die 
 
 ### Wie kann ich das Training nachweisen?
 
-Im Ordner projekt trainiert python trainingsnachweis.py --kurz ein frisches Netz für 2’080 Wochen. Nach 25 Optimierungsschritten vergleicht es die Gewichte mit dem ersten gespeicherten Lernstand. Die Taste T zeigt die Wiedergabe. L öffnet das Lager in Testjahr 392, Woche 45.
+Im Ordner projekt prüft python trainingsnachweis.py --kurz den ersten PPO-Lernschritt. Für das Hybridmodell trainiert python testlauf95.py --kurz die ersten 52’000 Wochen neu. Beide Programme vergleichen die Gewichte mit gespeicherten Referenzen.
