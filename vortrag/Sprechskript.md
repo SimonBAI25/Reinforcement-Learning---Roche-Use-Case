@@ -1,6 +1,6 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
 Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Du steuerst die Animationen selbst. Sechs Anhangfolien sind für Rückfragen vorgesehen.
 
@@ -12,7 +12,7 @@ Mit F schaltest du ins Vollbild. Ein Klick auf die Folie, die Leertaste oder der
 
 ### Trainingsdemo und Lager proben
 
-T startet die Trainingsdemo. Mit L springst du zum Lager auf Folie 12. Klicke jeweils zweimal weiter. Z öffnet Folie 13b zum 95-%-Ziel. Drei Klicks blenden PPO, die Vergleichsregel und die Empfehlung ein. Mit Pos1 kehrst du zum Beginn zurück.
+T startet die Trainingsdemo. Mit L springst du zum Lager. Klicke jeweils zweimal weiter. Z zeigt auf Folie 13b die bisherige Reserve. Drei Klicks ergänzen PPO, Regel 95 und das Fazit. Mit Pos1 kehrst du zum Beginn zurück.
 
 Kontrolliere die Zeitmarken. Die Trainingsdemo beginnt bei 03:13, das Lager bei 05:50, der Test zum Serviceziel bei 06:47 und das Fazit bei 07:27.
 
@@ -26,7 +26,7 @@ Kontrolliere die Zeitmarken. Die Trainingsdemo beginnt bei 03:13, das Lager bei 
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Nimm vorab eine kurze Probe mit beiden Animationen auf. Die Zeitmarken gelten für die manuelle Präsentation 4.7.
+Nimm vorab eine kurze Probe mit beiden Animationen auf. Die Zeitmarken gelten für die manuelle Präsentation 4.8.
 
 ## Vom Blindflug zur Entscheidung
 
@@ -120,17 +120,17 @@ Kann PPO lernen, weniger wegzuwerfen? Ich habe drei Varianten weitertrainiert. B
 
 In tausend neuen Jahren spart das Materialmodell gegenüber dem bisherigen PPO dreizehn Prozent Ausschuss. Dafür steigen die jährlichen Kosten um rund sechzehnhundert Franken. Die Lieferfähigkeit fällt auf neunzig Prozent. Das wäre problematisch, wenn wir mindestens fünfundneunzig Prozent der Bedarfswochen vollständig beliefern wollen. Also habe ich die Aufgabe verändert.
 
-### 06:47–07:27 · 13b · Wer erreicht das Serviceziel?
+### 06:47–07:27 · 13b · Was bringt PPO im Vergleich?
 
-*Zielmarke zeigen. PPO, Regel und Ergebnis nacheinander einblenden.*
+*Reserve zeigen. Dann PPO, Regel 95 und zuletzt die Jahreszahlen einblenden.*
 
-Die Prognoseregel berechnet, wann bestellt wird. PPO darf die Reserve erhöhen oder senken. Für beide Varianten prüfe ich vorab das gleiche Serviceziel. In nochmals tausend neuen Jahren liefern beide im Mittel gut fünfundneunzig Prozent. Die einfache Regel kostet jährlich siebenhundertneun Franken weniger und spart rund dreitausendvierhundert Schachteln. Wichtig ist das Wort Durchschnitt. PPO schafft das Ziel in sechshundertfünf Jahren. Eine Garantie für jedes Jahr gibt es also nicht.
+Jetzt berechnet eine Regel, wann bestellt wird. PPO darf die Reserve anpassen. Gegenüber der bisherigen Reserve spart es sieben Prozent Ausschuss und rund siebenhundertfünfzig Franken im Jahr. Die Lieferfähigkeit sinkt auf gut fünfundneunzig Prozent. Ich habe auch eine einfache Regel auf dasselbe Ziel abgestimmt. Sie spart gegenüber PPO nochmals siebenhundertneun Franken und rund dreitausendvierhundert Schachteln. Beide erreichen das Ziel im Durchschnitt. PPO schafft es aber nur in sechshundertfünf von tausend Jahren.
 
 ### 07:27–08:00 · 14 · Was ich gelernt habe
 
 *Auf die Praxisfrage vom Anfang zurückkommen. Beim letzten Klick zur Kamera schauen.*
 
-Was habe ich gelernt? Die Belohnung bestimmt, welche Entscheidungen der Agent bevorzugt. Und erst ein fairer Vergleich zeigt, ob sich das Lernen lohnt. Für einen Pilotversuch würde ich zuerst alte Prognosen mit dem echten Bedarf vergleichen. Dann würde ich die einfache Regel testen und PPO parallel Vorschläge machen lassen. Der Besteller behält die Entscheidung.
+Was nehme ich mit? PPO bestellt seltener. Die zusätzlichen Lagerkosten sind aber höher als die Einsparung. Im Unternehmen würde ich für einen Artikel frühere OMP-Prognosen mit dem tatsächlichen Bedarf vergleichen. Dann würde ich Regel fünfundneunzig testen und PPO parallel Vorschläge machen lassen. Bei Druckwechseln würde ich besonders auf die Reste achten. Der Besteller entscheidet.
 
 ## Fragen nach dem Vortrag
 
@@ -150,7 +150,7 @@ Beide nutzen einen Actor und einen Critic. A2C aktualisiert das Modell synchron 
 
 ### Warum gibt es im Bericht mehrere Kostenniveaus?
 
-Folien 8 bis 10 zeigen 500 Jahre, Folie 11 einen Stresstest. Folien 12 und 13 vergleichen das Weitertraining. Folie 13b prüft die 95-%-Vorgabe an weiteren 1’000 neuen Jahren.
+Folien 8 bis 10 verwenden 500 Jahre. Folie 11 ist ein Stresstest. Die Werte auf 12 und 13 stammen aus einem ersten Nachtest, jene auf 13b aus einem zweiten. Die 13 % auf Folie 13 und die 7 % auf Folie 13b haben unterschiedliche Vergleichsmodelle.
 
 ### Sind das echte Roche Daten?
 
@@ -158,7 +158,7 @@ Nein. Die Zahlen sind synthetisch. Die statische Regel ist eine vereinfachte Ref
 
 ### Was bedeutet das Serviceziel?
 
-Der Anteil vollständig bedienter Wochen wird zuerst je Jahr und dann über alle Jahre gemittelt. 96.78 % bedeuten daher weder 96.78 % vollständig belieferte Aufträge noch eine Garantie in jedem Jahr.
+Wir berechnen für jedes Jahr, wie viele Bedarfswochen vollständig beliefert wurden. Die 95.33 % sind der Mittelwert dieser Anteile. PPO liegt in 395 Jahren unter 95 %, Regel 95 in 389.
 
 ### Was zeigt die Trainingskurve auf Folie 6b?
 
@@ -167,3 +167,7 @@ Sie zeigt, wie stark der Actor im selben Zustand 60’000 Stück bevorzugt. Die 
 ### Wie kann ich das Training nachweisen?
 
 Im Ordner projekt prüft python trainingsnachweis.py --kurz den ersten PPO-Lernschritt. Für das Hybridmodell trainiert python testlauf95.py --kurz die ersten 52’000 Wochen neu. Beide Programme vergleichen die Gewichte mit gespeicherten Referenzen.
+
+### Wann wären weniger Bestellungen finanziell interessant?
+
+PPO spart gegenüber Regel 95 etwa drei Bestellungen im Jahr. Bei unveränderten Entscheidungen wäre der Kostenvorteil der Regel erst bei rund CHF 1’029 je Bestellung aufgebraucht. CHF 800 sind bereits eingerechnet. Das ist eine Modellrechnung für diese zwei Varianten.

@@ -2,7 +2,11 @@
 
 **Ja.** Im Projekt gibt es drei verschiedene Dinge. Die Simulation erzeugt die Übungsaufgaben. Im Training verändert ein Lernverfahren die Zahlen in einem neuronalen Netz. Die Lageranimation spielt ausgewählte Ergebnisse ab. Wer prüfen will, ob das Netz wirklich lernt, kann das Training mit dem untenstehenden Befehl wiederholen.
 
-[Erklärung und Nachweis auf zwei Seiten](Trainingsnachweis.pdf) · [Kleines Prüfprogramm mit Modellen herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/dokumentation/Trainingspaket.zip) · [Protokoll der vollständigen Wiederholung](../projekt/fortsetzung/nachweis.txt) · [Lager öffnen nach Download](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/projekt/Lager.html)
+[Erklärung und Nachweis auf drei Seiten](Trainingsnachweis.pdf) · [Kleines Prüfprogramm mit Modellen herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/dokumentation/Trainingspaket.zip) · [Protokoll der vollständigen Wiederholung](../projekt/fortsetzung/nachweis.txt) · [Lager öffnen nach Download](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/projekt/Lager.html)
+
+## Wo der 95-%-Test anschliesst
+
+Der folgende Nachweis behandelt das ursprüngliche PPO und die drei Fortsetzungen mit unterschiedlichen Gewichten für Ausschuss. Für das spätere Hybridmodell gibt es einen [eigenen Trainingsnachweis und Vergleich](Serviceziel.md). Die 13 % im ersten Materialversuch und die 7 % im Serviceversuch beziehen sich auf unterschiedliche Modelle. Im zweiten Versuch ist Regel 95 jährlich CHF 709 günstiger als das Hybridmodell und spart 3’414 Schachteln.
 
 ## Worum geht es in der Fabrik?
 

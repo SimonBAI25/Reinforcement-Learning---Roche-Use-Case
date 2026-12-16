@@ -27,6 +27,12 @@ Die [Gymnasium-Umgebung](../projekt/hybrid95.py) aus dem 95-%-Test erweitert den
 
 Die [Evaluation](Serviceziel.md) trennt Training, Auswahl und Test. Die Servicevorgabe ist eine projektspezifische Erweiterung. Der Studienbericht zeigt die Resultate auf Seite 14. Das [Beispiel in der Disposition](../projekt/Bestellvorschlag.html) stellt zwei Entscheidungen im selben Zustand gegenüber.
 
+### Was der Vergleich auf Folie 13b lehrt
+
+Die Folie unterscheidet die bisherige Reserve, die mit PPO gesteuerte Variante und Regel 95. Das illustriert die Rolle der Vergleichsstrategie bei der Evaluation. Gegenüber der Reserve sinkt der Ausschuss um 7.0 %. Gegenüber der abgestimmten Regel verliert das Hybridmodell bei Kosten und Ausschuss. Den isolierten Effekt der gelernten Aktion zeigt der [Vergleich mit derselben Ausgangsformel ohne PPO](Serviceziel.md).
+
+Die Kostenansicht bewertet gespeicherte Entscheidungen zu anderen Preisen. Für eine neue optimale Policy müsste man die Belohnung im Training ändern und die Auswahl wiederholen.
+
 ## Anwendung in der Fortsetzung
 
 Auf Folie 12 wird sichtbar, wie frühere Aktionen den Lagerbestand beim Druckwechsel bestimmen. Das ist der Bezug zur zeitlichen Folge von Entscheidungen aus Woche 3 und 4. Folie 13 zeigt, wie sich die gewählte Belohnung auswirkt. Der [Actor und der Critic](../projekt/weiterlernen.py) werden mit PPO weitertrainiert. Verglichen wird anschliessend zu einheitlichen Preisen. So bleiben verändertes Lernziel und wirtschaftliche Bewertung getrennt.

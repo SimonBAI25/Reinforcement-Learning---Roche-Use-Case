@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -30,7 +30,7 @@ Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, die Trainingsdemo 6b, das
 
 ## Trainingsdemo in 25 Sekunden
 
-[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
@@ -43,13 +43,13 @@ Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückst
 
 ## Lagervergleich ab 05:50
 
-Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Lager.html).
+Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Lager.html).
 
-Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/dokumentation/Trainingspaket.zip).
+Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip).
 
 ## Serviceziel ab 06:47
 
-**Z** startet den Vergleich auf Folie 13b. Die ersten beiden Klicks zeigen die kombinierte Regel mit PPO und die neu abgestimmte einfache Regel. Der dritte Klick stellt die Unterschiede bei Kosten, Ausschuss und einzelnen Jahren gegenüber. Bei 07:27 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Bestellvorschlag.html)
+**Z** zeigt zuerst die bisherige Reserve auf Folie 13b. Beim ersten Klick erscheint PPO. Der Ausschuss sinkt um 7.0 %, die Lagerkosten um 6.6 %. Beim zweiten Klick erscheint Regel 95. Sie spart gegenüber PPO jährlich CHF 709 und 3’414 Schachteln. Beim dritten Klick den Unterschied zwischen Mittelwert und einzelnen Jahren erklären. Der Schieberegler «Bestellkosten prüfen» in der Demo ist für Rückfragen nach dem Vortrag gedacht. Bei 07:27 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html)
 
 ## Frühere Fassung mit Zeitsteuerung
 

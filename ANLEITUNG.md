@@ -1,5 +1,9 @@
 # Technische Prüfung vor einer Änderung
 
+## Ergebnisse im Browser prüfen
+
+In Bestellvorschlag.html «Bestellkosten prüfen» wählen. Der Standardwert CHF 800 ergibt CHF 709 Mehrkosten pro Jahr für PPO gegenüber Regel 95. Zwischen CHF 1’029 und CHF 1’030 kippt der Vergleich dieser beiden Varianten. Die Mengen bleiben unverändert. Der ausführliche [Rechenweg](dokumentation/Serviceziel.md) erläutert die Grenzen der Aussage.
+
 ## Hybridmodell und 95-%-Test
 
 [Verfahren und Auswertung](dokumentation/Serviceziel.md) · [Protokoll](projekt/ziel95/pruefung.txt)

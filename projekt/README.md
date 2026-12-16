@@ -1,6 +1,10 @@
 # Versuchsplan und Reproduktion
 
-## Serviceziel und Hybridmodell 4.7
+## Woraus sich die Empfehlung ergibt
+
+Die ungerundeten [Ergebnisse je Jahr](ziel95/jahre.csv) ergeben im Mittel 3.091 weniger Bestellungen mit PPO gegenüber Regel 95. Die simulierten Mehrkosten von CHF 708.89 entsprechen rund CHF 229 je vermiedener Bestellung zusätzlich zum heutigen Modellansatz von CHF 800. Der [Preisvergleich](../dokumentation/Serviceziel.md) hält die Bestellentscheidungen konstant. Er löst kein Training aus.
+
+## Serviceziel und Hybridmodell
 
 [Versuchsplan, Resultate und Reproduktion](../dokumentation/Serviceziel.md) · [Entscheidungsbeispiele](Bestellvorschlag.html) · [Datengrundlage](ziel95/)
 

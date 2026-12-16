@@ -64,11 +64,18 @@ summary{cursor:pointer;color:#0059b2;font-weight:bold}details&gt;p{margin:10px 0
 table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #dbe5ec}
 td:first-child,th:first-child{text-align:left}th{color:#45637d;font-weight:500}tbody tr:first-child{background:#e4f6f4;color:#005a51;font-weight:bold}tbody tr:nth-child(2){background:#edf5ff}#outcome{background:#eff5fb;padding:13px;margin-top:9px}
 @media(max-width:845px){.grid{grid-template-columns:1fr}.pair&gt;div{padding:9px}.pair strong{font-size:25px}main,section,header&gt;div{padding:14px}#jump{margin:0}.kpis small{font-size:13px}.line{font-size:15px}nav{gap:6px}button,select{padding:8px;font-size:15px}}
+#kosten .box{margin:12px 0;background:#f1f7fb;padding:14px 18px}
+#preis{width:100%;margin:12px 0;accent-color:#005eb8}#kosten .info{margin:0 0 8px;font-size:15px}
+#kurve{max-width:100%;margin:13px 0}#kurve .track{display:grid;grid-template-columns:165px 1fr 128px;align-items:center;gap:12px;margin:6px 0}
+#kurve .track strong{text-align:right;font-variant-numeric:tabular-nums}#kurve .track .bar{height:15px;background:#dae8f2}
+#kurve .bar i{display:block;height:100%;background:#547ba2}#kurve .track.p .bar i{background:#005dbb}#kurve .track.r .bar i{background:#007667}
+#kosten output{color:#0059b2;font-weight:bold;font-size:21px}#kosten .em{font-weight:600;color:#005b57}
+@media(max-width:600px){#kurve .track{grid-template-columns:1fr 110px;gap:4px}#kurve .bar{grid-row:2;grid-column:1 / -1}}
 &lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;&lt;header&gt;&lt;div&gt;&lt;b&gt;Packmittelplanung &amp;nbsp; / &amp;nbsp; Disposition&lt;/b&gt;&lt;small&gt;Studienprojekt · synthetische Daten · keine echte Bestellung&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;main&gt;
 &lt;h1&gt;Welche Menge würdest du bestellen?&lt;/h1&gt;
-&lt;p&gt;Die Prognose liefert den Bedarf. PPO passt die Reserve an. Du prüfst den Vorschlag. &lt;a href=&quot;#bilanz&quot;&gt;Zum 95-%-Test&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Die Prognose liefert den Bedarf. PPO passt die Reserve an. Du prüfst den Vorschlag. &lt;a href=&quot;#bilanz&quot;&gt;Zum 95-%-Test&lt;/a&gt; · &lt;a href=&quot;#kosten&quot;&gt;Bestellkosten prüfen&lt;/a&gt;&lt;/p&gt;
 &lt;nav&gt;&lt;label&gt;Testjahr &lt;select id=&quot;year&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Woche &lt;select id=&quot;week&quot;&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;button id=&quot;prev&quot; aria-label=&quot;Vorige Woche&quot;&gt;←&lt;/button&gt;&lt;button id=&quot;next&quot; aria-label=&quot;Nächste Woche&quot;&gt;→&lt;/button&gt;
 &lt;button id=&quot;jump&quot;&gt;Nächste Abweichung&lt;/button&gt;&lt;button id=&quot;switch&quot;&gt;Druckwechsel&lt;/button&gt;&lt;/nav&gt;
@@ -102,6 +109,20 @@ td:first-child,th:first-child{text-align:left}th{color:#45637d;font-weight:500}t
 &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Verfahren&lt;/th&gt;&lt;th&gt;Bedarf gedeckt&lt;/th&gt;&lt;th&gt;Jahre ≥ 95 %&lt;/th&gt;&lt;th&gt;Kosten&lt;/th&gt;&lt;th&gt;davon Lager&lt;/th&gt;&lt;th&gt;Ausschuss&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;p id=&quot;summary&quot; style=&quot;margin-top:14px&quot;&gt;&lt;/p&gt;
 &lt;p class=&quot;sub&quot;&gt;«Bedarf gedeckt» misst den durchschnittlichen Anteil vollständig und sofort belieferter Bedarfswochen. Die Spalte daneben zählt einzelne Jahre, die das Ziel erreichen. «Regel 95» ist die separat für dieses Ziel ausgewählte Regel. «Ohne PPO» nutzt die identische Ausgangsformel des Hybridmodells. Ausschuss in Stück pro Jahr.&lt;/p&gt;
+&lt;p&gt;Gegenüber der bisherigen Reserve reduziert PPO den Ausschuss um 7.0 % und die Lagerkosten um 6.6 %. Der Anteil vollständig belieferter Bedarfswochen sinkt um 1.28 Prozentpunkte. Regel 95 kostet bei ähnlicher Lieferfähigkeit CHF 709 weniger als PPO und spart 3’414 Schachteln pro Jahr.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id=&quot;kosten&quot;&gt;&lt;div class=&quot;label&quot;&gt;04 &amp;nbsp; Kostenannahme prüfen&lt;/div&gt;
+&lt;h2&gt;Wie viel sind weniger Bestellungen wert?&lt;/h2&gt;
+&lt;p&gt;Regel 95 löst im Mittel 22.95 Bestellungen pro Jahr aus, das Hybridmodell 19.86. Verändere den Betrag pro Bestellung. Alle Mengen und Liefertermine bleiben gleich.&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;label for=&quot;preis&quot;&gt;Kosten pro Bestellung in CHF&lt;/label&gt;&lt;output id=&quot;price&quot; for=&quot;preis&quot;&gt;&lt;/output&gt;&lt;button id=&quot;reset&quot; style=&quot;margin-left:auto&quot;&gt;Auf CHF 800 zurücksetzen&lt;/button&gt;&lt;/div&gt;
+&lt;input id=&quot;preis&quot; type=&quot;range&quot; min=&quot;400&quot; max=&quot;1600&quot; step=&quot;1&quot; value=&quot;800&quot;&gt;
+&lt;div style=&quot;display:flex;justify-content:space-between&quot;&gt;&lt;small&gt;CHF 400&lt;/small&gt;&lt;small&gt;CHF 1’600&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;label&quot;&gt;Jahreskosten der vier Varianten über 95 % im Mittel&lt;/div&gt;
+&lt;div id=&quot;kurve&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;sub&quot;&gt;Die Balken zeigen die Kosten oberhalb von CHF 55’000 pro Jahr. Rechts steht jeweils der Gesamtbetrag.&lt;/p&gt;
+&lt;p id=&quot;gegen&quot; class=&quot;em&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;p class=&quot;info&quot;&gt;Bei rund CHF 1’029 pro Bestellung liegen Regel 95 und PPO gleichauf. Die identische Ausgangsformel ohne PPO bleibt dort günstiger als beide. Die Rechnung verändert nur einen Preis. Bei anderen Kosten müsste man die Regeln neu abstimmen und das Modell neu trainieren.&lt;/p&gt;
+&lt;details&gt;&lt;summary&gt;Wie ergibt sich die Schwelle?&lt;/summary&gt;&lt;p&gt;CHF 708.89 Mehrkosten für PPO geteilt durch 3.091 vermiedene Bestellungen ergeben CHF 229.34 zusätzlich zu den bereits berücksichtigten CHF 800. Das ist eine Rechnung mit Mittelwerten aus der Simulation. Aufwand für Betrieb und Pflege des Modells ist nicht enthalten.&lt;/p&gt;&lt;/details&gt;
 &lt;/section&gt;&lt;/main&gt;
 &lt;script&gt;
 /* Originale axonometrische Lagerszene. Bodenkoordinaten x, y, Höhe z.
@@ -327,6 +348,17 @@ const names={PPO95:&#x27;Hybrid mit PPO&#x27;,Regel95:&#x27;Regel 95&#x27;,OhneP
 document.querySelector(&#x27;tbody&#x27;).innerHTML=dataset.results.map(r=&gt;&#x27;&lt;tr&gt;&#x27;+[names[r.plan],pct(r.service),fmt(r.year95*10),fmt(r.cost),fmt(r.holding),fmt(r.scrap)].map(x=&gt;&#x27;&lt;td&gt;&#x27;+x+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;);
 const a=dataset.results[0];
 put(&#x27;summary&#x27;,&#x27;Hybrid mit PPO · Das 95-%-Intervall für die mittlere Lieferfähigkeit reicht von &#x27;+pct(a.lo)+&#x27; bis &#x27;+pct(a.hi)+&#x27;. In &#x27;+fmt(1000-a.year95*10)+&#x27; Jahren liegt der Wert unter 95 %.&#x27;);
+function updateCosts(){
+ const price=Number($(&#x27;preis&#x27;).value), cost=r=&gt;r.cost+(price-800)*r.orders;
+ put(&#x27;price&#x27;,fmt(price));
+ const candidates=dataset.results.filter(r=&gt;r.service&gt;=95), ppo=candidates.find(r=&gt;r.plan===&#x27;PPO95&#x27;), rule=candidates.find(r=&gt;r.plan===&#x27;Regel95&#x27;);
+ const diff=cost(ppo)-cost(rule);
+ $(&#x27;kurve&#x27;).innerHTML=candidates.map(r=&gt;&#x27;&lt;div class=&quot;track &#x27;+(r===ppo?&#x27;p&#x27;:r===rule?&#x27;r&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;span&gt;&#x27;+names[r.plan]+&#x27;&lt;/span&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:&#x27;+((cost(r)-55000)/32000*100)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;strong&gt;CHF &#x27;+fmt(cost(r))+&#x27;&lt;/strong&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+ put(&#x27;gegen&#x27;, Math.abs(diff)&lt;0.50?&#x27;PPO und Regel 95 liegen auf ganze Franken gerundet gleichauf.&#x27;:&#x27;PPO kostet hier pro Jahr CHF &#x27;+fmt(Math.abs(diff))+(diff&gt;0?&#x27; mehr&#x27;:&#x27; weniger&#x27;)+&#x27; als Regel 95.&#x27;);
+}
+$(&#x27;preis&#x27;).oninput=updateCosts;
+$(&#x27;reset&#x27;).onclick=()=&gt;{$(&#x27;preis&#x27;).value=800;updateCosts()};
+updateCosts();
 show(0);
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 "></iframe></dialog>

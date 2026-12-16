@@ -6,11 +6,19 @@ Die Fallstudie verfolgt zwei Ziele. Sie zeigt an einer Bestellentscheidung, wie 
 
 **Empfehlung.** Für den Praxistest die einfache Prognoseregel auf das vereinbarte Serviceziel abstimmen. PPO im Parallelbetrieb beobachten und Bestellungen durch eine Person freigeben.
 
-## Entscheidung für 95 % Lieferfähigkeit
+## Was sich bei einem Serviceziel von 95 % ändert
 
-In [1’000 weiteren Testjahren](dokumentation/Serviceziel.md) liegt die Lieferfähigkeit der neu abgestimmten Regel bei 95.29 % und die des Hybridmodells mit PPO bei 95.33 %. Ein Servicevorteil für PPO ist statistisch unsicher. Bei vergleichbarer Versorgung spart die Regel im Jahresmittel CHF 709 Gesamtkosten und 3’414 Schachteln Ausschuss. Das Hybridmodell löst pro Jahr rund drei Bestellungen weniger aus.
+| Strategie | Jahreskosten | Davon Lager | Ausschuss in Stück | Lieferfähigkeit | Jahre ≥ 95 % |
+|:--|--:|--:|--:|--:|--:|
+| Bisherige Reserve | CHF 68’508 | CHF 42’778 | 63’166 | 96.61 % | 736 |
+| Regel mit PPO | CHF 67’756 | CHF 39’974 | 58’742 | 95.33 % | 605 |
+| Regel 95 | CHF 67’047 | CHF 37’149 | 55’328 | 95.29 % | 611 |
 
-Das Ziel wird für den Durchschnitt erreicht. Nur 611 der 1’000 Jahre erreichen mit der Regel mindestens 95 %, mit PPO sind es 605. Für eine jährliche Mindestvorgabe müssten Einkauf und Planung einen eigenen Risikogrenzwert definieren und erneut testen.
+Im [Vergleich derselben 1’000 Testjahre](dokumentation/Serviceziel.md) senkt PPO gegenüber der bisherigen Reserve den Ausschuss um 7.0 %, die Lagerkosten um 6.6 % und die Gesamtkosten um CHF 752 pro Jahr. Die Lieferfähigkeit fällt um 1.28 Prozentpunkte.
+
+Die auf das Ziel abgestimmte Regel 95 kostet im Mittel CHF 709 weniger als PPO und vermeidet zusätzlich 3’414 Schachteln Ausschuss. Beim Service ist der Unterschied unsicher. Der Einkauf sollte die rund drei eingesparten Bestellungen mit PPO gegen höhere Lagerkosten und den Betriebsaufwand abwägen.
+
+**Ziel vor dem Pilotversuch klären.** Im Mittel erreichen alle drei Varianten die Vorgabe. Ist ein Mindestwert in jedem einzelnen Jahr nötig, muss die Auswahl nach strikteren Kriterien erneut geprüft werden. Die Ergebnisse erlauben keine jährliche Garantie.
 
 [Prozessfilm in 44 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Studienbericht](dokumentation/Studienbericht.pdf)
 

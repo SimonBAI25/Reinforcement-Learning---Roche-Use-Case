@@ -2,7 +2,9 @@
 
 **Für den ersten Praxistest empfiehlt sich die abgestimmte Prognoseregel.** Im Nachtest liegen sie und das neu trainierte Hybridmodell im Mittel knapp über dem Ziel. Die Regel verursacht CHF 709 weniger Kosten und 3’414 weniger unbrauchbare Schachteln pro Jahr. Das Hybridmodell bestellt dafür rund dreimal weniger. Ob diese Arbeitsersparnis in einem Betrieb relevant ist, wäre separat zu messen.
 
-[Interaktive Bestellvorschläge als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Bestellvorschlag.html) · [Trainingspaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/dokumentation/Trainingspaket.zip) · [Studienbericht S. 14](Studienbericht.pdf) · [Folien 13b und 14](../vortrag/Folien.pdf)
+[Interaktive Bestellvorschläge als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html) · [Trainingspaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip) · [Studienbericht S. 14](Studienbericht.pdf) · [Folien 13b und 14](../vortrag/Folien.pdf)
+
+Gegenüber der bisherigen Reserve spart PPO 7.0 % Ausschuss und 6.6 % Lagerkosten. Die gesamten Modellkosten sinken um CHF 752 im Jahr. Die Lieferfähigkeit nimmt um 1.28 Prozentpunkte ab. Diese Reserve ist eine simulierte Vergleichsregel. Eine Aussage über die reale Bestellpraxis wäre erst mit Betriebsdaten möglich.
 
 ## Eine Woche im Lager
 
@@ -51,6 +53,21 @@ Die Verfahren verwenden die Prognose für die Beschaffungszeit und berücksichti
 - **Regel 95** wurde für dieselbe Zielsetzung abgestimmt. Die Mehrkosten mit PPO liegen im 95-%-Intervall von CHF 289 bis 1’127, der zusätzliche Ausschuss zwischen 1’922 und 4’869 Stück. Beim Service reicht das Intervall von −0.14 bis +0.23 Prozentpunkten. Die drei eingesparten Bestellungen reichen zu den angesetzten CHF 800 je Bestellung nicht aus, um die Mehrkosten auszugleichen.
 
 Die Intervalle beruhen auf 10’000 Bootstrap-Stichproben ganzer Jahrespaare. Die Unsicherheit bezieht sich auf die Testjahre bei festen Modellen. Die Studie kann keine Einsparungen für einen Betrieb belegen. Eine hohe Lieferfähigkeit in jedem einzelnen Jahr müsste als eigenes Ziel geprüft werden.
+
+## Wie viel müssten die eingesparten Bestellungen wert sein?
+
+Das Hybridmodell löst 19.859 statt 22.950 Bestellungen pro Jahr aus. Bei CHF 800 pro Bestellung entspricht das CHF 2’473 weniger Bestellkosten. Gleichzeitig steigen die Lagerkosten um CHF 2’826, die Ausschusskosten um CHF 205 und die Kosten für Rückstände um CHF 151. Aus diesen ungerundeten Beträgen ergeben sich CHF 708.89 Mehrkosten für PPO.
+
+Bei unveränderten Entscheidungen und Mengen gilt für die Differenz zwischen PPO und Regel 95 mit Bestellkosten `p` in CHF
+
+```text
+Jahreskosten PPO − Jahreskosten Regel 95 = 708.89 − 3.091 × (p − 800)
+Kostengleichheit bei 800 + 708.89 / 3.091 ≈ CHF 1’029 je Bestellung
+```
+
+Die Schwelle ist eine nachträgliche Modellrechnung mit Mittelwerten. Sie gilt für genau diese zwei Strategien. Bei diesem Preis ist die zugrunde liegende Formel ohne PPO weiterhin günstiger als beide. Für einen belastbaren Entscheid bei veränderten Kosten müsste man erneut trainieren, die Vergleichsregeln neu abstimmen und unabhängig testen.
+
+In [Bestellvorschlag.html](../projekt/Bestellvorschlag.html) führt der Link «Bestellkosten prüfen» zum Schieberegler. Die vier Verfahren, die das mittlere Serviceziel erfüllen, werden für den gewählten Preis neu bewertet. Ausgangspunkt sind die [ungerundeten Jahresmittel](../projekt/ziel95/ergebnis.csv). Kosten für Betrieb und Wartung eines Lernsystems sind nicht enthalten.
 
 ## Wie wurde trainiert?
 

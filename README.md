@@ -4,25 +4,38 @@ Mit diesem Projekt wollte ich die Konzepte des Reinforcement Learning (RL) an ei
 
 ## Erreicht PPO die angestrebten 95 % Lieferfähigkeit?
 
-Das neu trainierte **Hybridmodell** passt die Reserve einer Prognoseregel an. Im Mittel über 1’000 neue simulierte Jahre deckt es 95.33 % der Bedarfswochen vollständig. Eine separat abgestimmte Regel kommt auf 95.29 % und spart gegenüber dem Hybridmodell CHF 709 sowie 3’414 Schachteln Ausschuss pro Jahr. Für den ersten betrieblichen Test empfiehlt sich die einfache Regel. Das Ziel gilt im Durchschnitt. Das Hybridmodell erreicht es in 605 von 1’000 Jahren.
+**Empfehlung für den Pilotversuch** — Die einfache, auf 95 % abgestimmte Prognoseregel zuerst mit der bisherigen Bestellpraxis vergleichen. PPO kann parallel Vorschläge machen. Die Entscheidung bleibt beim Besteller.
 
-**[Bestellvorschlag interaktiv prüfen · HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Bestellvorschlag.html)** · [Versuchsplan, Resultate und Reproduktion](dokumentation/Serviceziel.md) · [Wiederholung des ausgewählten Laufs](projekt/ziel95/wiederholung.txt)
+Die Ausgangsfrage lässt sich mit zwei Vergleichen aus denselben 1’000 simulierten Jahren beantworten.
 
-Nach dem Download die Datei im Browser öffnen. «Nächste Abweichung» zeigt in Testjahr 1, Woche 5, wie die Anpassung der Reserve aus einer Bestellmenge von null einen Vorschlag über 50’000 Schachteln macht. Die Auswertung enthält keine Betriebsdaten und löst keine Bestellungen aus.
+| Bestellstrategie | Lieferfähigkeit | Jahreskosten | Ausschuss pro Jahr | Jahre ab 95 % |
+|:--|--:|--:|--:|--:|
+| Bisherige Reserve | 96.61 % | CHF 68’508 | 63’166 Stück | 736 |
+| Regel mit PPO | 95.33 % | CHF 67’756 | 58’742 Stück | 605 |
+| Regel 95 | 95.29 % | CHF 67’047 | 55’328 Stück | 611 |
+
+- **PPO gegenüber der bisherigen Reserve** spart 7.0 % Ausschuss, 6.6 % Lagerkosten und CHF 752 Gesamtkosten pro Jahr. Die Lieferfähigkeit sinkt um 1.28 Prozentpunkte.
+- **Regel 95 gegenüber PPO** spart zusätzlich CHF 709 und 3’414 Schachteln pro Jahr. Der Unterschied bei der Lieferfähigkeit ist statistisch unsicher. PPO bestellt rund dreimal weniger, hält aber mehr Vorrat.
+
+Die 95 % gelten für den Jahresdurchschnitt über alle Testjahre. Die bisherige Reserve ist eine Modellannahme. Die Ergebnisse sind keine gemessenen Einsparungen bei Roche.
+
+**[Bestellvorschlag interaktiv prüfen · HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html)** · [Versuchsplan, Resultate und Reproduktion](dokumentation/Serviceziel.md) · [Wiederholung des ausgewählten Laufs](projekt/ziel95/wiederholung.txt)
+
+Nach dem Download die Datei im Browser öffnen. «Nächste Abweichung» zeigt in Testjahr 1, Woche 5, wie die Anpassung der Reserve aus einer Bestellmenge von null einen Vorschlag über 50’000 Schachteln macht. Unter **Bestellkosten prüfen** lässt sich der Preis je Bestellung verändern. Die Demo löst keine Bestellung aus.
 
 ## Präsentation und Abgabe
 
-**[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
+**[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
 
-**[Präsentation, Skript und Bericht als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Klickpraesentation.zip)** · [Sprechtext für acht Minuten](vortrag/Sprechskript.md) · [Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json)
+**[Präsentation, Skript und Bericht als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Klickpraesentation.zip)** · [Sprechtext für acht Minuten](vortrag/Sprechskript.md) · [Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json)
 
-**[Einfach erklärt · zwei Seiten](dokumentation/Trainingsnachweis.pdf)** · [Trainingsnachweis und Ergebnisse](dokumentation/Weitertraining.md) · [Kleines Trainingspaket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/dokumentation/Trainingspaket.zip)
+**[Einfach erklärt · drei Seiten](dokumentation/Trainingsnachweis.pdf)** · [Trainingsnachweis und Ergebnisse](dokumentation/Weitertraining.md) · [Kleines Trainingspaket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip)
 
-**[Interaktives Lager herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/projekt/Lager.html)** · Je zwei von sechs Verfahren und 15 Druckwechseln vergleichen. In der Präsentation führt **Z** zum Serviceziel auf Folie 13b und **L** direkt zum Lager. Zweimal weiterklicken, um Verbrauch und Druckwechsel zu sehen.
+**[Interaktives Lager herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Lager.html)** · Je zwei von sechs Verfahren und 15 Druckwechseln vergleichen. In der Präsentation führt **Z** zum Serviceziel auf Folie 13b und **L** direkt zum Lager. Zweimal weiterklicken, um Verbrauch und Druckwechsel zu sehen.
 
 Nach dem Download die HTML-Datei im Browser öffnen. Mit **T** direkt zu Folie 6b springen. Zwei Klicks zeigen, wie sich die Bestellentscheidung in derselben Lagersituation nach 52’000 und 468’000 PPO-Schritten verändert. Die Datei funktioniert offline.
 
-**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Früheres Teams-Paket mit Film](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.7.0.zip)
+**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Früheres Teams-Paket mit Film](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.8.0.zip)
 
 **[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
 
@@ -40,15 +53,11 @@ Drei Varianten üben je 572’000 Wochen ab dem bisherigen PPO-Modell. Im [Nacht
 
 Die Druckerei liefert erst nach drei bis fünf Wochen. Im [Beispiel](projekt/vergleich/lernbeispiel.csv) kosten 40’000 und 60’000 Schachteln in der ersten Woche gleich viel. Erst bei der Lieferung unterscheiden sich die Bestände. An diesem Fall lässt sich nachvollziehen, wie der Agent den heutigen Aufwand und die späteren Folgen einer Bestellung berücksichtigt.
 
-## Wann sich RL im Unternehmen lohnt
+## Wo sich ein Praxistest lohnt
 
-Ein Agent könnte der Disposition wöchentlich eine Bestellmenge vorschlagen. Vor einem Einsatz sollte das Unternehmen seine Vorschläge mit der bisherigen Praxis und einer einfachen Prognoseregel vergleichen. Entscheidend ist, ob sich bei ausreichender Lieferfähigkeit Kosten oder Ausschuss so weit senken lassen, dass sich der Betrieb des Modells lohnt.
+Ein sinnvoller erster Fall ist ein Packmittel mit angekündigten Druckwechseln. Der Einkauf kann anhand historischer OMP-Planstände messen, welche Restbestände, Rückstände und Kosten bei jeder Entscheidung entstehen. Für mehrere Materialien mit gemeinsamem Lagerplatz oder für Verfallsdaten wären neue Versuche nötig. Hier wurde ein Artikel simuliert.
 
-In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenigsten. Die auf Verfügbarkeit ausgelegte Variante erfüllt mehr Bedarfswochen vollständig. PPO kostet gegenüber der festen Regel CHF 15’972 weniger, verursacht aber 6’657 zusätzliche Schachteln Ausschuss pro Jahr. Der Besteller nutzt unter anderem die Bedarfsplanung aus OMP. Der Prototyp trennt die Messung der Prognosegüte von der Wahl der Bestellmenge. Die Daten sind **vollständig synthetisch**. Der Anwendungsfall orientiert sich an der Packmittelplanung in Kaiseraugst. Die Referenzregel bildet keine reale SAP-Konfiguration ab. Dies ist ein unabhängiges Studienprojekt.
-
-[![24 Sekunden aus dem Vortrag über Packmittelplanung](vortrag/Vorschau.webp)](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4)
-
-[Vorschau als MP4 · 24 Sekunden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vorschau.mp4) · [Zeitgesteuerte Fassung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) · [PDF-Folien](vortrag/Folien.pdf)
+Die frühere Studie mit 500 Jahren und der separate Materialversuch haben andere Vergleichsregeln. Die dort ausgewiesenen 13 % weniger Ausschuss beziehen sich auf PPO Material gegenüber dem früheren PPO. Die 7 % oben beziehen sich auf das Hybridmodell gegenüber der bisherigen Reserve.
 
 ## Abgabe
 
@@ -59,7 +68,7 @@ In 500 simulierten Jahren kostet die dynamische Prognoseregel im Mittel am wenig
 | Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
 | Frühere Filmfassung | [Achtminütiger Vortrag mit Lagerfilmen und animierten Diagrammen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
 | Teams-Aufnahme | [Skript mit Zeitmarken und Anleitung](vortrag/Sprechskript.md) · [PDF](vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) |
-| Präsentation | [Manuell mit Animationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.7.0/vortrag/Praesentation.html) · [PDF mit Trainingsdemo](vortrag/Folien.pdf) · [Vortrag mit Zeitsteuerung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Präsentation | [Manuell mit Animationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html) · [PDF mit Trainingsdemo](vortrag/Folien.pdf) · [Vortrag mit Zeitsteuerung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
 | Interaktiver Vergleich | [Offline-Simulation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
 | Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [3D-Szenen](medien/) |
 
@@ -76,7 +85,7 @@ GitHub zeigt PDFs direkt an. Die HTML-Dateien herunterladen und im Browser öffn
 
 Die Prognose ist eine Eingabe. WAPE und Bias beschreiben, wie gross und in welche Richtung die Planwerte vom Bedarf abweichen. Der Agent lernt aus Bestell-, Lager-, Rückstands- und Ausschusskosten. Das [Lernbeispiel](projekt/lernbeispiel.py) liest die Aktionswahrscheinlichkeiten und Wertschätzungen aus dem eingefrorenen PPO-Netz aus. Die [erste Testwoche](projekt/vergleich/lernbeispiel.csv) ist auf Seite 5 des Berichts und in den Folien 5 und 6 erläutert.
 
-## Ergebnis des Abschlussvergleichs
+## Ursprünglicher Vergleich über 500 Testjahre
 
 Die Lagergrenze greift bei Anlieferung. Je Jahr vergehen zwölf Vorlaufwochen, danach zählen 52 Messwochen. Die Modelle mit Startwert 742 waren vor dem Test als Referenz festgelegt.
 

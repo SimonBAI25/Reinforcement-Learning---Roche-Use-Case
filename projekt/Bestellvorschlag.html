@@ -25,11 +25,18 @@ summary{cursor:pointer;color:#0059b2;font-weight:bold}details>p{margin:10px 0 0;
 table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #dbe5ec}
 td:first-child,th:first-child{text-align:left}th{color:#45637d;font-weight:500}tbody tr:first-child{background:#e4f6f4;color:#005a51;font-weight:bold}tbody tr:nth-child(2){background:#edf5ff}#outcome{background:#eff5fb;padding:13px;margin-top:9px}
 @media(max-width:845px){.grid{grid-template-columns:1fr}.pair>div{padding:9px}.pair strong{font-size:25px}main,section,header>div{padding:14px}#jump{margin:0}.kpis small{font-size:13px}.line{font-size:15px}nav{gap:6px}button,select{padding:8px;font-size:15px}}
+#kosten .box{margin:12px 0;background:#f1f7fb;padding:14px 18px}
+#preis{width:100%;margin:12px 0;accent-color:#005eb8}#kosten .info{margin:0 0 8px;font-size:15px}
+#kurve{max-width:100%;margin:13px 0}#kurve .track{display:grid;grid-template-columns:165px 1fr 128px;align-items:center;gap:12px;margin:6px 0}
+#kurve .track strong{text-align:right;font-variant-numeric:tabular-nums}#kurve .track .bar{height:15px;background:#dae8f2}
+#kurve .bar i{display:block;height:100%;background:#547ba2}#kurve .track.p .bar i{background:#005dbb}#kurve .track.r .bar i{background:#007667}
+#kosten output{color:#0059b2;font-weight:bold;font-size:21px}#kosten .em{font-weight:600;color:#005b57}
+@media(max-width:600px){#kurve .track{grid-template-columns:1fr 110px;gap:4px}#kurve .bar{grid-row:2;grid-column:1 / -1}}
 </style></head>
 <body><header><div><b>Packmittelplanung &nbsp; / &nbsp; Disposition</b><small>Studienprojekt · synthetische Daten · keine echte Bestellung</small></div></header>
 <main>
 <h1>Welche Menge würdest du bestellen?</h1>
-<p>Die Prognose liefert den Bedarf. PPO passt die Reserve an. Du prüfst den Vorschlag. <a href="#bilanz">Zum 95-%-Test</a></p>
+<p>Die Prognose liefert den Bedarf. PPO passt die Reserve an. Du prüfst den Vorschlag. <a href="#bilanz">Zum 95-%-Test</a> · <a href="#kosten">Bestellkosten prüfen</a></p>
 <nav><label>Testjahr <select id="year"></select></label><label>Woche <select id="week"></select></label>
 <button id="prev" aria-label="Vorige Woche">←</button><button id="next" aria-label="Nächste Woche">→</button>
 <button id="jump">Nächste Abweichung</button><button id="switch">Druckwechsel</button></nav>
@@ -63,6 +70,20 @@ td:first-child,th:first-child{text-align:left}th{color:#45637d;font-weight:500}t
 <div style="overflow:auto"><table><thead><tr><th>Verfahren</th><th>Bedarf gedeckt</th><th>Jahre ≥ 95 %</th><th>Kosten</th><th>davon Lager</th><th>Ausschuss</th></tr></thead><tbody></tbody></table></div>
 <p id="summary" style="margin-top:14px"></p>
 <p class="sub">«Bedarf gedeckt» misst den durchschnittlichen Anteil vollständig und sofort belieferter Bedarfswochen. Die Spalte daneben zählt einzelne Jahre, die das Ziel erreichen. «Regel 95» ist die separat für dieses Ziel ausgewählte Regel. «Ohne PPO» nutzt die identische Ausgangsformel des Hybridmodells. Ausschuss in Stück pro Jahr.</p>
+<p>Gegenüber der bisherigen Reserve reduziert PPO den Ausschuss um 7.0 % und die Lagerkosten um 6.6 %. Der Anteil vollständig belieferter Bedarfswochen sinkt um 1.28 Prozentpunkte. Regel 95 kostet bei ähnlicher Lieferfähigkeit CHF 709 weniger als PPO und spart 3’414 Schachteln pro Jahr.</p>
+</section>
+<section id="kosten"><div class="label">04 &nbsp; Kostenannahme prüfen</div>
+<h2>Wie viel sind weniger Bestellungen wert?</h2>
+<p>Regel 95 löst im Mittel 22.95 Bestellungen pro Jahr aus, das Hybridmodell 19.86. Verändere den Betrag pro Bestellung. Alle Mengen und Liefertermine bleiben gleich.</p>
+<div class="box"><div class="row"><label for="preis">Kosten pro Bestellung in CHF</label><output id="price" for="preis"></output><button id="reset" style="margin-left:auto">Auf CHF 800 zurücksetzen</button></div>
+<input id="preis" type="range" min="400" max="1600" step="1" value="800">
+<div style="display:flex;justify-content:space-between"><small>CHF 400</small><small>CHF 1’600</small></div></div>
+<div class="label">Jahreskosten der vier Varianten über 95 % im Mittel</div>
+<div id="kurve"></div>
+<p class="sub">Die Balken zeigen die Kosten oberhalb von CHF 55’000 pro Jahr. Rechts steht jeweils der Gesamtbetrag.</p>
+<p id="gegen" class="em" aria-live="polite"></p>
+<p class="info">Bei rund CHF 1’029 pro Bestellung liegen Regel 95 und PPO gleichauf. Die identische Ausgangsformel ohne PPO bleibt dort günstiger als beide. Die Rechnung verändert nur einen Preis. Bei anderen Kosten müsste man die Regeln neu abstimmen und das Modell neu trainieren.</p>
+<details><summary>Wie ergibt sich die Schwelle?</summary><p>CHF 708.89 Mehrkosten für PPO geteilt durch 3.091 vermiedene Bestellungen ergeben CHF 229.34 zusätzlich zu den bereits berücksichtigten CHF 800. Das ist eine Rechnung mit Mittelwerten aus der Simulation. Aufwand für Betrieb und Pflege des Modells ist nicht enthalten.</p></details>
 </section></main>
 <script>
 /* Originale axonometrische Lagerszene. Bodenkoordinaten x, y, Höhe z.
@@ -288,5 +309,16 @@ const names={PPO95:'Hybrid mit PPO',Regel95:'Regel 95',OhnePPO:'Ohne PPO',Reserv
 document.querySelector('tbody').innerHTML=dataset.results.map(r=>'<tr>'+[names[r.plan],pct(r.service),fmt(r.year95*10),fmt(r.cost),fmt(r.holding),fmt(r.scrap)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 const a=dataset.results[0];
 put('summary','Hybrid mit PPO · Das 95-%-Intervall für die mittlere Lieferfähigkeit reicht von '+pct(a.lo)+' bis '+pct(a.hi)+'. In '+fmt(1000-a.year95*10)+' Jahren liegt der Wert unter 95 %.');
+function updateCosts(){
+ const price=Number($('preis').value), cost=r=>r.cost+(price-800)*r.orders;
+ put('price',fmt(price));
+ const candidates=dataset.results.filter(r=>r.service>=95), ppo=candidates.find(r=>r.plan==='PPO95'), rule=candidates.find(r=>r.plan==='Regel95');
+ const diff=cost(ppo)-cost(rule);
+ $('kurve').innerHTML=candidates.map(r=>'<div class="track '+(r===ppo?'p':r===rule?'r':'')+'"><span>'+names[r.plan]+'</span><div class="bar"><i style="width:'+((cost(r)-55000)/32000*100)+'%"></i></div><strong>CHF '+fmt(cost(r))+'</strong></div>').join('');
+ put('gegen', Math.abs(diff)<0.50?'PPO und Regel 95 liegen auf ganze Franken gerundet gleichauf.':'PPO kostet hier pro Jahr CHF '+fmt(Math.abs(diff))+(diff>0?' mehr':' weniger')+' als Regel 95.');
+}
+$('preis').oninput=updateCosts;
+$('reset').onclick=()=>{$('preis').value=800;updateCosts()};
+updateCosts();
 show(0);
 </script></body></html>
