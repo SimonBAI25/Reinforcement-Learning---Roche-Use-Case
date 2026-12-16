@@ -1,5 +1,7 @@
 """Vorschau ohne Server-Abhängigkeiten aus den Review-Dateien erzeugen."""
+import html
 import json
+from lager.bauen import build as build_warehouse
 import torch
 from lernbeispiel import nachvollziehen, verify
 from ppo_einblick import probabilities
@@ -46,6 +48,7 @@ def build():
         x["prob"]=probabilities(mode,df,models["receipt_" if mode in ("service","eingang","kurs") else ""])
         payload[mode]=x
     template=Path("dashboard.template.html").read_text(encoding="utf-8")
+    template=template.replace("__WAREHOUSE__",html.escape(build_warehouse(),quote=True))
     text=template.replace("__PAYLOAD__",json.dumps(payload,separators=(',',':'),allow_nan=False))
     Path("Simulation.html").write_text(text,encoding="utf-8")
 

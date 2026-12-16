@@ -1,0 +1,10 @@
+{
+  "Kosten": {
+    "penalty": 0,
+    "steps": 1040000
+  },
+  "Material": {
+    "penalty": 600,
+    "steps": 624000
+  }
+}

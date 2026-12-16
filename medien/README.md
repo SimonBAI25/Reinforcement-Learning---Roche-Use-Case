@@ -1,5 +1,9 @@
 # Fiktives Packmittellager
 
+## Animierter Lagervergleich 4.6
+
+Die manuelle Animation nutzt Canvas und die [Resultate von 974 Druckwechseln](../projekt/fortsetzung/wechsel.csv). Der [Quellcode](../projekt/lager/) zeichnet beide Lager aus den gleichen Perspektiven. [Beispielauswahl und Messmethode](../dokumentation/Weitertraining.md). Die folgenden Filmsequenzen gehören zu den früheren Visualisierungen.
+
 Der [Prozessfilm](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) zeigt den Weg vom Plan bis zur Bestellentscheidung. Die beiden 3D-Szenen im [Vortrag](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) zeigen einen autonomen Transporter und eine Rollenbahn mit zwei Druckversionen. Die Lagergasse, die Fahrzeuge und die Kennzeichnungen sind illustrativ. Die Besteller und die weiteren fotorealistischen Illustrationen entstanden mit KI. Sie zeigen fiktive Szenen. Weder die Personen noch die Räume oder Bildschirme dokumentieren einen realen Standort oder eine OMP-Oberfläche.
 
 Die Lageraufnahmen verwenden eigens definierte dreidimensionale Geometrie, eine bewegliche Kamera, materialspezifische Schattierung und Tiefenschärfe. Die Animation rendert 24 eigenständige Bilder pro Sekunde. Das quadratische Ausgangsmaterial wird für die rechte Hälfte des 16:9-Vortrags zugeschnitten. Das animierte HTML enthält die beiden Dateien bereits.

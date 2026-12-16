@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -8,6 +8,7 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 |---|---|
 | Klick oder Tippen auf die Folie, Leertaste, Pfeil rechts, Bild ab | Nächste Animation oder nächste Folie |
 | Pfeil links, Bild auf oder Rechtsklick auf die Folie | Einen Schritt zurück |
+| L | Zwei Lager vor dem Druckwechsel auf Folie 12 vergleichen |
 | T | Trainingsdemo auf Folie 6b von vorne starten |
 | R | Aktuelle Animation wiederholen |
 | F | Vollbild ein- oder ausschalten |
@@ -28,7 +29,7 @@ Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, einen Stand der Trainings
 
 ## Trainingsdemo in 25 Sekunden
 
-[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
@@ -38,6 +39,12 @@ Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, einen Stand der Trainings
 | 03:38 | Weiter zu Folie 7 | Training, Validierung und Test unterscheiden. |
 
 Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückstand in Woche 4. Die linke Kurve zeigt die Wahrscheinlichkeit **einer Aktion in einer festen Situation**. Für den Vergleich der Verfahren zählen die Jahresergebnisse. [Daten und Prüfablauf](../projekt/README.md#trainingsdemo-auf-folie-6b)
+
+## Lagervergleich ab 05:50
+
+Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/projekt/Lager.html).
+
+Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/dokumentation/Trainingspaket.zip).
 
 ## Frühere Fassung mit Zeitsteuerung
 
@@ -79,7 +86,7 @@ Das frühere Teams-Paket enthält das zum Film passende Skript der Version 4.2. 
 
 ## Wo die Theorie sichtbar wird
 
-Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Folie 6b wiederholt diese Entscheidung mit gespeicherten Modellständen. Folie 7 zeigt die Validierungskosten pro Prüfzeitpunkt für den Modellstart 742. Die Ausschussmengen beim Druckwechsel auf Folie 9 stammen aus einem früheren Versuch. Die Jahresergebnisse ab Folie 10 basieren auf den neuen Testjahren ab 6’000’000. Folie 13 zeigt einen eigenständigen Stresstest.
+Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Folie 6b wiederholt diese Entscheidung mit gespeicherten Modellständen. Folie 7 zeigt die Validierungskosten pro Prüfzeitpunkt für den Modellstart 742. Für die frühere Fassung mit Zeitsteuerung gelten die ursprünglichen Foliennummern. Im neuen Klickvortrag zeigt Folie 12 den Vergleich zweier Modelle.
 
 [Vorlesungsbezug mit PDF-Seiten und Code](../dokumentation/Vorlesungsbezug.md) · [Studienbericht](../dokumentation/Studienbericht.pdf) · [3D-Szenen](../medien/)
 

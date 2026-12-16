@@ -66,3 +66,10 @@ PPO B 742 mit Kapazitätsprüfung bei Eingang, 520’000 Schritte wiederholt.
 Ausgewähltes Modell bei 468’000 Schritten, alle Policy- und Critic-Gewichte identisch.
 14 Stände, HTML-Daten und erste fünf Messwochen mit trainingsdemo.py --pruefen abgeglichen.
 Chromium im Offline-Test, 51 Schritte vorwärts und rückwärts, sechs Anhangseiten und Sprung per T geprüft.
+
+Ergänzung 4.6 · Trainingsnachweis und Lager
+34 Unit-Tests, vier bestehende Rechenprüfungen und die Trainingsdemo erneut bestanden.
+Neutraining ab Initialisierung mit denselben Seeds. Die Gewichte aller 14 Ausgangsstände und 33 Folgestände sind bitgleich.
+Siehe fortsetzung/nachweis.txt, fortsetzung/kurztest.txt und fortsetzung/wiederholung.txt.
+Alle 33’000 zusätzlichen Trainingsjahre, Auswahl, sechs Verfahren und 312’000 Messwochen kontrolliert.
+51 Schritte und sechs Anhangseiten in Chromium geprüft. Lagervergleich in Präsentation und Simulation geprüft.

@@ -30,6 +30,14 @@ Pro Jahr und Artikel, im Mittel über dieselben 500 simulierten Jahre. Die drei 
 - **Nutzen von Reinforcement Learning.** PPO kostet CHF 486 mehr als die dynamische Prognoseregel. Das gepaarte 95-%-Intervall reicht von CHF 249 Vorteil bis CHF 1’228 Mehrkosten. Keiner der sechs trainierten Modellstarts unterbietet die mittleren Kosten der Prognoseregel. Der Agent lernt die Bestellmenge. Die Prognose bleibt eine Eingabe.
 - **Lieferfähigkeit.** Die Regel mit Reserve kostet CHF 2’749 mehr als die günstigste Regel und vermeidet im Mittel 2.06 Rückstandswochen. In 384 von 500 Jahren erreicht sie mindestens 95 % vollständig gedeckte Bedarfswochen. Ein Rückstand ist kein gemessener Produktionsstillstand.
 
+## Wie viel Ausschuss spart zusätzliches Training?
+
+Im [separaten Nachtest](dokumentation/Weitertraining.md) über 1’000 neue Jahresverläufe sinkt der Ausschuss mit PPO Material gegenüber dem bisherigen PPO um **6’561 Stück pro Jahr (13.0 %)**. Bei 14.2 % weniger Bestand bestellt der Agent häufiger. Die Jahreskosten steigen um CHF 1’634 und die Lieferfähigkeit sinkt von 92.39 % auf 90.27 %.
+
+PPO Kosten reduziert den Ausschuss um 7.2 %. Der mittlere Kostenvorteil von CHF 386 gegenüber dem bisherigen PPO ist statistisch unsicher. Die Prognoseregel hat mit CHF 65’495 die tiefsten mittleren Kosten. Die feste Regel verursacht mit 41’724 Stück am wenigsten Ausschuss. Wer die Lieferfähigkeit erhalten will, sollte vorab eine verbindliche Untergrenze setzen.
+
+[Einfach erklärt und überprüfbar](dokumentation/Trainingsnachweis.pdf) · [Jahreswerte](projekt/fortsetzung/ergebnis.csv) · [Trainingsprotokoll](projekt/fortsetzung/nachweis.txt)
+
 ## Was für einen Piloten entschieden werden muss
 
 1. **Materials Management** wählt ein Packmittel und eine Länderfassung. Planung und Einkauf sichern die damaligen OMP-Planstände, fälligen Bedarfe, Zuläufe, tatsächlichen Entscheidungen und Lieferzeiten bis zur Freigabe.

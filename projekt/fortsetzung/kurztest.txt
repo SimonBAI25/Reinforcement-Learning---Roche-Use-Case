@@ -1,0 +1,10 @@
+Python 3.12.14 | PyTorch 2.9.1+cpu | Gymnasium 1.2.3 | Stable-Baselines3 2.7.1
+Modell | Wochen | Adam-Schritte | veränderte Parameter gegenüber Bezug | SHA-256
+Start 0 0 – ec022c52a2231eb376a8020ce828be79c0fc14cf4938f7d1bed640a9657a4b46
+Basis 468000 5625 10760/10888 52603664618d1806db02900299b3f34f3040a53f5f0ac11bf2e57db708ea09da
+Kosten 1040000 12500 10760/10888 9da5f8df27ada1a8e8221d7fb24064e3c3618e9ec7b81a3eb16c978eb830ecf0
+Material 624000 7500 10760/10888 efa4a9c7b6fd1a28f9cc03f186db6346e9d2c5a5eacfde1613f2e6f923d60fb8
+33’000 Episoden, Belohnungsformel und Auswahl aus 33 zusätzlichen Ständen geprüft.
+receipt_ppo_B_250_742 2080 val CHF 113947 stops 16.25
+0 Wochen, 0 Adam-Schritte. Alle Gewichte bitgleich mit stand_000000.zip.
+2080 Wochen, 25 Adam-Schritte. Alle Gewichte bitgleich mit stand_002080.zip.

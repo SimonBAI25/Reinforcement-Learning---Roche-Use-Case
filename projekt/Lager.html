@@ -1,0 +1,349 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packmittellager · Druckwechsel und PPO</title>
+<style>
+.whs{--navy:#052e53;--azure:#005ab9;--ocean:#00736e;--orange:#a23e13;width:100%;color:var(--navy);font-variant-numeric:tabular-nums}
+.wh-kicker,.wh-cap,.wh-ledger{display:flex;justify-content:space-between;align-items:baseline}
+.wh-kicker{font-size:23px;font-weight:620;color:var(--azure);line-height:1.25;letter-spacing:0}
+.wh-kicker span+span{font-weight:520;color:#476780}
+.whs h2.wh-title{font:560 53px/1.12 DM,Arial,sans-serif;margin:13px 0 24px;letter-spacing:-.04em;color:var(--navy)}
+.wh-scenes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:42px}
+.wh-place{--accent:var(--azure);min-width:0}
+.wh-place+.wh-place{--accent:var(--ocean)}
+.wh-cap{border-top:4px solid var(--accent);padding:11px 0;font-size:22px;line-height:1.2;color:#44617b}
+.wh-cap b{font-size:31px;color:var(--accent);font-weight:610;letter-spacing:-.025em}
+.wh-place canvas{display:block;width:100%;height:auto;aspect-ratio:760/414;background:#f1f7fc}
+.wh-ledger{padding:14px 6px 4px;gap:10px;font-size:22px;line-height:1.18;color:#48647b;letter-spacing:0}
+.wh-ledger b{display:block;color:var(--navy);font-size:37px;font-weight:580;letter-spacing:-.026em;margin-top:4px}
+.wh-ledger .current b{color:var(--accent)}
+.wh-ledger .loss b{color:var(--orange)}
+.wh-take{border-top:1.5px solid #bfd3e3;margin-top:16px;padding-top:17px;font-size:31px;line-height:1.25;font-weight:510;letter-spacing:-.015em}
+.wh-take b{color:var(--ocean);font-weight:650}
+.wh-note{margin-top:10px;color:#476680;font-size:19px;letter-spacing:0}
+
+.wh-ledger>div{min-width:25%;padding-bottom:6px;border-bottom:4px solid transparent}
+.wh-ledger .current,.wh-ledger .loss{background:linear-gradient(to right,var(--strip,var(--accent)) 0 var(--pct),#dee8f1 var(--pct) 100%) left bottom /100% 4px no-repeat}
+.wh-ledger .loss{--strip:#cc5b22}
+
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 DM,Arial,sans-serif;color:#062d50;background:#f1f6fa}
+header{background:#003c77;color:white}header>div,.wrap{width:min(1160px,96%);margin:auto}
+header>div,nav,.pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header>div{min-height:55px;font-weight:600;padding:8px 0}header small{font-weight:400;color:#d3edff}
+.pick{padding:13px 0;justify-content:flex-start;gap:14px}label{font-size:14px;color:#345675}
+select,button{font:inherit;font-weight:550;background:white;color:#073963;border:1px solid #a9bdcf;padding:8px 11px;border-radius:5px;cursor:pointer}
+select{margin-left:5px;max-width:99%}button:hover{background:#dcefff}button:disabled{opacity:.42;cursor:default}
+#next,#run{color:white;background:#0063c7;border-color:transparent}#run{margin-left:auto;background:#006e70}
+main{background:white;padding:23px 35px 19px;border-top:1px solid #dce7f0}
+.wh-kicker{font-size:17px}.whs h2.wh-title{font-size:clamp(26px,3.1vw,39px);margin:8px 0 17px}
+.wh-cap{font-size:16px;padding:8px 0}.wh-cap b{font-size:24px}.wh-scenes{gap:30px}
+.wh-ledger{font-size:16px;padding:11px 3px 0}.wh-ledger b{font-size:27px}
+.wh-take{font-size:21px;margin-top:12px;padding-top:13px}.wh-note{font-size:14px}
+nav{margin:12px 0 21px;justify-content:flex-start;gap:9px}#next{min-width:160px}#phaseN{margin-right:auto}
+article{padding:24px 32px;background:white;margin-bottom:32px}article h2{margin:0 0 10px;font-size:27px}article p{max-width:88ch}
+table{border-collapse:collapse;min-width:660px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #d3dfeb}th:first-child,td:first-child{text-align:left}
+th{background:#eef5fc}tr.active{color:#006758;font-weight:bold;background:#e8f8f6}
+details{margin-top:16px;color:#405b71}summary{font-weight:600;cursor:pointer}
+@media(max-width:800px){main,article{padding:14px}.pick{gap:7px}button,select{font-size:14px;padding:7px 8px}.wh-cap{font-size:13px}.wh-cap b{font-size:19px}.wh-scenes{gap:16px}.wh-ledger{font-size:14px}.wh-ledger b{font-size:21px}.wh-take{font-size:17px}#next{min-width:0}nav{gap:5px}#phaseN{font-size:13px}}
+@media(max-width:620px){.wh-scenes{grid-template-columns:1fr}.wh-place canvas{max-height:185px;object-fit:contain}.wh-kicker{font-size:13px;gap:6px;flex-wrap:wrap}.whs h2.wh-title{font-size:24px}.wh-cap{border-width:2px}.wh-note{font-size:12px}.wh-ledger{padding-top:4px}.pick label{font-size:12px}nav{position:sticky;bottom:0;background:#f1f6fa;justify-content:center;padding:8px 0}#phaseN{display:none}#run{margin-left:0}article h2{font-size:22px}}
+</style></head>
+<body><header><div><span>Packmittelplanung &nbsp; / &nbsp; Druckwechsel</span><small>Studienprojekt · synthetische Daten</small></div></header>
+<div class="wrap">
+<div class="pick">
+<label>Beispiel <select id="case"></select></label>
+<label>Links <select id="left"></select></label><label>Rechts <select id="right"></select></label>
+<button id="run">Alle drei Schritte abspielen</button></div>
+<main><div class="whs">
+ <div class="wh-kicker"><span data-wh="id"></span><span data-wh="phase"></span></div>
+ <h2 class="wh-title" data-wh="title">Was bleibt beim Druckwechsel übrig?</h2>
+ <div class="wh-scenes">
+  <div class="wh-place"><div class="wh-cap"><b></b><span></span></div><canvas aria-label="Vergleichslager"></canvas><div class="wh-ledger"></div></div>
+  <div class="wh-place"><div class="wh-cap"><b></b><span></span></div><canvas aria-label="Lager mit weitertrainiertem PPO"></canvas><div class="wh-ledger"></div></div>
+ </div>
+ <div class="wh-take" role="status" data-wh="take"></div>
+ <div class="wh-note">Synthetisches Beispiel · Schachteln in Stück · Transporte und Paletten sind symbolisch.</div>
+</div>
+</main>
+<nav><span id="phaseN"></span><button id="prev">← Zurück</button><button id="again">Wiederholen</button><button id="next">Weiter →</button><button id="more">1’000 Jahre ↓</button></nav>
+<article id="years"><h2>Was ändert sich im Jahresmittel?</h2><p id="cmp"></p>
+<div style="overflow:auto"><table><thead><tr><th>Bestellstrategie</th><th>Kosten in CHF</th><th>Ausschuss in Stück</th><th>Wochen-OTIF</th><th>Ø Lager in Stück</th></tr></thead><tbody></tbody></table></div>
+<p>Bei 974 Druckwechseln verursachte PPO Material gegenüber dem bisherigen PPO 531-mal weniger, 202-mal gleich viel und 241-mal mehr Ausschuss. Die feste Regel hatte im Mittel den geringsten Ausschuss und die niedrigste Lieferfähigkeit.</p>
+<details><summary>Wie liest man die Animation?</summary><p>Die Lager zeigen denselben Bedarf und Stichtag. Die Balken verwenden in beiden Lagern dieselbe Skala. Der Anfangsbestand jeder Strategie ergibt sich aus ihren früheren Entscheidungen, Lieferungen und Rückständen. Die Simulation bedient zuerst ältere Rückstände. Der übrige Bestand der alten Version verfällt beim Druckwechsel. Ein negativer Bestand wird als Rückstand angezeigt. Die Zahlen sind einzeln auf Stück gerundet. Die Fahrzeuge stehen für den Warenfluss, die Fachbelegung veranschaulicht die Menge auf einer gemeinsamen Skala.</p>
+<p>Die ersten drei Fälle zeigen für PPO Material und das bisherige PPO eine Verringerung, eine Zunahme und Gleichstand. Innerhalb jeder Gruppe mit positivem Restbestand auf beiden Seiten liegt der Unterschied nahe dem Median, dann wird nach Nähe zum mittleren Rang des bisherigen Ausschusses ausgewählt. Es folgen die ersten zwölf Wechsel des Tests. Andere Vergleichsregeln können im gleichen Fall anders abschneiden.</p></details>
+<details><summary>Training und Grenzen der Aussage</summary><p>Ab dem PPO-Stand bei 468’000 Schritten liefen drei Fortsetzungen mit je 572’000 weiteren Schritten. Eine optimierte weiterhin die regulären Kosten. Die beiden anderen erhielten beim Lernen eine zusätzliche Strafe von 180 oder 600 je tausend ausgemusterte Schachteln. Bei der Auswertung gelten für alle dieselben Kosten. Für die Auswahl dienten 250 separate Jahre, für den Vergleich 1’000 neue simulierte Testjahre. Wochen-OTIF ist der mittlere Anteil vollständig bedienter Bedarfswochen.</p>
+<p>Beim Kostenmodell liegt die Kostendifferenz zum bisherigen PPO bei −386 CHF pro Jahr. Das gepaarte 95-%-Intervall reicht von −955 bis +165 CHF. Ein Kostenvorteil bleibt offen. Die Zahlen gelten für ein synthetisches Packmittel. Ein Einsatz setzt einen Rücktest mit freigegebenen Betriebsdaten voraus.</p></details>
+</article></div>
+<script>
+const lagerData={"n":1000,"counts":[531,202,241],"choices":{"Kosten":{"penalty":0,"steps":1040000},"Material":{"penalty":600,"steps":624000}},"stats":{"Bisher":{"total_chf":66663.074401,"scrap_pcs":50552.789671,"otif_pct":92.386075,"backlog_weeks":3.84,"mean_inventory":44.382859,"orders":18.638,"holding_chf":34623.36291,"backlog_chf":14096.144111,"scrap_chf":3033.16738,"fill_pct":95.371119},"Fix":{"total_chf":80468.331559,"scrap_pcs":41723.641164,"otif_pct":88.931725,"backlog_weeks":5.592,"mean_inventory":42.676905,"orders":21.536,"holding_chf":33288.5941,"backlog_chf":27447.518989,"scrap_chf":2503.41847,"fill_pct":92.355347},"Forecast":{"total_chf":65494.626221,"scrap_pcs":51493.638626,"otif_pct":92.920717,"backlog_weeks":3.564,"mean_inventory":44.897292,"orders":18.128,"holding_chf":35025.546095,"backlog_chf":12877.061808,"scrap_chf":3089.618318,"fill_pct":95.719903},"Kosten":{"total_chf":66277.20435,"scrap_pcs":46908.845673,"otif_pct":91.944236,"backlog_weeks":4.055,"mean_inventory":42.297214,"orders":19.597,"holding_chf":32992.800477,"backlog_chf":14792.273132,"scrap_chf":2814.53074,"fill_pct":95.145002},"Material":{"total_chf":68297.341746,"scrap_pcs":43991.779599,"otif_pct":90.270619,"backlog_weeks":4.908,"mean_inventory":38.080478,"orders":21.928,"holding_chf":29703.083447,"backlog_chf":18412.351523,"scrap_chf":2639.506776,"fill_pct":94.066085},"Service":{"total_chf":68716.274287,"scrap_pcs":60354.344423,"otif_pct":96.706265,"backlog_weeks":1.659,"mean_inventory":55.701992,"orders":19.722,"holding_chf":43462.605046,"backlog_chf":5854.808576,"scrap_chf":3621.260665,"fill_pct":98.001212}},"cases":[{"year":392,"week":45,"demand":8558.2203,"methods":{"Fix":[103556.1529,8558.2203,0.0,94997.9325,50000.0,0.0],"Forecast":[73556.1529,8558.2203,0.0,64997.9325,0.0,0.0],"Service":[113556.1529,8558.2203,0.0,104997.9325,50000.0,0.0],"Bisher":[73556.1529,8558.2203,0.0,64997.9325,0.0,0.0],"Kosten":[53556.1529,8558.2203,0.0,44997.9325,0.0,0.0],"Material":[53556.1529,8558.2203,0.0,44997.9325,0.0,0.0]}},{"year":799,"week":6,"demand":14025.7295,"methods":{"Fix":[105414.4798,14025.7295,0.0,91388.7503,50000.0,50000.0],"Forecast":[45414.4798,14025.7295,0.0,31388.7503,0.0,0.0],"Service":[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0],"Bisher":[45414.4798,14025.7295,0.0,31388.7503,0.0,0.0],"Kosten":[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0],"Material":[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0]}},{"year":197,"week":27,"demand":26357.308,"methods":{"Fix":[79452.782,26357.308,0.0,53095.474,50000.0,0.0],"Forecast":[39452.782,26357.308,0.0,13095.474,0.0,0.0],"Service":[69452.782,26357.308,0.0,43095.474,0.0,0.0],"Bisher":[69452.782,26357.308,0.0,43095.474,0.0,0.0],"Kosten":[49452.782,26357.308,0.0,23095.474,0.0,0.0],"Material":[69452.782,26357.308,0.0,43095.474,40000.0,0.0]}},{"year":6,"week":48,"demand":30054.4437,"methods":{"Fix":[56284.8,30054.4437,0.0,26230.3563,0.0,50000.0],"Forecast":[86284.8,30054.4437,0.0,56230.3563,0.0,0.0],"Service":[56284.8,30054.4437,0.0,26230.3563,0.0,0.0],"Bisher":[76284.8,30054.4437,0.0,46230.3563,0.0,0.0],"Kosten":[46284.8,30054.4437,0.0,16230.3563,0.0,0.0],"Material":[66284.8,30054.4437,0.0,36230.3563,0.0,0.0]}},{"year":7,"week":34,"demand":11955.6205,"methods":{"Fix":[59427.8082,11955.6205,0.0,47472.1877,0.0,50000.0],"Forecast":[39427.8082,11955.6205,0.0,27472.1877,0.0,0.0],"Service":[89427.8082,11955.6205,0.0,77472.1877,50000.0,0.0],"Bisher":[49427.8082,11955.6205,0.0,37472.1877,0.0,50000.0],"Kosten":[49427.8082,11955.6205,0.0,37472.1877,0.0,50000.0],"Material":[59427.8082,11955.6205,0.0,47472.1877,0.0,0.0]}},{"year":10,"week":49,"demand":27386.5311,"methods":{"Fix":[39714.2702,27386.5311,0.0,12327.7391,0.0,50000.0],"Forecast":[29714.2702,27386.5311,0.0,2327.7391,0.0,0.0],"Service":[49714.2702,27386.5311,0.0,22327.7391,0.0,60000.0],"Bisher":[9714.2702,9714.2702,17672.2609,0.0,0.0,0.0],"Kosten":[49714.2702,27386.5311,0.0,22327.7391,0.0,50000.0],"Material":[9714.2702,9714.2702,17672.2609,0.0,0.0,60000.0]}},{"year":12,"week":20,"demand":17266.2457,"methods":{"Fix":[66851.7358,17266.2457,0.0,49585.49,0.0,50000.0],"Forecast":[46851.7358,17266.2457,0.0,29585.49,0.0,0.0],"Service":[106851.7358,17266.2457,0.0,89585.49,50000.0,0.0],"Bisher":[96851.7358,17266.2457,0.0,79585.49,60000.0,0.0],"Kosten":[96851.7358,17266.2457,0.0,79585.49,60000.0,0.0],"Material":[86851.7358,17266.2457,0.0,69585.49,60000.0,50000.0]}},{"year":13,"week":20,"demand":17783.6833,"methods":{"Fix":[66105.7095,17783.6833,0.0,48322.0262,0.0,50000.0],"Forecast":[96105.7095,17783.6833,0.0,78322.0262,60000.0,0.0],"Service":[46105.7095,17783.6833,0.0,28322.0262,0.0,0.0],"Bisher":[36105.7095,17783.6833,0.0,18322.0262,0.0,0.0],"Kosten":[126105.7095,17783.6833,0.0,108322.0262,60000.0,0.0],"Material":[116105.7095,17783.6833,0.0,98322.0262,60000.0,0.0]}},{"year":13,"week":25,"demand":20502.2193,"methods":{"Fix":[82807.3691,20502.2193,0.0,62305.1498,0.0,0.0],"Forecast":[112807.3691,20502.2193,0.0,92305.1498,60000.0,0.0],"Service":[150000.0,20502.2193,0.0,129497.7807,47192.6309,0.0],"Bisher":[142807.3691,20502.2193,0.0,122305.1498,60000.0,50000.0],"Kosten":[142807.3691,20502.2193,0.0,122305.1498,50000.0,50000.0],"Material":[122807.3691,20502.2193,0.0,102305.1498,50000.0,50000.0]}},{"year":14,"week":44,"demand":22647.6971,"methods":{"Fix":[82309.1276,22647.6971,0.0,59661.4305,50000.0,0.0],"Forecast":[52309.1276,22647.6971,0.0,29661.4305,0.0,0.0],"Service":[72309.1276,22647.6971,0.0,49661.4305,0.0,0.0],"Bisher":[42309.1276,22647.6971,0.0,19661.4305,0.0,0.0],"Kosten":[72309.1276,22647.6971,0.0,49661.4305,60000.0,0.0],"Material":[72309.1276,22647.6971,0.0,49661.4305,60000.0,0.0]}},{"year":17,"week":3,"demand":14911.6161,"methods":{"Fix":[7827.369,7827.369,7084.2471,0.0,50000.0,50000.0],"Forecast":[27827.369,14911.6161,0.0,12915.7529,0.0,0.0],"Service":[77827.369,14911.6161,0.0,62915.7529,60000.0,50000.0],"Bisher":[67827.369,14911.6161,0.0,52915.7529,60000.0,0.0],"Kosten":[67827.369,14911.6161,0.0,52915.7529,60000.0,0.0],"Material":[47827.369,14911.6161,0.0,32915.7529,40000.0,0.0]}},{"year":17,"week":16,"demand":9651.9735,"methods":{"Fix":[55769.4447,9651.9735,0.0,46117.4713,50000.0,50000.0],"Forecast":[62853.6918,9651.9735,0.0,53201.7184,0.0,0.0],"Service":[82853.6918,9651.9735,0.0,73201.7184,0.0,0.0],"Bisher":[52853.6918,9651.9735,0.0,43201.7184,0.0,0.0],"Kosten":[62853.6918,9651.9735,0.0,53201.7184,40000.0,0.0],"Material":[62853.6918,9651.9735,0.0,53201.7184,0.0,50000.0]}},{"year":17,"week":26,"demand":19765.0558,"methods":{"Fix":[30701.1646,19765.0558,0.0,10936.1087,0.0,0.0],"Forecast":[20701.1646,19765.0558,0.0,936.1087,0.0,0.0],"Service":[50701.1646,19765.0558,0.0,30936.1087,0.0,50000.0],"Bisher":[10701.1646,10701.1646,9063.8913,0.0,0.0,0.0],"Kosten":[10701.1646,10701.1646,9063.8913,0.0,0.0,50000.0],"Material":[40701.1646,19765.0558,0.0,20936.1087,0.0,0.0]}},{"year":19,"week":28,"demand":15081.7167,"methods":{"Fix":[3684.1534,3684.1534,11397.5633,0.0,0.0,50000.0],"Forecast":[13684.1534,13684.1534,1397.5633,0.0,0.0,60000.0],"Service":[23684.1534,15081.7167,0.0,8602.4367,0.0,60000.0],"Bisher":[13684.1534,13684.1534,1397.5633,0.0,0.0,0.0],"Kosten":[23684.1534,15081.7167,0.0,8602.4367,0.0,50000.0],"Material":[13684.1534,13684.1534,1397.5633,0.0,0.0,0.0]}},{"year":20,"week":26,"demand":32879.5855,"methods":{"Fix":[58269.5145,32879.5855,0.0,25389.929,0.0,50000.0],"Forecast":[58269.5145,32879.5855,0.0,25389.929,0.0,0.0],"Service":[68269.5145,32879.5855,0.0,35389.929,0.0,0.0],"Bisher":[98269.5145,32879.5855,0.0,65389.929,60000.0,0.0],"Kosten":[58269.5145,32879.5855,0.0,25389.929,0.0,0.0],"Material":[78269.5145,32879.5855,0.0,45389.929,40000.0,0.0]}}]};
+/* Originale axonometrische Lagerszene. Bodenkoordinaten x, y, Höhe z.
+   Ein Transport steht für den jeweiligen Mengenfluss, kein fixer Paletteninhalt. */
+function Halle(canvas) {
+  const g=canvas.getContext('2d'), W=760,H=414;
+  canvas.width=W*1.7;canvas.height=Math.round(H*1.7);
+  g.scale(canvas.width/W,canvas.height/H);
+  const point=(x,y,z=0)=>[179+42*x-25*y,171+7.7*x+17*y-35*z];
+  const light=(color,s)=>'#'+[1,3,5].map(i=>Math.min(255,Math.max(0,Math.round(parseInt(color.slice(i,i+2),16)*s))).toString(16).padStart(2,'0')).join('');
+  function shape(coords,fill,stroke=null,lw=.6){
+    g.beginPath();coords.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+    if(fill){g.fillStyle=fill;g.fill()} if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}
+  }
+  function line(a,b,col,width=1){
+    g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=col;g.lineWidth=width;g.stroke()
+  }
+  const plane=(x,y,z,w,d,c)=>shape([point(x,y,z),point(x+w,y,z),point(x+w,y+d,z),point(x,y+d,z)],c);
+  function box(x,y,z,w,d,h,color,lit=1){
+    const a=point(x,y,z),b=point(x+w,y+d,z),c=point(x,y+d,z),e=point(x,y,z+h),
+      f=point(x+w,y,z+h),k=point(x+w,y+d,z+h),m=point(x,y+d,z+h);
+    shape([a,c,m,e],light(color,.72*lit),'#17324c29');
+    const grad=g.createLinearGradient(m[0],m[1],c[0],c[1]);grad.addColorStop(0,light(color,1.02*lit));grad.addColorStop(1,light(color,.91*lit));
+    shape([m,k,b,c],grad,'#334e6733');
+    shape([e,f,k,m],light(color,1.16*lit),'#fbffff57');
+  }
+  function word(t,x,y,z,size,c,side=false,align='center'){
+    g.save();g.translate(...point(x,y,z));g.transform(1,side?-.68:.183,0,1,0,0);
+    g.font='bold '+size+'px Arial, sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillStyle=c;g.fillText(t,0,0);g.restore()
+  }
+  function shadow(x,y,w,d,alpha=.23){
+    const [a,b]=point(x+w/2,y+d/2);g.save();g.translate(a,b);g.transform(1,.183,-.5,.42,0,0);
+    g.scale((w+.6)*31,(d+.45)*35);const s=g.createRadialGradient(0,0,0,0,0,1);
+    s.addColorStop(0,'rgba(14,38,63,'+alpha+')');s.addColorStop(.58,'rgba(15,40,66,'+(alpha*.65)+')');s.addColorStop(1,'#15335200');g.fillStyle=s;g.fillRect(-1,-1,2,2);g.restore()
+  }
+  function load(x,y,z,w,d,h,tone=0){
+    // Europalette mit Kufen, Kartons, Etikett und Umreifung.
+    const tan=['#cb9c6e','#d8af79','#cfa47c','#bf9467'][tone%4];
+    box(x,y,z,w,d,.06,'#a87a4c');
+    for(let j=0;j<3;j++)box(x+j*(w-.22)/2,y,z+.05,.22,d,.1,'#bc9064');
+    box(x,y,z+.14,w,d,.065,'#c9a26d');
+    if(h<.01)return;
+    box(x+.03,y+.02,z+.21,w-.06,d-.04,h,tan);
+    line(point(x+w*.5,y+d,z+.21),point(x+w*.5,y+d,z+.21+h),'#795635',.7);
+    for(const f of [.17,.81]){
+      line(point(x+w*f,y+d,z+.21),point(x+w*f,y+d,z+.21+h),'#efe3c7',1.7);
+      line(point(x+w*f,y+d,z+.21+h),point(x+w*f,y,z+.21+h),'#efe3c7',1.6);
+    }
+    if(h>.47){
+      const p=x+w*.235,q=z+.24+h*.27;
+      box(p,y+d,q,.38,.018,.26,'#fafafa');
+      for(let i=0;i<7;i++)line(point(p+.05+.04*i,y+d+.025,q+.035),point(p+.05+.04*i,y+d+.025,q+.145),'#152f49',i%3?.55:1);
+      line(point(p+.036,y+d+.025,q+.205),point(p+.32,y+d+.025,q+.205),'#235d95',1.6);
+    }
+  }
+  function floor(){
+    g.clearRect(0,0,W,H);
+    const wash=g.createLinearGradient(0,0,0,H);wash.addColorStop(0,'#f4f9fd');wash.addColorStop(1,'#e7f0f7');g.fillStyle=wash;g.fillRect(0,0,W,H);
+    shadow(-.65,0,14,6,.26);
+    box(-.7,-.5,-.27,14.05,6.92,.27,'#9eb8cd');
+    const sky=g.createLinearGradient(200,120,360,360);sky.addColorStop(0,'#adc1d2');sky.addColorStop(1,'#e1eaf0');
+    plane(-.7,-.5,.01,14.05,6.92,sky);
+    for(let i=0;i<14;i++)line(point(i,0),point(i,6.4),'#8098ae65',.8);
+    for(let i=0;i<=6;i++)line(point(-.7,i),point(13.34,i),'#8098ae65',.8);
+    // Rückwand mit Lichtband und Sektionaltor.
+    box(-.68,-.5,0,13.99,.18,4.49,'#ecf2f7');
+    for(let x=0;x<13;x++)box(x,-.31,0,.037,.04,4.49,'#c8d7e2');
+    box(-.68,-.31,3.5,13.98,.055,.82,'#84b3ce');
+    for(let x=0;x<13;x++){
+      box(x,-.24,3.54,.94,.02,.74,'#d8f2ff');
+      line(point(x+.22,-.21,3.6),point(x+.75,-.21,4.24),'#ffffffb0',3);
+    }
+    box(-.68,-.3,4.4,14.02,.14,.12,'#90aabd');
+    box(8.7,-.26,0,3.88,.19,3.42,'#435d77');
+    box(8.91,-.05,0,3.45,.035,3.16,'#bccedb');
+    for(let n=1;n<=11;n++)line(point(8.94,.01,n*.265),point(12.31,.01,n*.265),'#5f798eb0',1);
+    box(9.21,-.04,2.38,2.81,.18,.68,'#004f9c');
+    word('TOR  04',10.615,.16,2.73,15,'white');
+    for(let x of [8.72,12.41]){
+      shadow(x,.06,.16,.3);box(x,.19,0,.16,.18,1.03,'#ffbd26');
+      for(let i of [.19,.67])box(x-.01,.18,i,.18,.2,.16,'#233848')
+    }
+    for(let y of [1.88,3.76])plane(-.5,y,.015,13.6,.064,'#ffba2d');
+    for(let x=0;x<13;x+=1.12)plane(x,2.91,.02,.53,.044,'#ffffff');
+    for(let x of [3.34,7.97]){
+      for(let j=0;j<2;j++){
+        const a=x+j*.28;
+        line(point(a,2.58),point(a+.23,2.85),'#ffffff',3.3);
+        line(point(a+.23,2.85),point(a,3.18),'#ffffff',3.3)
+      }
+    }
+    shadow(-.3,-.25,8.55,2.4,.65);
+    plane(-.36,.04,.015,8.59,1.45,'#4e6376');
+  }
+  function rack(n,cap,accent,closed){
+    const occupied=Math.min(12,Math.ceil(n/cap*12-1e-7));
+    for(let i=0;i<=4;i++)box(-.34+2.12*i,.05,0,.105,.14,4.20,'#005197');
+    for(let r=0;r<3;r++){
+      const z=r*1.36;
+      box(-.35,.09,z+.03,8.64,1.35,.12,'#52728d');
+      for(let i=0;i<4;i++)if(r*4+i<occupied)load(-.106+2.12*i,.22,z+.16,1.79,1.15,.88,(3*r+i)%4);
+      box(-.35,1.43,z+.05,8.64,.105,.135,'#ed8519');
+      for(let i=0;i<4;i++)box(.15+i*2.12,1.54,z+.067,.36,.012,.094,'#ffffff');
+    }
+    for(let i=0;i<=4;i++){
+      let x=-.34+2.12*i;
+      box(x,1.425,0,.11,.13,4.2,'#0064ae');
+      for(let j=1;j<23;j++)line(point(x+.03,1.57,j*.177),point(x+.07,1.57,j*.177),'#073a66',.9);
+      box(x-.035,1.401,0,.18,.203,.45,'#ffb21e');
+    }
+    box(-.35,1.45,4.04,8.66,.11,.12,'#255984');
+    box(2.23,1.53,3.85,3.21,.09,.56,accent);word(closed?'V1  GESPERRT':'AUFDRUCK  V1',3.835,1.65,4.14,13,'white');
+  }
+  function conveyor(t){
+    shadow(-.68,3.99,3.8,1.58,.44);
+    for(const x of [-.35,1.96])for(const y of [4.07,5.3])box(x,y,0,.135,.14,1,'#48657c');
+    box(-.65,4.05,.71,3.48,1.53,.27,'#324e65');
+    for(let i=0;i<15;i++){
+      let x=-.61+i*.232;
+      line(point(x,4.12,1.03),point(x,5.50,1.03),'#768da2',6.7);
+      line(point(x-.04,4.12,1.06),point(x-.04,5.50,1.06),'#ebf5f9',2.1);
+    }
+    box(-.65,5.55,.62,3.48,.086,.38,'#6f879a');
+    box(-.55,5.64,.32,3.26,.07,.65,'#006962');
+    word('PRODUKTION',1.08,5.735,.65,15,'#fff');
+  }
+  function machine(fill){
+    shadow(9.58,4.07,3.06,1.66,.44);
+    const x=9.56;
+    box(x,4.02,.05,3.17,1.83,.32,'#5c6875');
+    box(x,4.02,.33,3.17,.13,1.1,'#d77537');
+    box(x,4.11,.35,3.11,1.65,.18,'#6f4a34');
+    if(fill>0){
+      for(let i=0;i<22*fill;i++){
+        const a=x+.155+(i*13%5)*.524,b=4.19+(i*5%3)*.45;
+        box(a,b,.69+.84*fill+Math.sin(i*.93)*.15,.53,.4,.20,i%3?'#d8b385':'#eee4cb');
+      }
+    }
+    for(const X of [x,x+3.02])box(X,4.07,.30,.15,1.73,1.14,'#df884c');
+    box(x,5.70,.3,3.17,.15,1.15,'#cb5a28');
+    box(x-.04,5.69,1.4,3.25,.19,.09,'#f19551');
+    for(const a of [x+.18,x+2.89])box(a,5.85,.33,.09,.07,1.04,'#923811');
+    word('AUSSCHUSS',11.15,5.89,.89,15,'#fff');
+  }
+  function cart(x,accent,flash){
+    shadow(x-1.2,2,2.42,1.57,.62);
+    for(const j of [-.82,.54])box(x+j,2.17,.018,.34,1.26,.34,'#162837');
+    box(x-1.13,2.12,.17,2.26,1.43,.5,accent);
+    box(x-1.16,2.1,.27,2.32,1.47,.15,'#182e43');
+    box(x-1.1,2.14,.67,2.2,1.34,.11,'#355169');
+    for(let i=0;i<8;i++)line(point(x-.93+.27*i,2.19,.79),point(x-.93+.27*i,3.41,.79),'#c4d0d7',4);
+    box(x-.61,3.555,.24,1.22,.05,.39,'#103955');word('AGV  07',x,3.623,.448,9,'white');
+    for(let i of [-1,.72])box(x+i,3.57,.31,.27,.04,.11,flash?'#ffe796':'#bbecf8');
+  }
+  const ease=x=>{x=Math.min(1,Math.max(x,0));return x*x*(3-2*x)};
+  return function render(phase,t,stats,cap,accent){
+    const [net,served,backlog,waste]=stats;
+    const amount=phase===0?0:phase===1?served:waste;
+    const pickup=ease((t-.10)/.24), travel=ease((t-.35)/.35), move=ease((t-.7)/.21);
+    const x=phase===0?1.12+4*ease(t):5.12+((phase===1?1.06:11.1)-5.12)*travel;
+    const stock=phase===0?Math.max(net,0):phase===1?Math.max(0,net-served*pickup):Math.max(0,waste*(1-pickup));
+    floor();rack(stock,cap,accent,phase===2&&t>.9);cart(x,accent,Math.floor(t*13)%2);
+    conveyor(t);
+    if(phase!==2)machine(0);
+    if(amount>.01&&pickup>0){
+      const y=2.25+(phase===1?1.91:2.02)*move;
+      const z=.8+(phase===1?.27:1.15)*ease((t-.54)/.15)-(phase===2?.89*ease((t-.9)/.1):0);
+      if(phase===2)box(x-.86,2.29,.78,1.74,1.15,Math.max(.04,1.14*ease((t-.54)/.15)),'#7896ae');
+      if(phase===2)machine(0);
+      const drift=phase===1?ease((t-.89)/.11):0;
+      const h=.77*pickup*(phase===2?1-ease((t-.9)/.10):1);
+      if(h>.02)load(x-.86-drift,y,z,1.72,1.18,h,1);
+      if(phase===2&&t>.92)machine(ease((t-.92)/.08)*Math.min(1,waste/cap));
+    }else if(phase===2)machine(0);
+  }
+}
+
+function warehouse(root,data){
+  const qs=s=>root.querySelector(s), item=k=>qs('[data-wh="'+k+'"]');
+  const lanes=[...root.querySelectorAll('.wh-place')], draw=lanes.map(l=>Halle(l.querySelector('canvas')));
+  const fmt=x=>Math.round(x).toLocaleString('en-US').replaceAll(',','’');
+  const labels={Bisher:'PPO bisher',Kosten:'PPO Kosten',Material:'PPO Material',Fix:'Feste Regel',Forecast:'Prognoseregel',Service:'Regel mit Reserve'};
+  function about(k){
+    if(k==='Bisher')return '468’000 Schritte';
+    if(data.choices[k])return fmt(data.choices[k].steps)+' Schritte';
+    return 'Vergleichsregel';
+  }
+  let frame;
+  const halt=()=>cancelAnimationFrame(frame);
+  function show(step,animate=true,id=0,l='Bisher',r='Material'){
+    halt();
+    const ex=data.cases[id], plans=[l,r], pair=plans.map(k=>ex.methods[k]);
+    const [a,b]=pair, diff=Math.round(a[3]-b[3]), lower=Math.round(a[0]-b[0]);
+    const cap=Math.max(10000,Math.ceil(Math.max(a[0],b[0])/10000)*10000);
+    const full=pair.every(m=>Math.abs(m[1]-ex.demand)<.001);
+    item('id').textContent='Testjahr '+ex.year+'  /  Woche '+ex.week+'  ·  Bedarf '+fmt(ex.demand)+' Stück';
+    item('phase').textContent=['1   /   Lagerbestand','2   /   Verbrauch','3   /   Druckwechsel'][step];
+    item('title').textContent=['Was liegt vor dem Druckwechsel im Lager?','Wie viel geht an die Produktion?','Was bleibt vom alten Aufdruck übrig?'][step];
+    const desc=[
+      lower===0?'Beide Lager starten mit dem gleichen Nettobestand.':
+        labels[r]+' startet mit '+fmt(Math.abs(lower))+' Stück '+(lower>0?'weniger':'mehr')+' Nettobestand. Frühere Bestellungen wirken nach.',
+      full?'Beide decken den Bedarf vollständig. Die übrigen Schachteln tragen noch den alten Aufdruck.':
+        'Nicht jeder Bedarf ist gedeckt. Ein offener Rückstand bleibt auch nach dem Druckwechsel bestehen.',
+      diff===0?'Gleicher Ausschuss bei diesem Druckwechsel. Für das Jahresergebnis zählen alle Wochen.':
+        labels[r]+' verursacht in diesem Beispiel '+fmt(Math.abs(diff))+' Stück '+(diff>0?'weniger':'mehr')+' Ausschuss als '+labels[l]+'.'
+    ];
+    item('take').textContent=desc[step];
+    const nodes=lanes.map((lane,i)=>{
+      lane.querySelector('b').textContent=labels[plans[i]];
+      lane.querySelector('.wh-cap span').textContent=about(plans[i]);
+      const ledger=lane.querySelector('.wh-ledger');
+      ledger.innerHTML=['Im Lager','An Produktion','Ausschuss'].map((k,j)=>'<div class="'+(step===j?(j===2?'loss':'current'):'')+'"><span>'+k+'</span><b></b></div>').join('');
+      return [...ledger.children];
+    });
+    const motion=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let first,last=-80;
+    function paint(now){
+      if(first===undefined) first=now;
+      const dt=now-first,t=motion?Math.min(1,dt/[2020,3220,3300][step]):1;
+      if(t<1)frame=requestAnimationFrame(paint);
+      if(t<1 && dt-last<32)return;
+      last=dt;
+      pair.forEach((m,i)=>{
+        draw[i](step,t,m,cap,i?'#007d78':'#076bc8');
+        const left=step===0?m[0]:step===1?(m[0]-m[1]):(-m[2]);
+        const ready=step===0||t>.91;
+        const balance=ready?left:step===1?m[0]:m[0]-m[1];
+        const vals=[Math.abs(balance),step>1||step===1&&ready?m[1]:null,step===2&&ready?m[3]:null];
+        const part=Math.min(1,Math.max(0,(phaseUnits()/cap)));
+        function phaseUnits(){return step===2?m[3]*(ready?1:Math.min(1,t/.91)):step===1?m[1]*(ready?1:Math.min(1,t/.91)):m[0]}
+        nodes[i][step].style.setProperty('--pct',100*part+'%');
+        nodes[i][0].firstElementChild.textContent=balance<-.001?'Rückstand':'Im Lager';
+        vals.forEach((val,j)=>nodes[i][j].lastElementChild.textContent=val===null?'–':fmt(val));
+      });
+    }
+    paint(performance.now());
+  }
+  return {show,halt,labels,fmt};
+}
+
+const $=id=>document.getElementById(id), wh=warehouse(document.querySelector('.whs'),lagerData);
+let step=0,tid=0,playing=false;
+const nf=wh.fmt;
+const IDs=['Bisher','Kosten','Material','Fix','Forecast','Service'];
+for(const k of IDs)for(const id of ['left','right'])$(id).add(new Option(wh.labels[k],k));
+$('right').value='Material';
+lagerData.cases.forEach((ex,i)=>$('case').add(new Option('Jahr '+ex.year+' · Woche '+ex.week,i)));
+function stop(){clearTimeout(tid);playing=false;$('run').textContent='Alle drei Schritte abspielen'}
+function jump(s,run=true){
+ step=Math.max(0,Math.min(2,s));const a=$('left').value,b=$('right').value;
+ wh.show(step,run,+$('case').value,a,b);
+ $('phaseN').textContent='Schritt '+(step+1)+' von 3';
+ $('prev').disabled=!step;$('next').textContent=['Verbrauch →','Druckwechsel →','Zum Anfang ↺'][step];
+ const diff=k=>lagerData.stats[b][k]-lagerData.stats[a][k];
+ const sign=x=>x<0?'−':x>0?'+':'±';
+ const value=(k,n=0)=>sign(diff(k))+(n?Math.abs(diff(k)).toFixed(n):nf(Math.abs(diff(k))));
+ $('cmp').textContent=wh.labels[b]+' im Vergleich zu '+wh.labels[a]+' pro Jahr · Kosten '+value('total_chf')+' CHF  ·  Ausschuss '+value('scrap_pcs')+' Stück  ·  Lieferfähigkeit '+value('otif_pct',2)+' Prozentpunkte.';
+ document.querySelector('tbody').innerHTML=IDs.map(k=>{
+  const r=lagerData.stats[k];return '<tr class="'+(k===b?'active':'')+'"><td>'+wh.labels[k]+'</td><td>'+nf(r.total_chf)+'</td><td>'+nf(r.scrap_pcs)+'</td><td>'+r.otif_pct.toFixed(2)+' %</td><td>'+nf(1000*r.mean_inventory)+'</td></tr>';
+ }).join('');
+}
+for(const id of ['case','left','right'])$(id).onchange=()=>{stop();jump(0)};
+$('prev').onclick=()=>{stop();jump(step-1,false)};
+$('next').onclick=()=>{stop();jump((step+1)%3)};
+$('again').onclick=()=>{stop();jump(step)};
+$('more').onclick=()=>$('years').scrollIntoView({behavior:'smooth'});
+$('run').onclick=()=>{if(playing){stop();wh.halt();jump(step,false);return}
+ playing=true;$('run').textContent='Ablauf stoppen';jump(0);
+ function go(){if(step===2){stop();return}jump(step+1);tid=setTimeout(go,4650)}tid=setTimeout(go,3150)};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key.toLowerCase()==='r')$('again').click();
+});
+jump(0);
+</script></body></html>

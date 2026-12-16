@@ -34,6 +34,365 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <div class="links" id="downloads"><a class="btn" href="Simulation.html" download="Simulation.html">Simulation offline</a><a class="btn" href="Studienbericht.pdf" download="Studienbericht.pdf">Bericht PDF</a><a class="btn main" href="abgabe/">Vortrag und Git</a></div></div></header>
 <main class="wrap">
 <div class="line intro"><div><h1>Wann wird das Packmittel knapp?</h1><p>Ein Artikel, mehrere Bestellstrategien und dieselben 52 Wochen. Negative Werte zeigen Rückstände.</p></div><span class="tag">Simulation · keine Roche-Betriebsdaten</span></div>
+<div class="line" style="margin:0 0 18px;gap:12px;background:#e1f3f4;padding:16px 20px;border-left:4px solid #00726e"><div style="flex:1 1 470px"><h2>Was bringt das Weitertraining?</h2><p>1’000 neue Testjahre · PPO Material spart gegenüber dem bisherigen PPO 13.0 % Ausschuss. Die Kosten steigen um CHF 1’634 pro Jahr, das Wochen-OTIF sinkt um 2.12 Prozentpunkte.</p></div><button type="button" id="hallOpen" style="background:#00655f;color:white">Lageranimation öffnen →</button></div>
+<dialog id="hallDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
+<div style="text-align:right;background:#003c77;padding:5px 12px"><button id="hallClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>
+<iframe id="hallFrame" title="Lager und Nachtest" style="width:100%;height:calc(100% - 45px);border:none" data-hall="&lt;!doctype html&gt;&lt;html lang=&quot;de-CH&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Packmittellager · Druckwechsel und PPO&lt;/title&gt;
+&lt;style&gt;
+.whs{--navy:#052e53;--azure:#005ab9;--ocean:#00736e;--orange:#a23e13;width:100%;color:var(--navy);font-variant-numeric:tabular-nums}
+.wh-kicker,.wh-cap,.wh-ledger{display:flex;justify-content:space-between;align-items:baseline}
+.wh-kicker{font-size:23px;font-weight:620;color:var(--azure);line-height:1.25;letter-spacing:0}
+.wh-kicker span+span{font-weight:520;color:#476780}
+.whs h2.wh-title{font:560 53px/1.12 DM,Arial,sans-serif;margin:13px 0 24px;letter-spacing:-.04em;color:var(--navy)}
+.wh-scenes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:42px}
+.wh-place{--accent:var(--azure);min-width:0}
+.wh-place+.wh-place{--accent:var(--ocean)}
+.wh-cap{border-top:4px solid var(--accent);padding:11px 0;font-size:22px;line-height:1.2;color:#44617b}
+.wh-cap b{font-size:31px;color:var(--accent);font-weight:610;letter-spacing:-.025em}
+.wh-place canvas{display:block;width:100%;height:auto;aspect-ratio:760/414;background:#f1f7fc}
+.wh-ledger{padding:14px 6px 4px;gap:10px;font-size:22px;line-height:1.18;color:#48647b;letter-spacing:0}
+.wh-ledger b{display:block;color:var(--navy);font-size:37px;font-weight:580;letter-spacing:-.026em;margin-top:4px}
+.wh-ledger .current b{color:var(--accent)}
+.wh-ledger .loss b{color:var(--orange)}
+.wh-take{border-top:1.5px solid #bfd3e3;margin-top:16px;padding-top:17px;font-size:31px;line-height:1.25;font-weight:510;letter-spacing:-.015em}
+.wh-take b{color:var(--ocean);font-weight:650}
+.wh-note{margin-top:10px;color:#476680;font-size:19px;letter-spacing:0}
+
+.wh-ledger&gt;div{min-width:25%;padding-bottom:6px;border-bottom:4px solid transparent}
+.wh-ledger .current,.wh-ledger .loss{background:linear-gradient(to right,var(--strip,var(--accent)) 0 var(--pct),#dee8f1 var(--pct) 100%) left bottom /100% 4px no-repeat}
+.wh-ledger .loss{--strip:#cc5b22}
+
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 DM,Arial,sans-serif;color:#062d50;background:#f1f6fa}
+header{background:#003c77;color:white}header&gt;div,.wrap{width:min(1160px,96%);margin:auto}
+header&gt;div,nav,.pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header&gt;div{min-height:55px;font-weight:600;padding:8px 0}header small{font-weight:400;color:#d3edff}
+.pick{padding:13px 0;justify-content:flex-start;gap:14px}label{font-size:14px;color:#345675}
+select,button{font:inherit;font-weight:550;background:white;color:#073963;border:1px solid #a9bdcf;padding:8px 11px;border-radius:5px;cursor:pointer}
+select{margin-left:5px;max-width:99%}button:hover{background:#dcefff}button:disabled{opacity:.42;cursor:default}
+#next,#run{color:white;background:#0063c7;border-color:transparent}#run{margin-left:auto;background:#006e70}
+main{background:white;padding:23px 35px 19px;border-top:1px solid #dce7f0}
+.wh-kicker{font-size:17px}.whs h2.wh-title{font-size:clamp(26px,3.1vw,39px);margin:8px 0 17px}
+.wh-cap{font-size:16px;padding:8px 0}.wh-cap b{font-size:24px}.wh-scenes{gap:30px}
+.wh-ledger{font-size:16px;padding:11px 3px 0}.wh-ledger b{font-size:27px}
+.wh-take{font-size:21px;margin-top:12px;padding-top:13px}.wh-note{font-size:14px}
+nav{margin:12px 0 21px;justify-content:flex-start;gap:9px}#next{min-width:160px}#phaseN{margin-right:auto}
+article{padding:24px 32px;background:white;margin-bottom:32px}article h2{margin:0 0 10px;font-size:27px}article p{max-width:88ch}
+table{border-collapse:collapse;min-width:660px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #d3dfeb}th:first-child,td:first-child{text-align:left}
+th{background:#eef5fc}tr.active{color:#006758;font-weight:bold;background:#e8f8f6}
+details{margin-top:16px;color:#405b71}summary{font-weight:600;cursor:pointer}
+@media(max-width:800px){main,article{padding:14px}.pick{gap:7px}button,select{font-size:14px;padding:7px 8px}.wh-cap{font-size:13px}.wh-cap b{font-size:19px}.wh-scenes{gap:16px}.wh-ledger{font-size:14px}.wh-ledger b{font-size:21px}.wh-take{font-size:17px}#next{min-width:0}nav{gap:5px}#phaseN{font-size:13px}}
+@media(max-width:620px){.wh-scenes{grid-template-columns:1fr}.wh-place canvas{max-height:185px;object-fit:contain}.wh-kicker{font-size:13px;gap:6px;flex-wrap:wrap}.whs h2.wh-title{font-size:24px}.wh-cap{border-width:2px}.wh-note{font-size:12px}.wh-ledger{padding-top:4px}.pick label{font-size:12px}nav{position:sticky;bottom:0;background:#f1f6fa;justify-content:center;padding:8px 0}#phaseN{display:none}#run{margin-left:0}article h2{font-size:22px}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;header&gt;&lt;div&gt;&lt;span&gt;Packmittelplanung &amp;nbsp; / &amp;nbsp; Druckwechsel&lt;/span&gt;&lt;small&gt;Studienprojekt · synthetische Daten&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;div class=&quot;pick&quot;&gt;
+&lt;label&gt;Beispiel &lt;select id=&quot;case&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Links &lt;select id=&quot;left&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Rechts &lt;select id=&quot;right&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;run&quot;&gt;Alle drei Schritte abspielen&lt;/button&gt;&lt;/div&gt;
+&lt;main&gt;&lt;div class=&quot;whs&quot;&gt;
+ &lt;div class=&quot;wh-kicker&quot;&gt;&lt;span data-wh=&quot;id&quot;&gt;&lt;/span&gt;&lt;span data-wh=&quot;phase&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+ &lt;h2 class=&quot;wh-title&quot; data-wh=&quot;title&quot;&gt;Was bleibt beim Druckwechsel übrig?&lt;/h2&gt;
+ &lt;div class=&quot;wh-scenes&quot;&gt;
+  &lt;div class=&quot;wh-place&quot;&gt;&lt;div class=&quot;wh-cap&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;canvas aria-label=&quot;Vergleichslager&quot;&gt;&lt;/canvas&gt;&lt;div class=&quot;wh-ledger&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;wh-place&quot;&gt;&lt;div class=&quot;wh-cap&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;canvas aria-label=&quot;Lager mit weitertrainiertem PPO&quot;&gt;&lt;/canvas&gt;&lt;div class=&quot;wh-ledger&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;wh-take&quot; role=&quot;status&quot; data-wh=&quot;take&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;wh-note&quot;&gt;Synthetisches Beispiel · Schachteln in Stück · Transporte und Paletten sind symbolisch.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;nav&gt;&lt;span id=&quot;phaseN&quot;&gt;&lt;/span&gt;&lt;button id=&quot;prev&quot;&gt;← Zurück&lt;/button&gt;&lt;button id=&quot;again&quot;&gt;Wiederholen&lt;/button&gt;&lt;button id=&quot;next&quot;&gt;Weiter →&lt;/button&gt;&lt;button id=&quot;more&quot;&gt;1’000 Jahre ↓&lt;/button&gt;&lt;/nav&gt;
+&lt;article id=&quot;years&quot;&gt;&lt;h2&gt;Was ändert sich im Jahresmittel?&lt;/h2&gt;&lt;p id=&quot;cmp&quot;&gt;&lt;/p&gt;
+&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Bestellstrategie&lt;/th&gt;&lt;th&gt;Kosten in CHF&lt;/th&gt;&lt;th&gt;Ausschuss in Stück&lt;/th&gt;&lt;th&gt;Wochen-OTIF&lt;/th&gt;&lt;th&gt;Ø Lager in Stück&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;Bei 974 Druckwechseln verursachte PPO Material gegenüber dem bisherigen PPO 531-mal weniger, 202-mal gleich viel und 241-mal mehr Ausschuss. Die feste Regel hatte im Mittel den geringsten Ausschuss und die niedrigste Lieferfähigkeit.&lt;/p&gt;
+&lt;details&gt;&lt;summary&gt;Wie liest man die Animation?&lt;/summary&gt;&lt;p&gt;Die Lager zeigen denselben Bedarf und Stichtag. Die Balken verwenden in beiden Lagern dieselbe Skala. Der Anfangsbestand jeder Strategie ergibt sich aus ihren früheren Entscheidungen, Lieferungen und Rückständen. Die Simulation bedient zuerst ältere Rückstände. Der übrige Bestand der alten Version verfällt beim Druckwechsel. Ein negativer Bestand wird als Rückstand angezeigt. Die Zahlen sind einzeln auf Stück gerundet. Die Fahrzeuge stehen für den Warenfluss, die Fachbelegung veranschaulicht die Menge auf einer gemeinsamen Skala.&lt;/p&gt;
+&lt;p&gt;Die ersten drei Fälle zeigen für PPO Material und das bisherige PPO eine Verringerung, eine Zunahme und Gleichstand. Innerhalb jeder Gruppe mit positivem Restbestand auf beiden Seiten liegt der Unterschied nahe dem Median, dann wird nach Nähe zum mittleren Rang des bisherigen Ausschusses ausgewählt. Es folgen die ersten zwölf Wechsel des Tests. Andere Vergleichsregeln können im gleichen Fall anders abschneiden.&lt;/p&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Training und Grenzen der Aussage&lt;/summary&gt;&lt;p&gt;Ab dem PPO-Stand bei 468’000 Schritten liefen drei Fortsetzungen mit je 572’000 weiteren Schritten. Eine optimierte weiterhin die regulären Kosten. Die beiden anderen erhielten beim Lernen eine zusätzliche Strafe von 180 oder 600 je tausend ausgemusterte Schachteln. Bei der Auswertung gelten für alle dieselben Kosten. Für die Auswahl dienten 250 separate Jahre, für den Vergleich 1’000 neue simulierte Testjahre. Wochen-OTIF ist der mittlere Anteil vollständig bedienter Bedarfswochen.&lt;/p&gt;
+&lt;p&gt;Beim Kostenmodell liegt die Kostendifferenz zum bisherigen PPO bei −386 CHF pro Jahr. Das gepaarte 95-%-Intervall reicht von −955 bis +165 CHF. Ein Kostenvorteil bleibt offen. Die Zahlen gelten für ein synthetisches Packmittel. Ein Einsatz setzt einen Rücktest mit freigegebenen Betriebsdaten voraus.&lt;/p&gt;&lt;/details&gt;
+&lt;/article&gt;&lt;/div&gt;
+&lt;script&gt;
+const lagerData={&quot;n&quot;:1000,&quot;counts&quot;:[531,202,241],&quot;choices&quot;:{&quot;Kosten&quot;:{&quot;penalty&quot;:0,&quot;steps&quot;:1040000},&quot;Material&quot;:{&quot;penalty&quot;:600,&quot;steps&quot;:624000}},&quot;stats&quot;:{&quot;Bisher&quot;:{&quot;total_chf&quot;:66663.074401,&quot;scrap_pcs&quot;:50552.789671,&quot;otif_pct&quot;:92.386075,&quot;backlog_weeks&quot;:3.84,&quot;mean_inventory&quot;:44.382859,&quot;orders&quot;:18.638,&quot;holding_chf&quot;:34623.36291,&quot;backlog_chf&quot;:14096.144111,&quot;scrap_chf&quot;:3033.16738,&quot;fill_pct&quot;:95.371119},&quot;Fix&quot;:{&quot;total_chf&quot;:80468.331559,&quot;scrap_pcs&quot;:41723.641164,&quot;otif_pct&quot;:88.931725,&quot;backlog_weeks&quot;:5.592,&quot;mean_inventory&quot;:42.676905,&quot;orders&quot;:21.536,&quot;holding_chf&quot;:33288.5941,&quot;backlog_chf&quot;:27447.518989,&quot;scrap_chf&quot;:2503.41847,&quot;fill_pct&quot;:92.355347},&quot;Forecast&quot;:{&quot;total_chf&quot;:65494.626221,&quot;scrap_pcs&quot;:51493.638626,&quot;otif_pct&quot;:92.920717,&quot;backlog_weeks&quot;:3.564,&quot;mean_inventory&quot;:44.897292,&quot;orders&quot;:18.128,&quot;holding_chf&quot;:35025.546095,&quot;backlog_chf&quot;:12877.061808,&quot;scrap_chf&quot;:3089.618318,&quot;fill_pct&quot;:95.719903},&quot;Kosten&quot;:{&quot;total_chf&quot;:66277.20435,&quot;scrap_pcs&quot;:46908.845673,&quot;otif_pct&quot;:91.944236,&quot;backlog_weeks&quot;:4.055,&quot;mean_inventory&quot;:42.297214,&quot;orders&quot;:19.597,&quot;holding_chf&quot;:32992.800477,&quot;backlog_chf&quot;:14792.273132,&quot;scrap_chf&quot;:2814.53074,&quot;fill_pct&quot;:95.145002},&quot;Material&quot;:{&quot;total_chf&quot;:68297.341746,&quot;scrap_pcs&quot;:43991.779599,&quot;otif_pct&quot;:90.270619,&quot;backlog_weeks&quot;:4.908,&quot;mean_inventory&quot;:38.080478,&quot;orders&quot;:21.928,&quot;holding_chf&quot;:29703.083447,&quot;backlog_chf&quot;:18412.351523,&quot;scrap_chf&quot;:2639.506776,&quot;fill_pct&quot;:94.066085},&quot;Service&quot;:{&quot;total_chf&quot;:68716.274287,&quot;scrap_pcs&quot;:60354.344423,&quot;otif_pct&quot;:96.706265,&quot;backlog_weeks&quot;:1.659,&quot;mean_inventory&quot;:55.701992,&quot;orders&quot;:19.722,&quot;holding_chf&quot;:43462.605046,&quot;backlog_chf&quot;:5854.808576,&quot;scrap_chf&quot;:3621.260665,&quot;fill_pct&quot;:98.001212}},&quot;cases&quot;:[{&quot;year&quot;:392,&quot;week&quot;:45,&quot;demand&quot;:8558.2203,&quot;methods&quot;:{&quot;Fix&quot;:[103556.1529,8558.2203,0.0,94997.9325,50000.0,0.0],&quot;Forecast&quot;:[73556.1529,8558.2203,0.0,64997.9325,0.0,0.0],&quot;Service&quot;:[113556.1529,8558.2203,0.0,104997.9325,50000.0,0.0],&quot;Bisher&quot;:[73556.1529,8558.2203,0.0,64997.9325,0.0,0.0],&quot;Kosten&quot;:[53556.1529,8558.2203,0.0,44997.9325,0.0,0.0],&quot;Material&quot;:[53556.1529,8558.2203,0.0,44997.9325,0.0,0.0]}},{&quot;year&quot;:799,&quot;week&quot;:6,&quot;demand&quot;:14025.7295,&quot;methods&quot;:{&quot;Fix&quot;:[105414.4798,14025.7295,0.0,91388.7503,50000.0,50000.0],&quot;Forecast&quot;:[45414.4798,14025.7295,0.0,31388.7503,0.0,0.0],&quot;Service&quot;:[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0],&quot;Bisher&quot;:[45414.4798,14025.7295,0.0,31388.7503,0.0,0.0],&quot;Kosten&quot;:[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0],&quot;Material&quot;:[65414.4798,14025.7295,0.0,51388.7503,0.0,0.0]}},{&quot;year&quot;:197,&quot;week&quot;:27,&quot;demand&quot;:26357.308,&quot;methods&quot;:{&quot;Fix&quot;:[79452.782,26357.308,0.0,53095.474,50000.0,0.0],&quot;Forecast&quot;:[39452.782,26357.308,0.0,13095.474,0.0,0.0],&quot;Service&quot;:[69452.782,26357.308,0.0,43095.474,0.0,0.0],&quot;Bisher&quot;:[69452.782,26357.308,0.0,43095.474,0.0,0.0],&quot;Kosten&quot;:[49452.782,26357.308,0.0,23095.474,0.0,0.0],&quot;Material&quot;:[69452.782,26357.308,0.0,43095.474,40000.0,0.0]}},{&quot;year&quot;:6,&quot;week&quot;:48,&quot;demand&quot;:30054.4437,&quot;methods&quot;:{&quot;Fix&quot;:[56284.8,30054.4437,0.0,26230.3563,0.0,50000.0],&quot;Forecast&quot;:[86284.8,30054.4437,0.0,56230.3563,0.0,0.0],&quot;Service&quot;:[56284.8,30054.4437,0.0,26230.3563,0.0,0.0],&quot;Bisher&quot;:[76284.8,30054.4437,0.0,46230.3563,0.0,0.0],&quot;Kosten&quot;:[46284.8,30054.4437,0.0,16230.3563,0.0,0.0],&quot;Material&quot;:[66284.8,30054.4437,0.0,36230.3563,0.0,0.0]}},{&quot;year&quot;:7,&quot;week&quot;:34,&quot;demand&quot;:11955.6205,&quot;methods&quot;:{&quot;Fix&quot;:[59427.8082,11955.6205,0.0,47472.1877,0.0,50000.0],&quot;Forecast&quot;:[39427.8082,11955.6205,0.0,27472.1877,0.0,0.0],&quot;Service&quot;:[89427.8082,11955.6205,0.0,77472.1877,50000.0,0.0],&quot;Bisher&quot;:[49427.8082,11955.6205,0.0,37472.1877,0.0,50000.0],&quot;Kosten&quot;:[49427.8082,11955.6205,0.0,37472.1877,0.0,50000.0],&quot;Material&quot;:[59427.8082,11955.6205,0.0,47472.1877,0.0,0.0]}},{&quot;year&quot;:10,&quot;week&quot;:49,&quot;demand&quot;:27386.5311,&quot;methods&quot;:{&quot;Fix&quot;:[39714.2702,27386.5311,0.0,12327.7391,0.0,50000.0],&quot;Forecast&quot;:[29714.2702,27386.5311,0.0,2327.7391,0.0,0.0],&quot;Service&quot;:[49714.2702,27386.5311,0.0,22327.7391,0.0,60000.0],&quot;Bisher&quot;:[9714.2702,9714.2702,17672.2609,0.0,0.0,0.0],&quot;Kosten&quot;:[49714.2702,27386.5311,0.0,22327.7391,0.0,50000.0],&quot;Material&quot;:[9714.2702,9714.2702,17672.2609,0.0,0.0,60000.0]}},{&quot;year&quot;:12,&quot;week&quot;:20,&quot;demand&quot;:17266.2457,&quot;methods&quot;:{&quot;Fix&quot;:[66851.7358,17266.2457,0.0,49585.49,0.0,50000.0],&quot;Forecast&quot;:[46851.7358,17266.2457,0.0,29585.49,0.0,0.0],&quot;Service&quot;:[106851.7358,17266.2457,0.0,89585.49,50000.0,0.0],&quot;Bisher&quot;:[96851.7358,17266.2457,0.0,79585.49,60000.0,0.0],&quot;Kosten&quot;:[96851.7358,17266.2457,0.0,79585.49,60000.0,0.0],&quot;Material&quot;:[86851.7358,17266.2457,0.0,69585.49,60000.0,50000.0]}},{&quot;year&quot;:13,&quot;week&quot;:20,&quot;demand&quot;:17783.6833,&quot;methods&quot;:{&quot;Fix&quot;:[66105.7095,17783.6833,0.0,48322.0262,0.0,50000.0],&quot;Forecast&quot;:[96105.7095,17783.6833,0.0,78322.0262,60000.0,0.0],&quot;Service&quot;:[46105.7095,17783.6833,0.0,28322.0262,0.0,0.0],&quot;Bisher&quot;:[36105.7095,17783.6833,0.0,18322.0262,0.0,0.0],&quot;Kosten&quot;:[126105.7095,17783.6833,0.0,108322.0262,60000.0,0.0],&quot;Material&quot;:[116105.7095,17783.6833,0.0,98322.0262,60000.0,0.0]}},{&quot;year&quot;:13,&quot;week&quot;:25,&quot;demand&quot;:20502.2193,&quot;methods&quot;:{&quot;Fix&quot;:[82807.3691,20502.2193,0.0,62305.1498,0.0,0.0],&quot;Forecast&quot;:[112807.3691,20502.2193,0.0,92305.1498,60000.0,0.0],&quot;Service&quot;:[150000.0,20502.2193,0.0,129497.7807,47192.6309,0.0],&quot;Bisher&quot;:[142807.3691,20502.2193,0.0,122305.1498,60000.0,50000.0],&quot;Kosten&quot;:[142807.3691,20502.2193,0.0,122305.1498,50000.0,50000.0],&quot;Material&quot;:[122807.3691,20502.2193,0.0,102305.1498,50000.0,50000.0]}},{&quot;year&quot;:14,&quot;week&quot;:44,&quot;demand&quot;:22647.6971,&quot;methods&quot;:{&quot;Fix&quot;:[82309.1276,22647.6971,0.0,59661.4305,50000.0,0.0],&quot;Forecast&quot;:[52309.1276,22647.6971,0.0,29661.4305,0.0,0.0],&quot;Service&quot;:[72309.1276,22647.6971,0.0,49661.4305,0.0,0.0],&quot;Bisher&quot;:[42309.1276,22647.6971,0.0,19661.4305,0.0,0.0],&quot;Kosten&quot;:[72309.1276,22647.6971,0.0,49661.4305,60000.0,0.0],&quot;Material&quot;:[72309.1276,22647.6971,0.0,49661.4305,60000.0,0.0]}},{&quot;year&quot;:17,&quot;week&quot;:3,&quot;demand&quot;:14911.6161,&quot;methods&quot;:{&quot;Fix&quot;:[7827.369,7827.369,7084.2471,0.0,50000.0,50000.0],&quot;Forecast&quot;:[27827.369,14911.6161,0.0,12915.7529,0.0,0.0],&quot;Service&quot;:[77827.369,14911.6161,0.0,62915.7529,60000.0,50000.0],&quot;Bisher&quot;:[67827.369,14911.6161,0.0,52915.7529,60000.0,0.0],&quot;Kosten&quot;:[67827.369,14911.6161,0.0,52915.7529,60000.0,0.0],&quot;Material&quot;:[47827.369,14911.6161,0.0,32915.7529,40000.0,0.0]}},{&quot;year&quot;:17,&quot;week&quot;:16,&quot;demand&quot;:9651.9735,&quot;methods&quot;:{&quot;Fix&quot;:[55769.4447,9651.9735,0.0,46117.4713,50000.0,50000.0],&quot;Forecast&quot;:[62853.6918,9651.9735,0.0,53201.7184,0.0,0.0],&quot;Service&quot;:[82853.6918,9651.9735,0.0,73201.7184,0.0,0.0],&quot;Bisher&quot;:[52853.6918,9651.9735,0.0,43201.7184,0.0,0.0],&quot;Kosten&quot;:[62853.6918,9651.9735,0.0,53201.7184,40000.0,0.0],&quot;Material&quot;:[62853.6918,9651.9735,0.0,53201.7184,0.0,50000.0]}},{&quot;year&quot;:17,&quot;week&quot;:26,&quot;demand&quot;:19765.0558,&quot;methods&quot;:{&quot;Fix&quot;:[30701.1646,19765.0558,0.0,10936.1087,0.0,0.0],&quot;Forecast&quot;:[20701.1646,19765.0558,0.0,936.1087,0.0,0.0],&quot;Service&quot;:[50701.1646,19765.0558,0.0,30936.1087,0.0,50000.0],&quot;Bisher&quot;:[10701.1646,10701.1646,9063.8913,0.0,0.0,0.0],&quot;Kosten&quot;:[10701.1646,10701.1646,9063.8913,0.0,0.0,50000.0],&quot;Material&quot;:[40701.1646,19765.0558,0.0,20936.1087,0.0,0.0]}},{&quot;year&quot;:19,&quot;week&quot;:28,&quot;demand&quot;:15081.7167,&quot;methods&quot;:{&quot;Fix&quot;:[3684.1534,3684.1534,11397.5633,0.0,0.0,50000.0],&quot;Forecast&quot;:[13684.1534,13684.1534,1397.5633,0.0,0.0,60000.0],&quot;Service&quot;:[23684.1534,15081.7167,0.0,8602.4367,0.0,60000.0],&quot;Bisher&quot;:[13684.1534,13684.1534,1397.5633,0.0,0.0,0.0],&quot;Kosten&quot;:[23684.1534,15081.7167,0.0,8602.4367,0.0,50000.0],&quot;Material&quot;:[13684.1534,13684.1534,1397.5633,0.0,0.0,0.0]}},{&quot;year&quot;:20,&quot;week&quot;:26,&quot;demand&quot;:32879.5855,&quot;methods&quot;:{&quot;Fix&quot;:[58269.5145,32879.5855,0.0,25389.929,0.0,50000.0],&quot;Forecast&quot;:[58269.5145,32879.5855,0.0,25389.929,0.0,0.0],&quot;Service&quot;:[68269.5145,32879.5855,0.0,35389.929,0.0,0.0],&quot;Bisher&quot;:[98269.5145,32879.5855,0.0,65389.929,60000.0,0.0],&quot;Kosten&quot;:[58269.5145,32879.5855,0.0,25389.929,0.0,0.0],&quot;Material&quot;:[78269.5145,32879.5855,0.0,45389.929,40000.0,0.0]}}]};
+/* Originale axonometrische Lagerszene. Bodenkoordinaten x, y, Höhe z.
+   Ein Transport steht für den jeweiligen Mengenfluss, kein fixer Paletteninhalt. */
+function Halle(canvas) {
+  const g=canvas.getContext(&#x27;2d&#x27;), W=760,H=414;
+  canvas.width=W*1.7;canvas.height=Math.round(H*1.7);
+  g.scale(canvas.width/W,canvas.height/H);
+  const point=(x,y,z=0)=&gt;[179+42*x-25*y,171+7.7*x+17*y-35*z];
+  const light=(color,s)=&gt;&#x27;#&#x27;+[1,3,5].map(i=&gt;Math.min(255,Math.max(0,Math.round(parseInt(color.slice(i,i+2),16)*s))).toString(16).padStart(2,&#x27;0&#x27;)).join(&#x27;&#x27;);
+  function shape(coords,fill,stroke=null,lw=.6){
+    g.beginPath();coords.forEach(([x,y],i)=&gt;i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+    if(fill){g.fillStyle=fill;g.fill()} if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}
+  }
+  function line(a,b,col,width=1){
+    g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=col;g.lineWidth=width;g.stroke()
+  }
+  const plane=(x,y,z,w,d,c)=&gt;shape([point(x,y,z),point(x+w,y,z),point(x+w,y+d,z),point(x,y+d,z)],c);
+  function box(x,y,z,w,d,h,color,lit=1){
+    const a=point(x,y,z),b=point(x+w,y+d,z),c=point(x,y+d,z),e=point(x,y,z+h),
+      f=point(x+w,y,z+h),k=point(x+w,y+d,z+h),m=point(x,y+d,z+h);
+    shape([a,c,m,e],light(color,.72*lit),&#x27;#17324c29&#x27;);
+    const grad=g.createLinearGradient(m[0],m[1],c[0],c[1]);grad.addColorStop(0,light(color,1.02*lit));grad.addColorStop(1,light(color,.91*lit));
+    shape([m,k,b,c],grad,&#x27;#334e6733&#x27;);
+    shape([e,f,k,m],light(color,1.16*lit),&#x27;#fbffff57&#x27;);
+  }
+  function word(t,x,y,z,size,c,side=false,align=&#x27;center&#x27;){
+    g.save();g.translate(...point(x,y,z));g.transform(1,side?-.68:.183,0,1,0,0);
+    g.font=&#x27;bold &#x27;+size+&#x27;px Arial, sans-serif&#x27;;g.textAlign=align;g.textBaseline=&#x27;middle&#x27;;g.fillStyle=c;g.fillText(t,0,0);g.restore()
+  }
+  function shadow(x,y,w,d,alpha=.23){
+    const [a,b]=point(x+w/2,y+d/2);g.save();g.translate(a,b);g.transform(1,.183,-.5,.42,0,0);
+    g.scale((w+.6)*31,(d+.45)*35);const s=g.createRadialGradient(0,0,0,0,0,1);
+    s.addColorStop(0,&#x27;rgba(14,38,63,&#x27;+alpha+&#x27;)&#x27;);s.addColorStop(.58,&#x27;rgba(15,40,66,&#x27;+(alpha*.65)+&#x27;)&#x27;);s.addColorStop(1,&#x27;#15335200&#x27;);g.fillStyle=s;g.fillRect(-1,-1,2,2);g.restore()
+  }
+  function load(x,y,z,w,d,h,tone=0){
+    // Europalette mit Kufen, Kartons, Etikett und Umreifung.
+    const tan=[&#x27;#cb9c6e&#x27;,&#x27;#d8af79&#x27;,&#x27;#cfa47c&#x27;,&#x27;#bf9467&#x27;][tone%4];
+    box(x,y,z,w,d,.06,&#x27;#a87a4c&#x27;);
+    for(let j=0;j&lt;3;j++)box(x+j*(w-.22)/2,y,z+.05,.22,d,.1,&#x27;#bc9064&#x27;);
+    box(x,y,z+.14,w,d,.065,&#x27;#c9a26d&#x27;);
+    if(h&lt;.01)return;
+    box(x+.03,y+.02,z+.21,w-.06,d-.04,h,tan);
+    line(point(x+w*.5,y+d,z+.21),point(x+w*.5,y+d,z+.21+h),&#x27;#795635&#x27;,.7);
+    for(const f of [.17,.81]){
+      line(point(x+w*f,y+d,z+.21),point(x+w*f,y+d,z+.21+h),&#x27;#efe3c7&#x27;,1.7);
+      line(point(x+w*f,y+d,z+.21+h),point(x+w*f,y,z+.21+h),&#x27;#efe3c7&#x27;,1.6);
+    }
+    if(h&gt;.47){
+      const p=x+w*.235,q=z+.24+h*.27;
+      box(p,y+d,q,.38,.018,.26,&#x27;#fafafa&#x27;);
+      for(let i=0;i&lt;7;i++)line(point(p+.05+.04*i,y+d+.025,q+.035),point(p+.05+.04*i,y+d+.025,q+.145),&#x27;#152f49&#x27;,i%3?.55:1);
+      line(point(p+.036,y+d+.025,q+.205),point(p+.32,y+d+.025,q+.205),&#x27;#235d95&#x27;,1.6);
+    }
+  }
+  function floor(){
+    g.clearRect(0,0,W,H);
+    const wash=g.createLinearGradient(0,0,0,H);wash.addColorStop(0,&#x27;#f4f9fd&#x27;);wash.addColorStop(1,&#x27;#e7f0f7&#x27;);g.fillStyle=wash;g.fillRect(0,0,W,H);
+    shadow(-.65,0,14,6,.26);
+    box(-.7,-.5,-.27,14.05,6.92,.27,&#x27;#9eb8cd&#x27;);
+    const sky=g.createLinearGradient(200,120,360,360);sky.addColorStop(0,&#x27;#adc1d2&#x27;);sky.addColorStop(1,&#x27;#e1eaf0&#x27;);
+    plane(-.7,-.5,.01,14.05,6.92,sky);
+    for(let i=0;i&lt;14;i++)line(point(i,0),point(i,6.4),&#x27;#8098ae65&#x27;,.8);
+    for(let i=0;i&lt;=6;i++)line(point(-.7,i),point(13.34,i),&#x27;#8098ae65&#x27;,.8);
+    // Rückwand mit Lichtband und Sektionaltor.
+    box(-.68,-.5,0,13.99,.18,4.49,&#x27;#ecf2f7&#x27;);
+    for(let x=0;x&lt;13;x++)box(x,-.31,0,.037,.04,4.49,&#x27;#c8d7e2&#x27;);
+    box(-.68,-.31,3.5,13.98,.055,.82,&#x27;#84b3ce&#x27;);
+    for(let x=0;x&lt;13;x++){
+      box(x,-.24,3.54,.94,.02,.74,&#x27;#d8f2ff&#x27;);
+      line(point(x+.22,-.21,3.6),point(x+.75,-.21,4.24),&#x27;#ffffffb0&#x27;,3);
+    }
+    box(-.68,-.3,4.4,14.02,.14,.12,&#x27;#90aabd&#x27;);
+    box(8.7,-.26,0,3.88,.19,3.42,&#x27;#435d77&#x27;);
+    box(8.91,-.05,0,3.45,.035,3.16,&#x27;#bccedb&#x27;);
+    for(let n=1;n&lt;=11;n++)line(point(8.94,.01,n*.265),point(12.31,.01,n*.265),&#x27;#5f798eb0&#x27;,1);
+    box(9.21,-.04,2.38,2.81,.18,.68,&#x27;#004f9c&#x27;);
+    word(&#x27;TOR  04&#x27;,10.615,.16,2.73,15,&#x27;white&#x27;);
+    for(let x of [8.72,12.41]){
+      shadow(x,.06,.16,.3);box(x,.19,0,.16,.18,1.03,&#x27;#ffbd26&#x27;);
+      for(let i of [.19,.67])box(x-.01,.18,i,.18,.2,.16,&#x27;#233848&#x27;)
+    }
+    for(let y of [1.88,3.76])plane(-.5,y,.015,13.6,.064,&#x27;#ffba2d&#x27;);
+    for(let x=0;x&lt;13;x+=1.12)plane(x,2.91,.02,.53,.044,&#x27;#ffffff&#x27;);
+    for(let x of [3.34,7.97]){
+      for(let j=0;j&lt;2;j++){
+        const a=x+j*.28;
+        line(point(a,2.58),point(a+.23,2.85),&#x27;#ffffff&#x27;,3.3);
+        line(point(a+.23,2.85),point(a,3.18),&#x27;#ffffff&#x27;,3.3)
+      }
+    }
+    shadow(-.3,-.25,8.55,2.4,.65);
+    plane(-.36,.04,.015,8.59,1.45,&#x27;#4e6376&#x27;);
+  }
+  function rack(n,cap,accent,closed){
+    const occupied=Math.min(12,Math.ceil(n/cap*12-1e-7));
+    for(let i=0;i&lt;=4;i++)box(-.34+2.12*i,.05,0,.105,.14,4.20,&#x27;#005197&#x27;);
+    for(let r=0;r&lt;3;r++){
+      const z=r*1.36;
+      box(-.35,.09,z+.03,8.64,1.35,.12,&#x27;#52728d&#x27;);
+      for(let i=0;i&lt;4;i++)if(r*4+i&lt;occupied)load(-.106+2.12*i,.22,z+.16,1.79,1.15,.88,(3*r+i)%4);
+      box(-.35,1.43,z+.05,8.64,.105,.135,&#x27;#ed8519&#x27;);
+      for(let i=0;i&lt;4;i++)box(.15+i*2.12,1.54,z+.067,.36,.012,.094,&#x27;#ffffff&#x27;);
+    }
+    for(let i=0;i&lt;=4;i++){
+      let x=-.34+2.12*i;
+      box(x,1.425,0,.11,.13,4.2,&#x27;#0064ae&#x27;);
+      for(let j=1;j&lt;23;j++)line(point(x+.03,1.57,j*.177),point(x+.07,1.57,j*.177),&#x27;#073a66&#x27;,.9);
+      box(x-.035,1.401,0,.18,.203,.45,&#x27;#ffb21e&#x27;);
+    }
+    box(-.35,1.45,4.04,8.66,.11,.12,&#x27;#255984&#x27;);
+    box(2.23,1.53,3.85,3.21,.09,.56,accent);word(closed?&#x27;V1  GESPERRT&#x27;:&#x27;AUFDRUCK  V1&#x27;,3.835,1.65,4.14,13,&#x27;white&#x27;);
+  }
+  function conveyor(t){
+    shadow(-.68,3.99,3.8,1.58,.44);
+    for(const x of [-.35,1.96])for(const y of [4.07,5.3])box(x,y,0,.135,.14,1,&#x27;#48657c&#x27;);
+    box(-.65,4.05,.71,3.48,1.53,.27,&#x27;#324e65&#x27;);
+    for(let i=0;i&lt;15;i++){
+      let x=-.61+i*.232;
+      line(point(x,4.12,1.03),point(x,5.50,1.03),&#x27;#768da2&#x27;,6.7);
+      line(point(x-.04,4.12,1.06),point(x-.04,5.50,1.06),&#x27;#ebf5f9&#x27;,2.1);
+    }
+    box(-.65,5.55,.62,3.48,.086,.38,&#x27;#6f879a&#x27;);
+    box(-.55,5.64,.32,3.26,.07,.65,&#x27;#006962&#x27;);
+    word(&#x27;PRODUKTION&#x27;,1.08,5.735,.65,15,&#x27;#fff&#x27;);
+  }
+  function machine(fill){
+    shadow(9.58,4.07,3.06,1.66,.44);
+    const x=9.56;
+    box(x,4.02,.05,3.17,1.83,.32,&#x27;#5c6875&#x27;);
+    box(x,4.02,.33,3.17,.13,1.1,&#x27;#d77537&#x27;);
+    box(x,4.11,.35,3.11,1.65,.18,&#x27;#6f4a34&#x27;);
+    if(fill&gt;0){
+      for(let i=0;i&lt;22*fill;i++){
+        const a=x+.155+(i*13%5)*.524,b=4.19+(i*5%3)*.45;
+        box(a,b,.69+.84*fill+Math.sin(i*.93)*.15,.53,.4,.20,i%3?&#x27;#d8b385&#x27;:&#x27;#eee4cb&#x27;);
+      }
+    }
+    for(const X of [x,x+3.02])box(X,4.07,.30,.15,1.73,1.14,&#x27;#df884c&#x27;);
+    box(x,5.70,.3,3.17,.15,1.15,&#x27;#cb5a28&#x27;);
+    box(x-.04,5.69,1.4,3.25,.19,.09,&#x27;#f19551&#x27;);
+    for(const a of [x+.18,x+2.89])box(a,5.85,.33,.09,.07,1.04,&#x27;#923811&#x27;);
+    word(&#x27;AUSSCHUSS&#x27;,11.15,5.89,.89,15,&#x27;#fff&#x27;);
+  }
+  function cart(x,accent,flash){
+    shadow(x-1.2,2,2.42,1.57,.62);
+    for(const j of [-.82,.54])box(x+j,2.17,.018,.34,1.26,.34,&#x27;#162837&#x27;);
+    box(x-1.13,2.12,.17,2.26,1.43,.5,accent);
+    box(x-1.16,2.1,.27,2.32,1.47,.15,&#x27;#182e43&#x27;);
+    box(x-1.1,2.14,.67,2.2,1.34,.11,&#x27;#355169&#x27;);
+    for(let i=0;i&lt;8;i++)line(point(x-.93+.27*i,2.19,.79),point(x-.93+.27*i,3.41,.79),&#x27;#c4d0d7&#x27;,4);
+    box(x-.61,3.555,.24,1.22,.05,.39,&#x27;#103955&#x27;);word(&#x27;AGV  07&#x27;,x,3.623,.448,9,&#x27;white&#x27;);
+    for(let i of [-1,.72])box(x+i,3.57,.31,.27,.04,.11,flash?&#x27;#ffe796&#x27;:&#x27;#bbecf8&#x27;);
+  }
+  const ease=x=&gt;{x=Math.min(1,Math.max(x,0));return x*x*(3-2*x)};
+  return function render(phase,t,stats,cap,accent){
+    const [net,served,backlog,waste]=stats;
+    const amount=phase===0?0:phase===1?served:waste;
+    const pickup=ease((t-.10)/.24), travel=ease((t-.35)/.35), move=ease((t-.7)/.21);
+    const x=phase===0?1.12+4*ease(t):5.12+((phase===1?1.06:11.1)-5.12)*travel;
+    const stock=phase===0?Math.max(net,0):phase===1?Math.max(0,net-served*pickup):Math.max(0,waste*(1-pickup));
+    floor();rack(stock,cap,accent,phase===2&amp;&amp;t&gt;.9);cart(x,accent,Math.floor(t*13)%2);
+    conveyor(t);
+    if(phase!==2)machine(0);
+    if(amount&gt;.01&amp;&amp;pickup&gt;0){
+      const y=2.25+(phase===1?1.91:2.02)*move;
+      const z=.8+(phase===1?.27:1.15)*ease((t-.54)/.15)-(phase===2?.89*ease((t-.9)/.1):0);
+      if(phase===2)box(x-.86,2.29,.78,1.74,1.15,Math.max(.04,1.14*ease((t-.54)/.15)),&#x27;#7896ae&#x27;);
+      if(phase===2)machine(0);
+      const drift=phase===1?ease((t-.89)/.11):0;
+      const h=.77*pickup*(phase===2?1-ease((t-.9)/.10):1);
+      if(h&gt;.02)load(x-.86-drift,y,z,1.72,1.18,h,1);
+      if(phase===2&amp;&amp;t&gt;.92)machine(ease((t-.92)/.08)*Math.min(1,waste/cap));
+    }else if(phase===2)machine(0);
+  }
+}
+
+function warehouse(root,data){
+  const qs=s=&gt;root.querySelector(s), item=k=&gt;qs(&#x27;[data-wh=&quot;&#x27;+k+&#x27;&quot;]&#x27;);
+  const lanes=[...root.querySelectorAll(&#x27;.wh-place&#x27;)], draw=lanes.map(l=&gt;Halle(l.querySelector(&#x27;canvas&#x27;)));
+  const fmt=x=&gt;Math.round(x).toLocaleString(&#x27;en-US&#x27;).replaceAll(&#x27;,&#x27;,&#x27;’&#x27;);
+  const labels={Bisher:&#x27;PPO bisher&#x27;,Kosten:&#x27;PPO Kosten&#x27;,Material:&#x27;PPO Material&#x27;,Fix:&#x27;Feste Regel&#x27;,Forecast:&#x27;Prognoseregel&#x27;,Service:&#x27;Regel mit Reserve&#x27;};
+  function about(k){
+    if(k===&#x27;Bisher&#x27;)return &#x27;468’000 Schritte&#x27;;
+    if(data.choices[k])return fmt(data.choices[k].steps)+&#x27; Schritte&#x27;;
+    return &#x27;Vergleichsregel&#x27;;
+  }
+  let frame;
+  const halt=()=&gt;cancelAnimationFrame(frame);
+  function show(step,animate=true,id=0,l=&#x27;Bisher&#x27;,r=&#x27;Material&#x27;){
+    halt();
+    const ex=data.cases[id], plans=[l,r], pair=plans.map(k=&gt;ex.methods[k]);
+    const [a,b]=pair, diff=Math.round(a[3]-b[3]), lower=Math.round(a[0]-b[0]);
+    const cap=Math.max(10000,Math.ceil(Math.max(a[0],b[0])/10000)*10000);
+    const full=pair.every(m=&gt;Math.abs(m[1]-ex.demand)&lt;.001);
+    item(&#x27;id&#x27;).textContent=&#x27;Testjahr &#x27;+ex.year+&#x27;  /  Woche &#x27;+ex.week+&#x27;  ·  Bedarf &#x27;+fmt(ex.demand)+&#x27; Stück&#x27;;
+    item(&#x27;phase&#x27;).textContent=[&#x27;1   /   Lagerbestand&#x27;,&#x27;2   /   Verbrauch&#x27;,&#x27;3   /   Druckwechsel&#x27;][step];
+    item(&#x27;title&#x27;).textContent=[&#x27;Was liegt vor dem Druckwechsel im Lager?&#x27;,&#x27;Wie viel geht an die Produktion?&#x27;,&#x27;Was bleibt vom alten Aufdruck übrig?&#x27;][step];
+    const desc=[
+      lower===0?&#x27;Beide Lager starten mit dem gleichen Nettobestand.&#x27;:
+        labels[r]+&#x27; startet mit &#x27;+fmt(Math.abs(lower))+&#x27; Stück &#x27;+(lower&gt;0?&#x27;weniger&#x27;:&#x27;mehr&#x27;)+&#x27; Nettobestand. Frühere Bestellungen wirken nach.&#x27;,
+      full?&#x27;Beide decken den Bedarf vollständig. Die übrigen Schachteln tragen noch den alten Aufdruck.&#x27;:
+        &#x27;Nicht jeder Bedarf ist gedeckt. Ein offener Rückstand bleibt auch nach dem Druckwechsel bestehen.&#x27;,
+      diff===0?&#x27;Gleicher Ausschuss bei diesem Druckwechsel. Für das Jahresergebnis zählen alle Wochen.&#x27;:
+        labels[r]+&#x27; verursacht in diesem Beispiel &#x27;+fmt(Math.abs(diff))+&#x27; Stück &#x27;+(diff&gt;0?&#x27;weniger&#x27;:&#x27;mehr&#x27;)+&#x27; Ausschuss als &#x27;+labels[l]+&#x27;.&#x27;
+    ];
+    item(&#x27;take&#x27;).textContent=desc[step];
+    const nodes=lanes.map((lane,i)=&gt;{
+      lane.querySelector(&#x27;b&#x27;).textContent=labels[plans[i]];
+      lane.querySelector(&#x27;.wh-cap span&#x27;).textContent=about(plans[i]);
+      const ledger=lane.querySelector(&#x27;.wh-ledger&#x27;);
+      ledger.innerHTML=[&#x27;Im Lager&#x27;,&#x27;An Produktion&#x27;,&#x27;Ausschuss&#x27;].map((k,j)=&gt;&#x27;&lt;div class=&quot;&#x27;+(step===j?(j===2?&#x27;loss&#x27;:&#x27;current&#x27;):&#x27;&#x27;)+&#x27;&quot;&gt;&lt;span&gt;&#x27;+k+&#x27;&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+      return [...ledger.children];
+    });
+    const motion=animate&amp;&amp;!matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+    let first,last=-80;
+    function paint(now){
+      if(first===undefined) first=now;
+      const dt=now-first,t=motion?Math.min(1,dt/[2020,3220,3300][step]):1;
+      if(t&lt;1)frame=requestAnimationFrame(paint);
+      if(t&lt;1 &amp;&amp; dt-last&lt;32)return;
+      last=dt;
+      pair.forEach((m,i)=&gt;{
+        draw[i](step,t,m,cap,i?&#x27;#007d78&#x27;:&#x27;#076bc8&#x27;);
+        const left=step===0?m[0]:step===1?(m[0]-m[1]):(-m[2]);
+        const ready=step===0||t&gt;.91;
+        const balance=ready?left:step===1?m[0]:m[0]-m[1];
+        const vals=[Math.abs(balance),step&gt;1||step===1&amp;&amp;ready?m[1]:null,step===2&amp;&amp;ready?m[3]:null];
+        const part=Math.min(1,Math.max(0,(phaseUnits()/cap)));
+        function phaseUnits(){return step===2?m[3]*(ready?1:Math.min(1,t/.91)):step===1?m[1]*(ready?1:Math.min(1,t/.91)):m[0]}
+        nodes[i][step].style.setProperty(&#x27;--pct&#x27;,100*part+&#x27;%&#x27;);
+        nodes[i][0].firstElementChild.textContent=balance&lt;-.001?&#x27;Rückstand&#x27;:&#x27;Im Lager&#x27;;
+        vals.forEach((val,j)=&gt;nodes[i][j].lastElementChild.textContent=val===null?&#x27;–&#x27;:fmt(val));
+      });
+    }
+    paint(performance.now());
+  }
+  return {show,halt,labels,fmt};
+}
+
+const $=id=&gt;document.getElementById(id), wh=warehouse(document.querySelector(&#x27;.whs&#x27;),lagerData);
+let step=0,tid=0,playing=false;
+const nf=wh.fmt;
+const IDs=[&#x27;Bisher&#x27;,&#x27;Kosten&#x27;,&#x27;Material&#x27;,&#x27;Fix&#x27;,&#x27;Forecast&#x27;,&#x27;Service&#x27;];
+for(const k of IDs)for(const id of [&#x27;left&#x27;,&#x27;right&#x27;])$(id).add(new Option(wh.labels[k],k));
+$(&#x27;right&#x27;).value=&#x27;Material&#x27;;
+lagerData.cases.forEach((ex,i)=&gt;$(&#x27;case&#x27;).add(new Option(&#x27;Jahr &#x27;+ex.year+&#x27; · Woche &#x27;+ex.week,i)));
+function stop(){clearTimeout(tid);playing=false;$(&#x27;run&#x27;).textContent=&#x27;Alle drei Schritte abspielen&#x27;}
+function jump(s,run=true){
+ step=Math.max(0,Math.min(2,s));const a=$(&#x27;left&#x27;).value,b=$(&#x27;right&#x27;).value;
+ wh.show(step,run,+$(&#x27;case&#x27;).value,a,b);
+ $(&#x27;phaseN&#x27;).textContent=&#x27;Schritt &#x27;+(step+1)+&#x27; von 3&#x27;;
+ $(&#x27;prev&#x27;).disabled=!step;$(&#x27;next&#x27;).textContent=[&#x27;Verbrauch →&#x27;,&#x27;Druckwechsel →&#x27;,&#x27;Zum Anfang ↺&#x27;][step];
+ const diff=k=&gt;lagerData.stats[b][k]-lagerData.stats[a][k];
+ const sign=x=&gt;x&lt;0?&#x27;−&#x27;:x&gt;0?&#x27;+&#x27;:&#x27;±&#x27;;
+ const value=(k,n=0)=&gt;sign(diff(k))+(n?Math.abs(diff(k)).toFixed(n):nf(Math.abs(diff(k))));
+ $(&#x27;cmp&#x27;).textContent=wh.labels[b]+&#x27; im Vergleich zu &#x27;+wh.labels[a]+&#x27; pro Jahr · Kosten &#x27;+value(&#x27;total_chf&#x27;)+&#x27; CHF  ·  Ausschuss &#x27;+value(&#x27;scrap_pcs&#x27;)+&#x27; Stück  ·  Lieferfähigkeit &#x27;+value(&#x27;otif_pct&#x27;,2)+&#x27; Prozentpunkte.&#x27;;
+ document.querySelector(&#x27;tbody&#x27;).innerHTML=IDs.map(k=&gt;{
+  const r=lagerData.stats[k];return &#x27;&lt;tr class=&quot;&#x27;+(k===b?&#x27;active&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;td&gt;&#x27;+wh.labels[k]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+nf(r.total_chf)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+nf(r.scrap_pcs)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+r.otif_pct.toFixed(2)+&#x27; %&lt;/td&gt;&lt;td&gt;&#x27;+nf(1000*r.mean_inventory)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;;
+ }).join(&#x27;&#x27;);
+}
+for(const id of [&#x27;case&#x27;,&#x27;left&#x27;,&#x27;right&#x27;])$(id).onchange=()=&gt;{stop();jump(0)};
+$(&#x27;prev&#x27;).onclick=()=&gt;{stop();jump(step-1,false)};
+$(&#x27;next&#x27;).onclick=()=&gt;{stop();jump((step+1)%3)};
+$(&#x27;again&#x27;).onclick=()=&gt;{stop();jump(step)};
+$(&#x27;more&#x27;).onclick=()=&gt;$(&#x27;years&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;});
+$(&#x27;run&#x27;).onclick=()=&gt;{if(playing){stop();wh.halt();jump(step,false);return}
+ playing=true;$(&#x27;run&#x27;).textContent=&#x27;Ablauf stoppen&#x27;;jump(0);
+ function go(){if(step===2){stop();return}jump(step+1);tid=setTimeout(go,4650)}tid=setTimeout(go,3150)};
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName===&#x27;SELECT&#x27;)return;
+ if(e.key===&#x27;ArrowRight&#x27;)$(&#x27;next&#x27;).click();else if(e.key===&#x27;ArrowLeft&#x27;)$(&#x27;prev&#x27;).click();else if(e.key.toLowerCase()===&#x27;r&#x27;)$(&#x27;again&#x27;).click();
+});
+jump(0);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe></dialog>
+<script>
+(()=>{const d=document.getElementById('hallDialog'),f=document.getElementById('hallFrame');
+function openHall(){if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.hall;d.showModal()}
+document.getElementById('hallOpen').onclick=openHall;document.getElementById('hallClose').onclick=()=>d.close();
+if(location.hash==='#lager')openHall()})();
+</script>
 <section class="panel">
 <div class="line"><div class="options"><label>Szenario <select id="mode">
 <option value="kurs">Abgabe · PPO und A2C</option><option value="service">Serviceziel · neuer Test</option><option value="basis">Basis · Platz reservieren</option><option value="eingang">Platz bei Wareneingang</option><option value="abrufe">Unregelmässige Abrufe</option><option value="lieferzeit">3 bis 8 Wochen Lieferzeit</option><option value="prognose">Prognose 20 % zu tief</option><option value="druck">Druckversion fixiert</option><option value="stabil">Kein Versionswechsel</option></select></label><label>Testjahr <select id="year"></select></label></div><div id="signal" class="pill" role="status"></div></div>

@@ -1,5 +1,20 @@
 # Versuchsplan und Reproduktion
 
+## Weitertraining und Reproduktion 4.6
+
+Die [Anleitung mit Ergebnissen](../dokumentation/Weitertraining.md) erklärt die drei Trainingsvarianten. Im Ordner `projekt` stehen folgende Befehle bereit.
+
+| Ziel | Befehl |
+|---|---|
+| Archivierte Gewichte, Optimierer und 33’000 Protokollzeilen prüfen | `python trainingsnachweis.py` |
+| Ersten Rollout tatsächlich trainieren | `python trainingsnachweis.py --kurz` |
+| Basis und drei Fortsetzungen neu lernen | `python trainingsnachweis.py --neu lokal/wiederholung` |
+| Aus dem neuen Lauf auswählen und vergleichen | `python materialtest.py --quelle lokal/wiederholung --ziel lokal/nachtest` |
+| Sechs publizierte Verfahren auf allen Testjahren prüfen | `python materialtest.py` |
+| Standalone-Animation aus archivierten Beispielen erstellen | `python lager/bauen.py` |
+
+Die [Modellauswahl](fortsetzung/auswahl.json) verwendet 250 Validierungsjahre. Die [Ergebnisse](fortsetzung/ergebnis.csv) beziehen sich auf 1’000 andere Testjahre. Die [Erststudie](vergleich/) und der Nachtest sind separate Versuche. Das Offline-Lager und Folie 12 greifen auf denselben [Datenauszug](fortsetzung/lager.json) zu.
+
 [Alle Dokumente und Downloads](../DOWNLOADS.md)
 
 ## Trainingsdemo auf Folie 6b

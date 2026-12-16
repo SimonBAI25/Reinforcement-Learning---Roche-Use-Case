@@ -6,7 +6,7 @@
 
 Ich wollte verstehen, wie aus einer betrieblichen Entscheidung eine Lernaufgabe wird. Im Simulator beobachtet der Agent unter anderem Bestand und Liefertermine, wählt eine Menge und erhält die negativen Wochenkosten als Belohnung. Das Beispiel auf den Folien 5 bis 6b zeigt, warum der Agent spätere Folgen einbeziehen muss.
 
-Mein zweites Ziel war zu prüfen, wie RL im Unternehmen die Disposition unterstützen könnte. Dazu vergleiche ich die Vorschläge der Agenten mit einfachen Bestellregeln. Die Folien 10 bis 14 zeigen, wie Kosten, Lieferfähigkeit und Ausschuss die Empfehlung beeinflussen. Der [Studienbericht](Studienbericht.pdf) greift beide Ziele auf den Seiten 1 und 10 auf.
+Mein zweites Ziel war zu prüfen, wie RL im Unternehmen die Disposition unterstützen könnte. Dazu vergleiche ich die Vorschläge der Agenten mit einfachen Bestellregeln. Die Folien 8 bis 14 zeigen, wie Kosten, Lieferfähigkeit und Ausschuss die Empfehlung beeinflussen. Der [Studienbericht](Studienbericht.pdf) greift beide Ziele auf den Seiten 1 und 10 auf.
 
 Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgestellten FHNW-Vorlesungen. Die [Folien](../vortrag/Folien.pdf) und der [Studienbericht](Studienbericht.pdf) verwenden dieselbe Beispielwoche wie die [Offline-Simulation](../projekt/Simulation.html). Die Kursunterlagen selbst werden nicht veröffentlicht.
 
@@ -18,8 +18,14 @@ Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgest
 | 7 · 26–33, 56–64 | Bellman-Rekursion, dynamische Programmierung und TD | Der [Rechenweg](../projekt/vergleich/lernbeispiel.csv) stellt Belohnung und abgezinsten Folgewert der bisherigen Erwartung gegenüber. Die Übergangsmatrix wird nicht tabelliert. | 6, A2 |
 | 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, A3 |
 | 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 4, 5, A1 |
-| 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 13 |
-| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, A2–A4 |
+| 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 11 |
+| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 12–13, A2–A4 |
+
+## Anwendung in der Fortsetzung
+
+Auf Folie 12 wird sichtbar, wie frühere Aktionen den Lagerbestand beim Druckwechsel bestimmen. Das ist der Bezug zur zeitlichen Folge von Entscheidungen aus Woche 3 und 4. Folie 13 zeigt, wie sich die gewählte Belohnung auswirkt. Der [Actor und der Critic](../projekt/weiterlernen.py) werden mit PPO weitertrainiert. Verglichen wird anschliessend zu einheitlichen Preisen. So bleiben verändertes Lernziel und wirtschaftliche Bewertung getrennt.
+
+Die [Prüfanleitung](Weitertraining.md) zeigt die Schritte aus Woche 10 und 12 an einem echten Trainingslauf. Je 20 Gymnasium-Umgebungen liefern 104 Übergänge. Fünf Epochen mit fünf Teilmengen ergeben 25 Aktualisierungen mit Adam.
 
 ## Ein Schritt mit echten Modellausgaben aus synthetischen Daten
 

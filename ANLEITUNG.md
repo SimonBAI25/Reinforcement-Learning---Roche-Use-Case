@@ -1,5 +1,11 @@
 # Technische Prüfung vor einer Änderung
 
+## Neues Training belegen
+
+[Anleitung und Vergleich](dokumentation/Weitertraining.md) · [Prüfprotokoll](projekt/fortsetzung/nachweis.txt)
+
+Nach der Installation aus dem Projektstamm `python projekt/trainingsnachweis.py --kurz` aufrufen. Der Kurztest trainiert den ersten Rollout neu. `python pruefen.py` prüft zusätzlich zu den bisherigen Tests die Modellstände, die Belohnungen und alle sechs Verfahren des Nachtests. Der vollständige Trainingslauf wird über `python projekt/trainingsnachweis.py --neu projekt/lokal/wiederholung` gestartet.
+
 [Alle Dokumente und Downloads](DOWNLOADS.md)
 
 Die Referenzwerte stehen unter `projekt/vergleich`. Für Änderungen einen eigenen Branch verwenden. Die Tests laufen mit `python pruefen.py` im Stammverzeichnis. Der Befehl trainiert kein neues Modell.

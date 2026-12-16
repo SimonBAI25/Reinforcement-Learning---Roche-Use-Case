@@ -1,6 +1,6 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.5.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
 Acht Minuten mit 14 Hauptfolien und der Trainingsdemo 6b. Du steuerst jede Animation selbst. Die sechs Anhangfolien sind für Rückfragen gedacht.
 
@@ -10,11 +10,11 @@ Acht Minuten mit 14 Hauptfolien und der Trainingsdemo 6b. Du steuerst jede Anima
 
 Mit F schaltest du ins Vollbild. Ein Klick auf die Folie, die Leertaste oder der rechte Pfeil löst den nächsten Schritt aus. Mit dem linken Pfeil gehst du zurück. R wiederholt die Animation. Mit A wechselst du zum Anhang und wieder zurück.
 
-### Trainingsdemo proben
+### Trainingsdemo und Lager proben
 
-Drücke T. Die Demo zeigt gespeicherte PPO-Modellstände in derselben simulierten Lagersituation. Beim ersten Aufruf siehst du das untrainierte Netz. Klicke zweimal weiter. Warte jeweils rund vier Sekunden, bis rechts der Bestand nach fünf Wochen steht. Ein weiterer Klick öffnet Folie 7. Mit Pos1 kommst du zurück zum Titel.
+T startet die Trainingsdemo. Klicke zweimal weiter und warte jeweils auf die Lieferung. Mit L springst du zum Lager auf Folie 12. Der erste Klick zeigt den Verbrauch, der zweite den Druckwechsel. Die Standbilder im PDF zeigen jeweils das Ergebnis. Mit Pos1 kehrst du zum Beginn zurück.
 
-Plane 25 Sekunden für Folie 6b ein. Prüfe bei einer Probe drei Zeitmarken. Die Demo beginnt bei 03:13, der Lagervergleich auf Folie 8 bei 04:00 und das Fazit bei 07:19. Der Text entspricht rund 115 Wörtern pro Minute.
+Kontrolliere bei der Probe drei Zeitmarken. Die Trainingsdemo beginnt bei 03:13, der Lagervergleich bei 05:50 und das Fazit bei 07:19. Für einen Trainingsnachweis ausserhalb der acht Minuten eignet sich der Kurztest auf Seite 6.
 
 ### Aufnahme in Microsoft Teams
 
@@ -26,7 +26,7 @@ Plane 25 Sekunden für Folie 6b ein. Prüfe bei einer Probe drei Zeitmarken. Die
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Mache vorab eine kurze Probeaufnahme mit der Trainingsdemo. Die Zeiten gelten für die manuell gesteuerte HTML-Präsentation der Version 4.5.
+Mache eine kurze Probeaufnahme mit beiden Animationen. Die Zeiten gelten für die manuell gesteuerte HTML-Präsentation 4.6.
 
 ## Vom Blindflug zur Entscheidung
 
@@ -72,7 +72,7 @@ Der Actor verteilt die Wahrscheinlichkeit auf sieben Bestellmengen. Hier bevorzu
 
 *03:13 Start. 03:21 Klick auf 52’000. 03:28 Klick auf 468’000. 03:38 weiter zu Folie 7.*
 
-Ich zeige dieselbe Lagersituation vor und während des Trainings in Gymnasium. Anfangs bestellt der Agent vierzigtausend Stück. Nach zweiundfünfzigtausend Schritten wählt er sechzigtausend. Erst in Woche fünf trifft die grössere Lieferung ein. Beim günstigsten Modellstand entfallen auf diese Menge bereits über achtundneunzig Prozent. Weitertrainieren macht die Lösung wieder teurer.
+Das sind gespeicherte Modellstände aus echtem Training in einem simulierten Lager. Anfangs wählt der Agent vierzigtausend Stück. Nach zweiundfünfzigtausend Schritten bestellt er sechzigtausend. Erst in Woche fünf kommt die grössere Lieferung an. Beim ausgewählten Modell bevorzugt er in dieser Lage sechzigtausend Stück mit rund achtundneunzig Prozent.
 
 ### 03:38–04:00 · 07 · Wie ich die Verfahren vergleiche
 
@@ -80,51 +80,51 @@ Ich zeige dieselbe Lagersituation vor und während des Trainings in Gymnasium. A
 
 Für PPO und A2C gab es je drei Trainingsläufe mit zehntausend simulierten Jahren. Vierzig weitere Jahre dienten der Modellauswahl. Danach habe ich die Modelle eingefroren. Alle fünf Verfahren mussten sich auf denselben fünfhundert neuen Bedarfspfaden bewähren.
 
-## Lagergrenze und Druckwechsel
+## Was kostet eine bessere Versorgung?
 
-### 04:00–04:27 · 08 · Wann ist das Lager voll?
+### 04:00–04:37 · 08 · Kosten und Ausschuss im Jahresvergleich
 
-*Der frühere Versuch hält die Bestellregel konstant.*
+*Zuerst die günstigste Regel, dann die Spalte mit dem Ausschuss zeigen.*
 
-Vor dem Hauptvergleich habe ich eine wichtige Annahme geprüft. Muss ich den Platz für eine Bestellung sofort reservieren? Oder reicht es, wenn er bei Ankunft verfügbar ist? Bei derselben Prognoseregel macht das rund zwölftausend Franken pro Jahr aus. Die zweite Variante funktioniert nur, wenn der Lieferant überschüssige Ware gegen Gebühr zurückhalten kann.
+Über fünfhundert Testjahre ist die Prognoseregel im Mittel am günstigsten. Sie kostet rund fünfundsechzigtausenddreihundert Franken pro Jahr. PPO liegt knapp fünfhundert Franken darüber. Die feste Bestellregel ist viel teurer, wirft aber am wenigsten weg. Das erklärt sich durch die kleineren Vorräte. Wer wenig auf Lager hat, hat beim Druckwechsel wenig zu entsorgen. Dafür fehlt häufiger Material für die Produktion.
 
-### 04:27–05:02 · 09 · Was beim Druckwechsel passiert
+### 04:37–05:05 · 09 · Wie sicher ist der Unterschied?
 
-*Beim Stichtag kurz pausieren und alle drei Mengen vergleichen.*
+*Auf den Nullpunkt und die Intervalle zeigen.*
 
-Zurück zur Verschwendung. In einem ausgewählten Beispieljahr wird in Woche dreissig ein Druckwechsel angekündigt. Bei der festen Regel sind grosse Lieferungen bereits unterwegs. Am Ende von Woche dreiunddreissig bleiben rund neununddreissigtausend Schachteln übrig. Bei PPO sind es neuntausend. Die Prognoseregel vermeidet in dieser Woche jeden Ausschuss. Dafür fehlen ihr rund siebenhundertfünfzig Stück. Eine einzelne Woche kann also sehr überzeugend aussehen. Entscheidend ist der Durchschnitt über viele Jahre.
+Wie sicher ist dieser Kostenunterschied? Ich vergleiche immer zwei Verfahren im selben Jahr. Aus diesen Jahrespaaren ziehe ich zehntausend neue Stichproben. Die Spanne für PPO reicht von einem kleinen Vorteil bis zu Mehrkosten. Deshalb ist offen, ob PPO wirklich günstiger oder teurer ist als die einfache Prognoseregel.
 
-### 05:02–05:46 · 10 · Kosten und Ausschuss im Jahresvergleich
+### 05:05–05:31 · 10 · Wann sich eine Reserve lohnt
 
-*Zuerst die günstigste Regel, dann die letzte Spalte zeigen. Den Richtungswechsel zum Einzeljahr betonen.*
+*Die Zielgrenze von 95 Prozent als Studienannahme benennen.*
 
-Über fünfhundert neue Testjahre kostet die dynamische Prognoseregel am wenigsten, rund fünfundsechzigtausenddreihundert Franken im Jahr. PPO liegt knapp fünfhundert Franken darüber, A2C rund neunhundertfünfzig. Gegenüber der festen Regel spart PPO im Modell ungefähr sechzehntausend Franken, vor allem weil weniger Bedarf offen bleibt. Und jetzt kommt der überraschende Teil. Im Jahresmittel wirft PPO sogar rund sechstausendsechshundert Schachteln mehr weg als die feste Regel. Der Agent hat gelernt, die gewichteten Gesamtkosten zu senken. Weniger Abfall ist dabei nur eines von mehreren Zielen.
+Wenn die Produktion zuverlässig beliefert werden muss, hilft eine zusätzliche Reserve. Damit lässt sich der Bedarf in knapp siebenundneunzig Prozent der Bedarfswochen vollständig decken. Die Reserve kostet allerdings rund zweitausendsiebenhundertfünfzig Franken mehr im Jahr. Und bei einem Druckwechsel bleibt mehr übrig.
 
-## Unsicherheit und Empfehlung
+## Weitertraining und Druckwechsel
 
-### 05:46–06:21 · 11 · Wie sicher ist der Unterschied?
+### 05:31–05:50 · 11 · Was ein verzerrter Plan verändert
 
-*Den Nullpunkt und die beiden Intervalle erklären.*
+*Den Stresstest vom Ergebnis der 500 Jahre abgrenzen.*
 
-Ist der kleine Kostenvorsprung der Prognoseregel belastbar? Ich vergleiche immer zwei Verfahren im selben Testjahr. Aus diesen Paaren ziehe ich zehntausend Mal neue Stichproben. Bei PPO reicht das Intervall von etwa zweihundertfünfzig Franken Vorteil bis zu rund zwölfhundert Franken Mehrkosten. Die Null liegt darin. Für A2C sind die Mehrkosten bei diesem Modellstart deutlicher. Bei anderen Trainingsstarts ändert sich auch die Reihenfolge der beiden Agenten.
+Was, wenn der Plan systematisch zu tief liegt? In einem separaten Versuch senke ich die Prognose um zwanzig Prozent. Der tatsächliche Bedarf bleibt gleich. Jetzt gewinnt die feste Regel. Deshalb sollten wir die Planqualität regelmässig messen.
 
-### 06:21–06:53 · 12 · Wie viel Reserve sich lohnt
+### 05:50–06:33 · 12 · Zwei Lager vor dem Druckwechsel
 
-*Die Grenze von 95 Prozent ist eine Studienannahme.*
+*Erst die Bestände vergleichen. Beim Bedarf einmal klicken, beim Wechsel nochmals.*
 
-Wenn Lieferfähigkeit Vorrang hat, ist die Prognoseregel mit mehr Reserve interessant. Sie deckt knapp siebenundneunzig Prozent der Bedarfswochen vollständig. Das kostet rund zweitausendsiebenhundertfünfzig Franken mehr pro Jahr. In dreihundertvierundachtzig von fünfhundert Jahren erreicht sie das angenommene Ziel von fünfundneunzig Prozent. Die übrigen Jahre zeigen, weshalb ein guter Durchschnitt allein noch keine Garantie für die Produktion ist.
+Kann der Agent lernen, weniger wegzuwerfen? Ich habe vom gleichen Modell aus drei Varianten weitertrainiert. Bei zwei davon zählt Abfall im Training stärker. Schauen wir in beide Lager. Links steht der bisherige Agent. Rechts hat der neue durch frühere Bestellungen weniger auf Lager. Beide liefern die benötigten achttausendfünfhundertachtundfünfzig Schachteln. Jetzt wechselt der Aufdruck. Die Reste werden unbrauchbar. Rechts sind es zwanzigtausend Schachteln weniger. Das ist ein ausgewähltes Beispiel. Bei anderen Wechseln kann es auch umgekehrt sein.
 
-### 06:53–07:19 · 13 · Was bei einem verzerrten Plan passiert
+### 06:33–07:19 · 13 · Was über 1’000 Jahre übrig bleibt
 
-*Den separaten Stresstest vom Hauptvergleich abgrenzen.*
+*Kostenmodell einblenden, dann Materialmodell, zuletzt die drei Unterschiede.*
 
-Wie abhängig ist das Ergebnis vom Forecast? In einem separaten Stresstest habe ich den Plan um zwanzig Prozent gesenkt. Der tatsächliche Bedarf blieb gleich. Jetzt war die feste Regel am günstigsten. Sie nutzt die verzerrte Prognose gar nicht. Deshalb würde ich neben der Grösse des Fehlers auch seine Richtung überwachen.
+Für den Nachtest verwende ich tausend neue simulierte Jahre und rechne für alle mit denselben Preisen. Das Kostenmodell spart gegenüber dem bisherigen PPO gut sieben Prozent Ausschuss. Der kleine Kostenvorteil ist statistisch unsicher. Beim Materialmodell sind es dreizehn Prozent weniger Ausschuss, etwa sechstausendfünfhundert Schachteln im Jahr. Dafür zahlen wir rund sechzehnhundert Franken mehr. Der Anteil vollständig belieferter Wochen fällt um gut zwei Prozentpunkte. Die Prognoseregel bleibt im Mittel am günstigsten. Längeres Training allein löst den Zielkonflikt also nicht.
 
 ### 07:19–08:00 · 14 · Was ich gelernt habe und wann sich RL lohnt
 
 *Auf die beiden Ziele vom Einstieg zurückkommen. Beim letzten Klick den Blick zur Kamera richten.*
 
-Was habe ich gelernt? In der ersten Woche kosten vierzigtausend und sechzigtausend Schachteln im Modell gleich viel. Der Unterschied zeigt sich erst bei der Lieferung. Genau deshalb muss der Agent die Folgen über mehrere Wochen berücksichtigen. Was heisst das für die Praxis? Ich würde zuerst die Prognosefehler sichtbar machen und die einfache Regel mit bisherigen Bestellungen vergleichen. Ein RL-Agent könnte parallel Bestellmengen vorschlagen. Spart er bei gleicher Lieferfähigkeit genug, um den Aufwand zu rechtfertigen? Das müssen echte Daten zeigen. Die Freigabe bleibt beim Besteller.
+Was nehme ich mit? Eine Bestellung kommt erst Wochen später an. Ein lernendes Modell kann diese Folgen berücksichtigen. Was es bevorzugt, hängt davon ab, wie wir Kosten, Abfall und Lieferfähigkeit gewichten. Für einen Praxistest würde ich zuerst alte Planstände mit dem tatsächlichen Verbrauch vergleichen. Dann würde ich den Agenten parallel zur einfachen Regel Bestellungen vorschlagen lassen. Nur wenn er bei gleicher Lieferfähigkeit messbar besser abschneidet, lohnt sich der zusätzliche Aufwand. Die Entscheidung bleibt beim Menschen.
 
 ## Fragen nach dem Vortrag
 
@@ -144,7 +144,7 @@ Beide nutzen einen Actor und einen Critic. A2C aktualisiert das Modell synchron 
 
 ### Warum gibt es im Bericht mehrere Kostenniveaus?
 
-Die Versuche unterscheiden sich in Lagerregel und Testjahren. Folie 8 isoliert die Kapazitätsannahme. Folie 9 illustriert einen früheren Einzelfall. Die Hauptergebnisse auf den Folien 10 bis 12 stammen aus den gleichen 500 neuen Jahren. Folie 13 ist ein separater Stresstest.
+Folien 8 bis 10 zeigen 500 gemeinsame Testjahre, Folie 11 einen Stresstest. Folien 12 und 13 verwenden 1’000 weitere Jahre mit separat ausgewählten PPO-Modellen.
 
 ### Sind das echte Roche Daten?
 
@@ -158,6 +158,6 @@ Der Anteil vollständig bedienter Wochen wird zuerst je Jahr und dann über alle
 
 Sie zeigt, wie stark der Actor im selben Zustand 60’000 Stück bevorzugt. Die Höhe der Kurve sagt nichts über den wirtschaftlichen Erfolg aus. Für die Auswahl zählen die mittleren Kosten in 40 Validierungsjahren. Bei 468’000 Schritten sind sie unter den zehn geprüften Ständen am niedrigsten.
 
-### Wo lässt sich das Beispiel nachspielen?
+### Wie kann ich das Training nachweisen?
 
-Unter «Abgabe · PPO und A2C» zeigt die Simulation in Testjahr 1, Woche 1 die Werte des Actors und Critics. Für den Druckwechsel «Platz bei Wareneingang», Testjahr 50, Woche 33 wählen.
+Im Ordner projekt trainiert python trainingsnachweis.py --kurz ein frisches Netz für 2’080 Wochen. Nach 25 Optimierungsschritten vergleicht es die Gewichte mit dem ersten gespeicherten Lernstand. Die Taste T zeigt die Wiedergabe. L öffnet das Lager in Testjahr 392, Woche 45.

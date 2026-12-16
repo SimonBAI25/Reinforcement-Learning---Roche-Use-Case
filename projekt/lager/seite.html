@@ -1,0 +1,79 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packmittellager · Druckwechsel und PPO</title>
+<style>
+__CSS__
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 DM,Arial,sans-serif;color:#062d50;background:#f1f6fa}
+header{background:#003c77;color:white}header>div,.wrap{width:min(1160px,96%);margin:auto}
+header>div,nav,.pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header>div{min-height:55px;font-weight:600;padding:8px 0}header small{font-weight:400;color:#d3edff}
+.pick{padding:13px 0;justify-content:flex-start;gap:14px}label{font-size:14px;color:#345675}
+select,button{font:inherit;font-weight:550;background:white;color:#073963;border:1px solid #a9bdcf;padding:8px 11px;border-radius:5px;cursor:pointer}
+select{margin-left:5px;max-width:99%}button:hover{background:#dcefff}button:disabled{opacity:.42;cursor:default}
+#next,#run{color:white;background:#0063c7;border-color:transparent}#run{margin-left:auto;background:#006e70}
+main{background:white;padding:23px 35px 19px;border-top:1px solid #dce7f0}
+.wh-kicker{font-size:17px}.whs h2.wh-title{font-size:clamp(26px,3.1vw,39px);margin:8px 0 17px}
+.wh-cap{font-size:16px;padding:8px 0}.wh-cap b{font-size:24px}.wh-scenes{gap:30px}
+.wh-ledger{font-size:16px;padding:11px 3px 0}.wh-ledger b{font-size:27px}
+.wh-take{font-size:21px;margin-top:12px;padding-top:13px}.wh-note{font-size:14px}
+nav{margin:12px 0 21px;justify-content:flex-start;gap:9px}#next{min-width:160px}#phaseN{margin-right:auto}
+article{padding:24px 32px;background:white;margin-bottom:32px}article h2{margin:0 0 10px;font-size:27px}article p{max-width:88ch}
+table{border-collapse:collapse;min-width:660px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #d3dfeb}th:first-child,td:first-child{text-align:left}
+th{background:#eef5fc}tr.active{color:#006758;font-weight:bold;background:#e8f8f6}
+details{margin-top:16px;color:#405b71}summary{font-weight:600;cursor:pointer}
+@media(max-width:800px){main,article{padding:14px}.pick{gap:7px}button,select{font-size:14px;padding:7px 8px}.wh-cap{font-size:13px}.wh-cap b{font-size:19px}.wh-scenes{gap:16px}.wh-ledger{font-size:14px}.wh-ledger b{font-size:21px}.wh-take{font-size:17px}#next{min-width:0}nav{gap:5px}#phaseN{font-size:13px}}
+@media(max-width:620px){.wh-scenes{grid-template-columns:1fr}.wh-place canvas{max-height:185px;object-fit:contain}.wh-kicker{font-size:13px;gap:6px;flex-wrap:wrap}.whs h2.wh-title{font-size:24px}.wh-cap{border-width:2px}.wh-note{font-size:12px}.wh-ledger{padding-top:4px}.pick label{font-size:12px}nav{position:sticky;bottom:0;background:#f1f6fa;justify-content:center;padding:8px 0}#phaseN{display:none}#run{margin-left:0}article h2{font-size:22px}}
+</style></head>
+<body><header><div><span>Packmittelplanung &nbsp; / &nbsp; Druckwechsel</span><small>Studienprojekt · synthetische Daten</small></div></header>
+<div class="wrap">
+<div class="pick">
+<label>Beispiel <select id="case"></select></label>
+<label>Links <select id="left"></select></label><label>Rechts <select id="right"></select></label>
+<button id="run">Alle drei Schritte abspielen</button></div>
+<main>__SCENE__</main>
+<nav><span id="phaseN"></span><button id="prev">← Zurück</button><button id="again">Wiederholen</button><button id="next">Weiter →</button><button id="more">1’000 Jahre ↓</button></nav>
+<article id="years"><h2>Was ändert sich im Jahresmittel?</h2><p id="cmp"></p>
+<div style="overflow:auto"><table><thead><tr><th>Bestellstrategie</th><th>Kosten in CHF</th><th>Ausschuss in Stück</th><th>Wochen-OTIF</th><th>Ø Lager in Stück</th></tr></thead><tbody></tbody></table></div>
+<p>Bei 974 Druckwechseln verursachte PPO Material gegenüber dem bisherigen PPO 531-mal weniger, 202-mal gleich viel und 241-mal mehr Ausschuss. Die feste Regel hatte im Mittel den geringsten Ausschuss und die niedrigste Lieferfähigkeit.</p>
+<details><summary>Wie liest man die Animation?</summary><p>Die Lager zeigen denselben Bedarf und Stichtag. Die Balken verwenden in beiden Lagern dieselbe Skala. Der Anfangsbestand jeder Strategie ergibt sich aus ihren früheren Entscheidungen, Lieferungen und Rückständen. Die Simulation bedient zuerst ältere Rückstände. Der übrige Bestand der alten Version verfällt beim Druckwechsel. Ein negativer Bestand wird als Rückstand angezeigt. Die Zahlen sind einzeln auf Stück gerundet. Die Fahrzeuge stehen für den Warenfluss, die Fachbelegung veranschaulicht die Menge auf einer gemeinsamen Skala.</p>
+<p>Die ersten drei Fälle zeigen für PPO Material und das bisherige PPO eine Verringerung, eine Zunahme und Gleichstand. Innerhalb jeder Gruppe mit positivem Restbestand auf beiden Seiten liegt der Unterschied nahe dem Median, dann wird nach Nähe zum mittleren Rang des bisherigen Ausschusses ausgewählt. Es folgen die ersten zwölf Wechsel des Tests. Andere Vergleichsregeln können im gleichen Fall anders abschneiden.</p></details>
+<details><summary>Training und Grenzen der Aussage</summary><p>Ab dem PPO-Stand bei 468’000 Schritten liefen drei Fortsetzungen mit je 572’000 weiteren Schritten. Eine optimierte weiterhin die regulären Kosten. Die beiden anderen erhielten beim Lernen eine zusätzliche Strafe von 180 oder 600 je tausend ausgemusterte Schachteln. Bei der Auswertung gelten für alle dieselben Kosten. Für die Auswahl dienten 250 separate Jahre, für den Vergleich 1’000 neue simulierte Testjahre. Wochen-OTIF ist der mittlere Anteil vollständig bedienter Bedarfswochen.</p>
+<p>Beim Kostenmodell liegt die Kostendifferenz zum bisherigen PPO bei −386 CHF pro Jahr. Das gepaarte 95-%-Intervall reicht von −955 bis +165 CHF. Ein Kostenvorteil bleibt offen. Die Zahlen gelten für ein synthetisches Packmittel. Ein Einsatz setzt einen Rücktest mit freigegebenen Betriebsdaten voraus.</p></details>
+</article></div>
+<script>
+__LOGIC__
+const $=id=>document.getElementById(id), wh=warehouse(document.querySelector('.whs'),lagerData);
+let step=0,tid=0,playing=false;
+const nf=wh.fmt;
+const IDs=['Bisher','Kosten','Material','Fix','Forecast','Service'];
+for(const k of IDs)for(const id of ['left','right'])$(id).add(new Option(wh.labels[k],k));
+$('right').value='Material';
+lagerData.cases.forEach((ex,i)=>$('case').add(new Option('Jahr '+ex.year+' · Woche '+ex.week,i)));
+function stop(){clearTimeout(tid);playing=false;$('run').textContent='Alle drei Schritte abspielen'}
+function jump(s,run=true){
+ step=Math.max(0,Math.min(2,s));const a=$('left').value,b=$('right').value;
+ wh.show(step,run,+$('case').value,a,b);
+ $('phaseN').textContent='Schritt '+(step+1)+' von 3';
+ $('prev').disabled=!step;$('next').textContent=['Verbrauch →','Druckwechsel →','Zum Anfang ↺'][step];
+ const diff=k=>lagerData.stats[b][k]-lagerData.stats[a][k];
+ const sign=x=>x<0?'−':x>0?'+':'±';
+ const value=(k,n=0)=>sign(diff(k))+(n?Math.abs(diff(k)).toFixed(n):nf(Math.abs(diff(k))));
+ $('cmp').textContent=wh.labels[b]+' im Vergleich zu '+wh.labels[a]+' pro Jahr · Kosten '+value('total_chf')+' CHF  ·  Ausschuss '+value('scrap_pcs')+' Stück  ·  Lieferfähigkeit '+value('otif_pct',2)+' Prozentpunkte.';
+ document.querySelector('tbody').innerHTML=IDs.map(k=>{
+  const r=lagerData.stats[k];return '<tr class="'+(k===b?'active':'')+'"><td>'+wh.labels[k]+'</td><td>'+nf(r.total_chf)+'</td><td>'+nf(r.scrap_pcs)+'</td><td>'+r.otif_pct.toFixed(2)+' %</td><td>'+nf(1000*r.mean_inventory)+'</td></tr>';
+ }).join('');
+}
+for(const id of ['case','left','right'])$(id).onchange=()=>{stop();jump(0)};
+$('prev').onclick=()=>{stop();jump(step-1,false)};
+$('next').onclick=()=>{stop();jump((step+1)%3)};
+$('again').onclick=()=>{stop();jump(step)};
+$('more').onclick=()=>$('years').scrollIntoView({behavior:'smooth'});
+$('run').onclick=()=>{if(playing){stop();wh.halt();jump(step,false);return}
+ playing=true;$('run').textContent='Ablauf stoppen';jump(0);
+ function go(){if(step===2){stop();return}jump(step+1);tid=setTimeout(go,4650)}tid=setTimeout(go,3150)};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key.toLowerCase()==='r')$('again').click();
+});
+jump(0);
+</script></body></html>

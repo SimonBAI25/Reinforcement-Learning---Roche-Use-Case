@@ -34,6 +34,16 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <div class="links" id="downloads"><a class="btn" href="Simulation.html" download="Simulation.html">Simulation offline</a><a class="btn" href="Studienbericht.pdf" download="Studienbericht.pdf">Bericht PDF</a><a class="btn main" href="abgabe/">Vortrag und Git</a></div></div></header>
 <main class="wrap">
 <div class="line intro"><div><h1>Wann wird das Packmittel knapp?</h1><p>Ein Artikel, mehrere Bestellstrategien und dieselben 52 Wochen. Negative Werte zeigen Rückstände.</p></div><span class="tag">Simulation · keine Roche-Betriebsdaten</span></div>
+<div class="line" style="margin:0 0 18px;gap:12px;background:#e1f3f4;padding:16px 20px;border-left:4px solid #00726e"><div style="flex:1 1 470px"><h2>Was bringt das Weitertraining?</h2><p>1’000 neue Testjahre · PPO Material spart gegenüber dem bisherigen PPO 13.0 % Ausschuss. Die Kosten steigen um CHF 1’634 pro Jahr, das Wochen-OTIF sinkt um 2.12 Prozentpunkte.</p></div><button type="button" id="hallOpen" style="background:#00655f;color:white">Lageranimation öffnen →</button></div>
+<dialog id="hallDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
+<div style="text-align:right;background:#003c77;padding:5px 12px"><button id="hallClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>
+<iframe id="hallFrame" title="Lager und Nachtest" style="width:100%;height:calc(100% - 45px);border:none" data-hall="__WAREHOUSE__"></iframe></dialog>
+<script>
+(()=>{const d=document.getElementById('hallDialog'),f=document.getElementById('hallFrame');
+function openHall(){if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.hall;d.showModal()}
+document.getElementById('hallOpen').onclick=openHall;document.getElementById('hallClose').onclick=()=>d.close();
+if(location.hash==='#lager')openHall()})();
+</script>
 <section class="panel">
 <div class="line"><div class="options"><label>Szenario <select id="mode">
 <option value="kurs">Abgabe · PPO und A2C</option><option value="service">Serviceziel · neuer Test</option><option value="basis">Basis · Platz reservieren</option><option value="eingang">Platz bei Wareneingang</option><option value="abrufe">Unregelmässige Abrufe</option><option value="lieferzeit">3 bis 8 Wochen Lieferzeit</option><option value="prognose">Prognose 20 % zu tief</option><option value="druck">Druckversion fixiert</option><option value="stabil">Kein Versionswechsel</option></select></label><label>Testjahr <select id="year"></select></label></div><div id="signal" class="pill" role="status"></div></div>
