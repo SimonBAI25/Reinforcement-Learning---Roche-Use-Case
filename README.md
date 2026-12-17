@@ -2,6 +2,10 @@
 
 Mit diesem Projekt wollte ich die Konzepte des Reinforcement Learning (RL) an einer konkreten Bestellentscheidung verstehen. Gleichzeitig wollte ich herausfinden, wie ein Unternehmen RL in der Packmittelplanung einsetzen könnte und wann sich der Aufwand lohnt.
 
+**[Animierte Präsentation und Skript für acht Minuten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Klickpraesentation.zip)** · [Sprechtext mit Zeitmarken](vortrag/Sprechskript.md) · [Folien als PDF](vortrag/Folien.pdf)
+
+Der Vortrag zeigt anhand einer Bestellung, wie aus den späteren Kosten eine Lernaufgabe wird. Die Trainingsdemo und die erste Netzschicht machen sichtbar, was sich verändert hat. Zwei weitere Versuche zeigen, wie die Belohnung und der Spielraum des Agenten das Ergebnis beeinflussen.
+
 ## Erreicht PPO die angestrebten 95 % Lieferfähigkeit?
 
 **Empfehlung für den Pilotversuch** — Die einfache, auf 95 % abgestimmte Prognoseregel zuerst mit der bisherigen Bestellpraxis vergleichen. PPO kann parallel Vorschläge machen. Die Entscheidung bleibt beim Besteller.
@@ -19,23 +23,23 @@ Die Ausgangsfrage lässt sich mit zwei Vergleichen aus denselben 1’000 simulie
 
 Die 95 % gelten für den Jahresdurchschnitt über alle Testjahre. Die bisherige Reserve ist eine Modellannahme. Die Ergebnisse sind keine gemessenen Einsparungen bei Roche.
 
-**[Bestellvorschlag interaktiv prüfen · HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html)** · [Versuchsplan, Resultate und Reproduktion](dokumentation/Serviceziel.md) · [Wiederholung des ausgewählten Laufs](projekt/ziel95/wiederholung.txt)
+**[Bestellvorschlag interaktiv prüfen · HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Bestellvorschlag.html)** · [Versuchsplan, Resultate und Reproduktion](dokumentation/Serviceziel.md) · [Wiederholung des ausgewählten Laufs](projekt/ziel95/wiederholung.txt)
 
 Nach dem Download die Datei im Browser öffnen. «Nächste Abweichung» zeigt in Testjahr 1, Woche 5, wie die Anpassung der Reserve aus einer Bestellmenge von null einen Vorschlag über 50’000 Schachteln macht. Unter **Bestellkosten prüfen** lässt sich der Preis je Bestellung verändern. Die Demo löst keine Bestellung aus.
 
 ## Präsentation und Abgabe
 
-**[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
+**[Präsentation zum Weiterklicken als HTML herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html)** · [Bedienung](vortrag/README.md)
 
-**[Präsentation, Skript und Bericht als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Klickpraesentation.zip)** · [Sprechtext für acht Minuten](vortrag/Sprechskript.md) · [Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json)
+[Trainingsdaten der Demo](projekt/vergleich/trainingsdemo.json) · [14 gespeicherte Modellstände](projekt/trainingsstaende/) · [Trainingsnachweis](projekt/fortsetzung/nachweis.txt)
 
-**[Einfach erklärt · drei Seiten](dokumentation/Trainingsnachweis.pdf)** · [Trainingsnachweis und Ergebnisse](dokumentation/Weitertraining.md) · [Kleines Trainingspaket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip)
+**[Einfach erklärt · drei Seiten](dokumentation/Trainingsnachweis.pdf)** · [Trainingsnachweis und Ergebnisse](dokumentation/Weitertraining.md) · [Kleines Trainingspaket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingspaket.zip)
 
-**[Interaktives Lager herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Lager.html)** · Je zwei von sechs Verfahren und 15 Druckwechseln vergleichen. In der Präsentation führt **Z** zum Serviceziel auf Folie 13b und **L** direkt zum Lager. Zweimal weiterklicken, um Verbrauch und Druckwechsel zu sehen.
+**[Interaktives Lager herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Lager.html)** · Je zwei von sechs Verfahren und 15 Druckwechseln vergleichen. In der Präsentation führt **Z** zum Serviceziel auf Folie 13b und **L** direkt zum Lager. Zweimal weiterklicken, um Verbrauch und Druckwechsel zu sehen.
 
 Nach dem Download die HTML-Datei im Browser öffnen. Mit **T** direkt zu Folie 6b springen. Zwei Klicks zeigen, wie sich die Bestellentscheidung in derselben Lagersituation nach 52’000 und 468’000 PPO-Schritten verändert. Die Datei funktioniert offline.
 
-**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Früheres Teams-Paket mit Film](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.8.0.zip)
+**[Alle Dokumente, Videos und Links](DOWNLOADS.md)** · **[Früheres Teams-Paket mit Film](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Teams-Paket.zip)** · [Gesamtprojekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.9.0.zip)
 
 **[Management Summary lesen](MANAGEMENT_SUMMARY.md)** · [Einseitiges PDF](dokumentation/Management_Summary.pdf) · [Prozessfilm laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Vorlesung und Code](dokumentation/Vorlesungsbezug.md)
 
@@ -68,7 +72,7 @@ Die frühere Studie mit 500 Jahren und der separate Materialversuch haben andere
 | Praxisfall | [44 Sekunden vom Bedarf aus OMP zur Entscheidung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Bestellprozess.mp4) · [Transfer aus acht Vorlesungswochen](dokumentation/Vorlesungsbezug.md) |
 | Frühere Filmfassung | [Achtminütiger Vortrag mit Lagerfilmen und animierten Diagrammen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag_8min.mp4) · ohne Ton für die eigene Moderation |
 | Teams-Aufnahme | [Skript mit Zeitmarken und Anleitung](vortrag/Sprechskript.md) · [PDF](vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Sprechskript.docx) |
-| Präsentation | [Manuell mit Animationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html) · [PDF mit Trainingsdemo](vortrag/Folien.pdf) · [Vortrag mit Zeitsteuerung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
+| Präsentation | [Manuell mit Animationen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html) · [PDF mit Trainingsdemo](vortrag/Folien.pdf) · [Vortrag mit Zeitsteuerung](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/vortrag/Vortrag.html) · [Bedienung](vortrag/) |
 | Interaktiver Vergleich | [Offline-Simulation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/heads/main/projekt/Simulation.html) · [Abschlussdaten](projekt/vergleich/) |
 | Technische Prüfung | [Testablauf](ANLEITUNG.md) · [Versuchsplan](projekt/README.md) · [3D-Szenen](medien/) |
 

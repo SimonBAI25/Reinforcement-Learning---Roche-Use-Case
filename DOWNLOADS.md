@@ -1,21 +1,27 @@
 # Packmittelplanung · Dokumente und Downloads
 
-## Bestellstrategien im Vergleich · 4.8
+## Animierter Vortrag und Skript · 4.9
 
-Die aktualisierte Folie 13b vergleicht drei Verfahren auf denselben 1’000 simulierten Jahren. Die praktische Empfehlung steht im [Management Summary](MANAGEMENT_SUMMARY.md) und auf S. 1, 10 und 14 des Berichts. Der [Trainingsnachweis](dokumentation/Trainingsnachweis.pdf) enthält auf S. 3 den Versuch zum Serviceziel. Unter «Bestellkosten prüfen» lässt sich die [Kostenrechnung](dokumentation/Serviceziel.md) interaktiv nachvollziehen.
+[Präsentation und Skript herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Klickpraesentation.zip) · [Skript direkt lesen](vortrag/Sprechskript.md) · [PDF-Folien](vortrag/Folien.pdf)
 
-- [Bestellvorschläge und 95-%-Test · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html) · [Methode und Ergebnisse](dokumentation/Serviceziel.md)
+Im Mittelpunkt stehen der Aufbau der Lernumgebung, der Nachweis des Trainings und drei Erkenntnisse zu zeitversetzten Folgen, Belohnung und Vergleichsregeln. Modelle und Ergebnisse entsprechen Version 4.8.
+
+## Bestellstrategien im Vergleich
+
+Folie 13b vergleicht drei Verfahren auf denselben 1’000 simulierten Jahren. Die praktische Empfehlung steht im [Management Summary](MANAGEMENT_SUMMARY.md) und auf S. 1, 10 und 14 des Berichts. Der [Trainingsnachweis](dokumentation/Trainingsnachweis.pdf) enthält auf S. 3 den Versuch zum Serviceziel. Unter «Bestellkosten prüfen» lässt sich die [Kostenrechnung](dokumentation/Serviceziel.md) interaktiv nachvollziehen.
+
+- [Bestellvorschläge und 95-%-Test · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Bestellvorschlag.html) · [Methode und Ergebnisse](dokumentation/Serviceziel.md)
 - [Neues PPO-Modell](projekt/ziel95/PPO95.zip) · [Gewichte überprüft](projekt/ziel95/wiederholung.txt) · [Jahresvergleich](projekt/ziel95/ergebnis.csv)
 - **Z** in der Präsentation öffnet Folie 13b. Das Trainingspaket enthält das neue Modell und den Kurztest. Der Bericht erläutert das Serviceziel auf Seite 14.
 
 ## Downloads und Trainingsnachweis
 
-- [Einfach erklärt und Trainingsnachweis als PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingsnachweis.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingsnachweis.docx)
-- [Prüfpaket mit Quellcode, Modellen und Daten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip) · [Anleitung](dokumentation/Weitertraining.md) · [Ausgabe der Wiederholung](projekt/fortsetzung/nachweis.txt)
-- [Interaktives Lager als einzelne HTML-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Lager.html) · [Nachtest mit sechs Verfahren](projekt/fortsetzung/ergebnis.csv) · [Alle Druckwechsel](projekt/fortsetzung/wechsel.csv)
-- [Präsentation mit Lager und Trainingsdemo](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html) · **L** für den Lagervergleich, **T** für die Trainingsdemo.
+- [Einfach erklärt und Trainingsnachweis als PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingsnachweis.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingsnachweis.docx)
+- [Prüfpaket mit Quellcode, Modellen und Daten](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingspaket.zip) · [Anleitung](dokumentation/Weitertraining.md) · [Ausgabe der Wiederholung](projekt/fortsetzung/nachweis.txt)
+- [Interaktives Lager als einzelne HTML-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Lager.html) · [Nachtest mit sechs Verfahren](projekt/fortsetzung/ergebnis.csv) · [Alle Druckwechsel](projekt/fortsetzung/wechsel.csv)
+- [Präsentation mit Lager und Trainingsdemo](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html) · **L** für den Lagervergleich, **T** für die Trainingsdemo.
 
-**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.8.0.zip)** · **[Früheres Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.8](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.8.0) · [Zur Projektübersicht](README.md)
+**[Gesamtes Projekt als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/archive/refs/tags/v4.9.0.zip)** · **[Früheres Teams-Paket als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Teams-Paket.zip)** · [Release 4.8](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/releases/tag/v4.9.0) · [Zur Projektübersicht](README.md)
 
 Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket enthält auch die Simulation, die animierten Folien, den Code, die trainierten Modelle und alle synthetischen Testergebnisse. Die ZIP-Dateien vor dem Öffnen entpacken.
 
@@ -23,18 +29,18 @@ Für die Beurteilung reichen die öffentlichen GitHub-Dateien. Das Gesamtpaket e
 
 | Unterlage | Lesen | Herunterladen |
 |---|---|---|
-| Management Summary · 1 Seite | [Kurzfassung auf GitHub](MANAGEMENT_SUMMARY.md) | [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Management_Summary.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Management_Summary.docx) |
-| Studienbericht · 14 Seiten | [PDF-Vorschau](dokumentation/Studienbericht.pdf) | [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Studienbericht.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Studienbericht.docx) |
-| Theorie aus acht Vorlesungswochen | [Vorlesungsseiten, Folien und Code](dokumentation/Vorlesungsbezug.md) | [Markdown](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Vorlesungsbezug.md) |
-| Ergebnisse und Prüfungen | [Versuchsplan](projekt/README.md) · [Anleitung](ANLEITUNG.md) | [Prüfprotokoll](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Pruefprotokoll.txt) |
+| Management Summary · 1 Seite | [Kurzfassung auf GitHub](MANAGEMENT_SUMMARY.md) | [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Management_Summary.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Management_Summary.docx) |
+| Studienbericht · 14 Seiten | [PDF-Vorschau](dokumentation/Studienbericht.pdf) | [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Studienbericht.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Studienbericht.docx) |
+| Theorie aus acht Vorlesungswochen | [Vorlesungsseiten, Folien und Code](dokumentation/Vorlesungsbezug.md) | [Markdown](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Vorlesungsbezug.md) |
+| Ergebnisse und Prüfungen | [Versuchsplan](projekt/README.md) · [Anleitung](ANLEITUNG.md) | [Prüfprotokoll](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Pruefprotokoll.txt) |
 
 ## Präsentation zum Weiterklicken
 
 Die Titelfolie benennt das Lernziel und die Praxisfrage. Das Fazit ordnet die Ergebnisse für einen möglichen Einsatz im Unternehmen ein.
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html)** und in einem aktuellen Browser öffnen. Alle Bilder, Animationen und Schriften sind in dieser einen Datei enthalten.
 
-[Präsentation, neutrales Skript, Bericht und Management Summary als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Klickpraesentation.zip) · [Modellstände](projekt/trainingsstaende/) · [PPO-Lauf prüfen](projekt/README.md#trainingsdemo-auf-folie-6b)
+[Präsentation, neutrales Skript, Bericht und Management Summary als ZIP](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Klickpraesentation.zip) · [Modellstände](projekt/trainingsstaende/) · [PPO-Lauf prüfen](projekt/README.md#trainingsdemo-auf-folie-6b)
 
 Mit **T** beginnt die Trainingsdemo auf Folie 6b. Zwei weitere Klicks zeigen den ersten geprüften und den ausgewählten Stand. Ein Klick, die Leertaste oder die rechte Pfeiltaste löst den nächsten Schritt aus. **F** öffnet das Vollbild, **R** wiederholt eine Animation und **A** wechselt zwischen Vortrag und Anhang. Die Folien wechseln ausschliesslich auf Eingabe. Die acht Minuten im Sprechskript dienen der Orientierung.
 
@@ -48,9 +54,9 @@ Das frühere [Teams-Paket](https://github.com/SimonBAI25/Reinforcement-Learning-
 
 | Datei | Wofür sie gedacht ist |
 |---|---|
-| [Sprechskript auf GitHub](vortrag/Sprechskript.md) · [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.docx) | Seite 1 erklärt die Teams-Aufnahme. Auf den Seiten 2 bis 5 stehen die Zeitmarken und der Text. Seite 6 beantwortet Rückfragen. |
-| [Vortrag · MP4 · 08:00](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag_8min.mp4) | In Teams das Videofenster teilen, das Mikrofon einschalten und zum Film sprechen. |
-| [Folien ansehen](vortrag/Folien.pdf) · [PDF laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Folien.pdf) | Die 21 Seiten enthalten die beiden Projektziele, den Stand der Trainingsdemo bei 468’000 Schritten und sechs Anhangfolien. |
+| [Sprechskript auf GitHub](vortrag/Sprechskript.md) · [PDF](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.pdf) · [Word](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.docx) | Seite 1 erklärt die Teams-Aufnahme. Auf den Seiten 2 bis 5 stehen die Zeitmarken und der Text. Seite 6 beantwortet Rückfragen. |
+| [Vortrag · MP4 · 08:00](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag_8min.mp4) | Archivfassung von Version 4.2. Das aktuelle Skript gehört zur Klickpräsentation. |
+| [Folien ansehen](vortrag/Folien.pdf) · [PDF laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Folien.pdf) | Die 25 Seiten enthalten 14 Hauptfolien, die Einschübe 6b und 13b sowie neun Anhangfolien für Rückfragen. |
 | [Zeitgesteuerte Fassung · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/vortrag/Vortrag.html) | Mit **F** ins Vollbild, mit **T** starten oder pausieren und mit **A** den Anhang öffnen. [Alle Tasten](vortrag/README.md) |
 | [Interaktive Simulation · HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.2.0/projekt/Simulation.html) | In «Abgabe · PPO und A2C» das «Beispiel aus dem Vortrag» wählen. Die erste Testwoche zeigt die Bestellwahrscheinlichkeiten und die Bewertung des Critics. |
 

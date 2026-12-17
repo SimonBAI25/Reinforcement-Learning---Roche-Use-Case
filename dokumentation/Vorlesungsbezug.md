@@ -6,20 +6,26 @@
 
 Ich wollte verstehen, wie aus einer betrieblichen Entscheidung eine Lernaufgabe wird. Im Simulator beobachtet der Agent unter anderem Bestand und Liefertermine, wählt eine Menge und erhält die negativen Wochenkosten als Belohnung. Das Beispiel auf den Folien 5 bis 6b zeigt, warum der Agent spätere Folgen einbeziehen muss.
 
-Mein zweites Ziel war zu prüfen, wie RL im Unternehmen die Disposition unterstützen könnte. Dazu vergleiche ich die Vorschläge der Agenten mit einfachen Bestellregeln. Die Folien 8 bis 14 zeigen, wie Kosten, Lieferfähigkeit und Ausschuss die Empfehlung beeinflussen. Der [Studienbericht](Studienbericht.pdf) greift beide Ziele auf den Seiten 1 und 10 auf.
+Mein zweites Ziel war zu prüfen, wie RL im Unternehmen die Disposition unterstützen könnte. Dazu vergleiche ich die Vorschläge der Agenten mit einfachen Bestellregeln. Die Folien 9 bis 14 zeigen, wie Kosten, Lieferfähigkeit und Ausschuss die Empfehlung beeinflussen. Der [Studienbericht](Studienbericht.pdf) greift beide Ziele auf den Seiten 1 und 10 auf.
 
 Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgestellten FHNW-Vorlesungen. Die [Folien](../vortrag/Folien.pdf) und der [Studienbericht](Studienbericht.pdf) verwenden dieselbe Beispielwoche wie die [Offline-Simulation](../projekt/Simulation.html). Die Kursunterlagen selbst werden nicht veröffentlicht.
 
 | Woche und PDF-Seiten | Theorie | Umsetzung oder Vergleich | Folien |
 |---|---|---|---|
-| 3 · 10, 15–20, 30–34 | MDP, Policy und modellfreies Lernen | [Zustand und Übergang](../projekt/inventory.py). Die simulierte Umgebung erzeugt Zustandsfolgen. Die Agenten lernen ohne eigenes Übergangsmodell. | 4, A1 |
+| 3 · 10, 15–20, 30–34 | MDP, Policy und modellfreies Lernen | [Zustand und Übergang](../projekt/inventory.py). Die simulierte Umgebung erzeugt Zustandsfolgen. Die Agenten lernen ohne eigenes Übergangsmodell. | 3–4, A1 |
 | 4 · 23–31, 39–46 | Banditen, Exploration und Exploitation | Eine Bestellung beeinflusst spätere Wochen. Das [Training](../projekt/train.py) zieht Aktionen aus der Policy. Der [Test](../projekt/review.py) nimmt ihr Maximum. | 4, 6b, 7 |
 | 6 · 18–23, 30–37 | State Value, Action Value, Monte Carlo und TD | Der [Critic](../projekt/lernbeispiel.py) schätzt die künftige Belohnung. Ein TD-Ziel nutzt zusätzlich eine Folgeschätzung, Monte Carlo den ganzen beobachteten Return. | 5, 6, A2 |
 | 7 · 26–33, 56–64 | Bellman-Rekursion, dynamische Programmierung und TD | Der [Rechenweg](../projekt/vergleich/lernbeispiel.csv) stellt Belohnung und abgezinsten Folgewert der bisherigen Erwartung gegenüber. Die Übergangsmatrix wird nicht tabelliert. | 6, A2 |
-| 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, A3 |
-| 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 4, 5, A1 |
-| 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 11 |
-| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 12–13, A2–A4 |
+| 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, 8, A3 |
+| 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 3–5, A1 |
+| 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 10 |
+| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 11–13, A2–A4 |
+
+## Drei Fragen nach dem Training
+
+1. **Wie lernt der Agent aus späteren Folgen?** In der ersten Messwoche sind die Kosten der zwei Bestellungen identisch. In Woche fünf liegen 20’000 Schachteln mehr im zweiten Lager. Die Folien 5 und 6 und die Rechnung in A2 zeigen, warum der Critic den nächsten Zustand einbezieht.
+2. **Was beweist das Training?** Im [Beispiel auf Folie 8](../projekt/fortsetzung/nachweis.txt) lassen sich die Gewichte reproduzieren. Erst der Test gegen eine Prognoseregel auf Folie 9 prüft den wirtschaftlichen Nutzen. A8 zeigt die Unsicherheit der Kostendifferenz.
+3. **Was belohnen wir?** Im [Weitertraining](Weitertraining.md) ändert sich die Strafe für Ausschuss. Im Test rechnen alle mit gleichen Preisen. Der Zielkonflikt zwischen Material und Lieferfähigkeit führt zum nächsten Versuch.
 
 ## Serviceziel auf Folie 13b
 

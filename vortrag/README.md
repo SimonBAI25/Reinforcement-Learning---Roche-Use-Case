@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -18,38 +18,46 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 | Pos1 oder Ende | Zum Titel oder zum Fazit springen |
 | A | Methodenanhang öffnen und zur gleichen Stelle im Vortrag zurückkehren |
 
-Die 14 Hauptfolien und die beiden Einschübe 6b und 13b enthalten zusammen 55 Schritte. Auf der Schlussfolie endet der Vortrag. Die sechs Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
+Die 14 Hauptfolien und die beiden Einschübe 6b und 13b enthalten zusammen 55 Schritte. Auf der Schlussfolie endet der Vortrag. Die neun Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
 
 Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
 
-## Lernziel und Praxisfrage
+## Was ich gemacht und gelernt habe
 
-Auf der Titelfolie erscheinen mit der Lagerfahrt beide Ziele. Wie lernt der Agent aus den Folgen einer Bestellung? Wann rechtfertigt sein Nutzen im Unternehmen den Aufwand? Die Demo zeigt die Lernschritte. Das Fazit greift beide Fragen auf und schlägt vor, die Bestellmengen des Agenten bei gleicher Lieferfähigkeit mit denen einer einfachen Prognoseregel zu vergleichen.
+| Beginn | Folien | Leitfrage |
+|---|---|---|
+| 00:00 | 1–4 | Wie wird eine Bestellung zu einer Lernaufgabe in Gymnasium? |
+| 01:49 | 5–6b | Wie lernt die Policy, wenn die Lieferung erst vier Wochen später eintrifft? |
+| 03:30 | 7–8 | Welcher Modellstand war der beste und wie prüfe ich das Training? |
+| 04:23 | 9–10 | Was ändert sich, wenn die Vergleichsregel stärker oder der Forecast schlechter wird? |
+| 05:19 | 11–13 | Welche Folgen hat eine höhere Strafe für Ausschuss? |
+| 06:40 | 13b | Hilft PPO, wenn es nur die Bestellgrenze anpasst? |
+| 07:20 | 14 | Welche drei Erkenntnisse nehme ich in einen Praxistest mit? |
 
-Die [PDF-Folien](Folien.pdf) enthalten 14 Hauptfolien, die Trainingsdemo 6b, das Serviceziel 13b und sechs Anhangseiten. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
+Die [PDF-Folien](Folien.pdf) zeigen den letzten Schritt jeder Folie. Im Anhang erklären A1 bis A6 die Methoden. A7 bis A9 enthalten die Prognosefehler, die Unsicherheit des Kostenvergleichs und die Reserve. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
 
-## Trainingsdemo in 25 Sekunden
+## Trainingsdemo in 30 Sekunden
 
-[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
-| 03:13 | Nach Folie 6 weiterklicken oder T drücken | Alle Mengen sind fast gleich wahrscheinlich. Das untrainierte Netz wählt 40’000 Stück. |
-| 03:21 | Weiter | Nach 52’000 Schritten wählt das Netz 60’000 Stück. Der Bestand ändert sich erst beim Wareneingang in Woche 5. |
-| 03:28 | Weiter | Nach 468’000 Schritten entfallen 98.42 % auf diese Menge. Das Modell hat die niedrigsten mittleren Validierungskosten. |
-| 03:38 | Weiter zu Folie 7 | Training, Validierung und Test unterscheiden. |
+| 03:00 | Nach Folie 6 weiterklicken oder T drücken | Alle Mengen sind fast gleich wahrscheinlich. Das untrainierte Netz wählt 40’000 Stück. |
+| 03:09 | Weiter | Nach 52’000 Schritten wählt das Netz 60’000 Stück. Der Bestand ändert sich erst beim Wareneingang in Woche 5. |
+| 03:17 | Weiter | Nach 468’000 Schritten entfallen 98.42 % auf diese Menge. Das Modell hat die niedrigsten mittleren Validierungskosten. |
+| 03:30 | Weiter zu Folie 7 | Training, Validierung und Test unterscheiden. |
 
 Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückstand in Woche 4. Die linke Kurve zeigt die Wahrscheinlichkeit **einer Aktion in einer festen Situation**. Für den Vergleich der Verfahren zählen die Jahresergebnisse. [Daten und Prüfablauf](../projekt/README.md#trainingsdemo-auf-folie-6b)
 
-## Lagervergleich ab 05:50
+## Lagervergleich ab 05:44
 
-Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Lager.html).
+Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Lager.html).
 
-Folien 8 bis 10 zeigen die ursprünglichen 500 Testjahre. Folie 11 prüft einen systematisch zu tiefen Forecast. Die Folien 12 und 13 zeigen ausschliesslich den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip).
+Folie 9 zeigt die ursprünglichen 500 Testjahre. Folie 10 prüft einen systematisch zu tiefen Forecast in einem separaten Test. Die Folien 11 bis 13 zeigen den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingspaket.zip).
 
-## Serviceziel ab 06:47
+## Serviceziel ab 06:40
 
-**Z** zeigt zuerst die bisherige Reserve auf Folie 13b. Beim ersten Klick erscheint PPO. Der Ausschuss sinkt um 7.0 %, die Lagerkosten um 6.6 %. Beim zweiten Klick erscheint Regel 95. Sie spart gegenüber PPO jährlich CHF 709 und 3’414 Schachteln. Beim dritten Klick den Unterschied zwischen Mittelwert und einzelnen Jahren erklären. Der Schieberegler «Bestellkosten prüfen» in der Demo ist für Rückfragen nach dem Vortrag gedacht. Bei 07:27 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html)
+**Z** zeigt zuerst die bisherige Reserve auf Folie 13b. Beim ersten Klick erscheint PPO. Der Ausschuss sinkt um 7.0 %, die Lagerkosten um 6.6 %. Beim zweiten Klick erscheint Regel 95. Sie spart gegenüber PPO jährlich CHF 709 und 3’414 Schachteln. Beim dritten Klick den Unterschied zwischen Mittelwert und einzelnen Jahren erklären. Der Schieberegler «Bestellkosten prüfen» in der Demo ist für Rückfragen nach dem Vortrag gedacht. Bei 07:20 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Bestellvorschlag.html)
 
 ## Frühere Fassung mit Zeitsteuerung
 
@@ -91,7 +99,11 @@ Das frühere Teams-Paket enthält das zum Film passende Skript der Version 4.2. 
 
 ## Wo die Theorie sichtbar wird
 
-Die zweite Folie illustriert den Bedarf aus OMP, die Einschätzung des Bestellers und das Lager. Die Folien 3 bis 6 verwenden die erste Messwoche aus [lernbeispiel.csv](../projekt/vergleich/lernbeispiel.csv). Folie 6b wiederholt diese Entscheidung mit gespeicherten Modellständen. Folie 7 zeigt die Validierungskosten pro Prüfzeitpunkt für den Modellstart 742. Für die frühere Fassung mit Zeitsteuerung gelten die ursprünglichen Foliennummern. Im neuen Klickvortrag zeigt Folie 12 den Vergleich zweier Modelle.
+Auf den Folien 3 und 4 wird die Lagerentscheidung als Markov-Entscheidungsprozess modelliert. Die Folien 5 bis 6b verwenden die [erste Messwoche](../projekt/vergleich/lernbeispiel.csv) und [drei gespeicherte Zustände des Modells](../projekt/vergleich/trainingsdemo.json). Die 98.42 % sind die Wahrscheinlichkeit einer Aktion bei einer bestimmten Beobachtung.
+
+Folie 7 trennt Training, Validierung und Test. Auf Folie 8 zeigt die Farbskala die Differenz der Gewichte in der ersten Actor-Schicht zwischen [Initialisierung](../projekt/trainingsstaende/stand_000000.zip) und [468’000 Schritten](../projekt/trainingsstaende/stand_468000.zip). Jede Spalte entspricht einem Neuron und jede Zeile einem Eingabemerkmal. Die Zahl der veränderten Parameter bezieht sich auf das gesamte Netz. Das [Prüfprotokoll](../projekt/fortsetzung/nachweis.txt) dokumentiert die Wiederholung mit identischen Zufallszahlen.
+
+Auf den Folien 11 bis 13 wird die Belohnung variiert. Folie 13b ändert den Aktionsraum und die Zielsetzung. Die frühere Fassung mit Zeitsteuerung behält ihre ursprünglichen Foliennummern.
 
 [Vorlesungsbezug mit PDF-Seiten und Code](../dokumentation/Vorlesungsbezug.md) · [Studienbericht](../dokumentation/Studienbericht.pdf) · [3D-Szenen](../medien/)
 

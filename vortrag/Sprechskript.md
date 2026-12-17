@@ -1,8 +1,8 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
-Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Du steuerst die Animationen selbst. Sechs Anhangfolien sind für Rückfragen vorgesehen.
+Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Der Vortrag führt vom simulierten Lager über das Training zur Entscheidung für einen Praxistest.
 
 ### Präsentation vorbereiten
 
@@ -10,11 +10,11 @@ Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Du steuerst die 
 
 Mit F schaltest du ins Vollbild. Ein Klick auf die Folie, die Leertaste oder der rechte Pfeil löst den nächsten Schritt aus. Mit dem linken Pfeil gehst du zurück. R wiederholt die Animation. Mit A wechselst du zum Anhang und wieder zurück.
 
-### Trainingsdemo und Lager proben
+### Die drei Versuche proben
 
 T startet die Trainingsdemo. Mit L springst du zum Lager. Klicke jeweils zweimal weiter. Z zeigt auf Folie 13b die bisherige Reserve. Drei Klicks ergänzen PPO, Regel 95 und das Fazit. Mit Pos1 kehrst du zum Beginn zurück.
 
-Kontrolliere die Zeitmarken. Die Trainingsdemo beginnt bei 03:13, das Lager bei 05:50, der Test zum Serviceziel bei 06:47 und das Fazit bei 07:27.
+Zeitkontrolle für die Probe. Um 03:00 beginnt die Trainingsdemo, um 04:23 der Kostenvergleich und um 05:44 die Lagerszene. Das Serviceziel folgt bei 06:40, das Fazit bei 07:20.
 
 ### Aufnahme in Microsoft Teams
 
@@ -22,151 +22,151 @@ Kontrolliere die Zeitmarken. Die Trainingsdemo beginnt bei 03:13, das Lager bei 
 
 2. Wähle «Weitere Aktionen», «Aufzeichnen und transkribieren» und «Aufzeichnung starten». Die Bezeichnungen und Aufnahmerechte hängen von der Teams-Version und deiner Organisation ab.
 
-3. Warte auf den Aufnahmehinweis. Klicke auf den Titel, starte deine Stoppuhr und beginne zu sprechen. Achte beim Wechsel auf das erste Stichwort der nächsten Folie. Die Präsentation bleibt auf der Schlussfolie stehen.
+3. Warte auf den Aufnahmehinweis. Starte deine Stoppuhr, beginne zu sprechen und klicke einmal auf den Titel. Pro Folie zählen die Hinweise nur die Klicks innerhalb der Folie. Ein weiterer Klick bringt dich zur nächsten Folie.
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Nimm vorab eine kurze Probe mit beiden Animationen auf. Die Zeitmarken gelten für die manuelle Präsentation 4.8.
+Plane für die Animationen kurze Pausen ein. Die 8 Minuten sind ein Richtwert. Falls du bei 06:40 im Rückstand bist, nenne auf Folie 13b nur das Ziel und den Vergleich mit Regel 95.
 
-## Vom Blindflug zur Entscheidung
+## Was ich gebaut und ausprobiert habe
 
-### 00:00–00:17 · 01 · Bestellen im Blindflug?
+### 00:00–00:23 · 01 · Bestellen im Blindflug?
 
-*Auf den Titel klicken. Während der Lagerfahrt zuerst das Lernziel, dann die Praxisfrage nennen.*
+*Ein Klick startet die Lagerfahrt. Nach dem ersten Satz kurz innehalten.*
 
-Warum bestellen wir manchmal nach Gefühl, obwohl ein Forecast vorliegt? Ich wollte Reinforcement Learning an einem konkreten Beispiel verstehen und prüfen, wie und wann es sich im Unternehmen sinnvoll einsetzen lässt.
+Wer Verpackungen bestellt, muss sich heute festlegen, obwohl der genaue Bedarf erst Wochen später feststeht. Ich wollte Reinforcement Learning verstehen und herausfinden, ob ein lernender Agent den Einkauf dabei unterstützen kann. Dazu habe ich ein Lager simuliert.
 
-### 00:17–00:57 · 02 · Wie heute bestellt wird
+### 00:23–00:50 · 02 · Wie viel soll ich heute bestellen?
 
-*Nach dem Besteller mit dem nächsten Klick die Rollenbahn zeigen.*
+*Zweimal klicken. Bei «später» den Verbrauch zeigen, beim neuen Aufdruck die Rollenbahn.*
 
-Nehmen wir einen Besteller, der bedruckte Faltschachteln beschafft. Eine seiner Grundlagen ist der geplante Bedarf aus OMP. Für eine Woche im nächsten Monat sieht er hier rund zwanzigtausend Stück. Er prüft den Lagerbestand und die offenen Bestellungen. Doch wie verlässlich war der Forecast bisher? Ohne diese Kennzahl muss er die Reserve selbst einschätzen. Die Druckerei liefert erst in drei bis fünf Wochen. Wechselt dann der Aufdruck, kann der Rest der alten Version wertlos werden.
+Stellen wir uns vor, wir brauchen bedruckte Schachteln. Die Lieferung dauert drei bis fünf Wochen. Im Beispiel meldet das Planungssystem OMP rund zwanzigtausend Stück für Woche fünf. Später brauchen wir nur knapp dreizehntausend. Wechselt der Aufdruck, werden die übrigen alten Schachteln unbrauchbar. Das ist Ausschuss. Wie bestellen wir trotz dieser Unsicherheit?
 
-### 00:57–01:33 · 03 · Wie gut war der Forecast?
+### 00:50–01:20 · 03 · Ein digitales Lager zum Üben
 
-*Erst Plan und Verbrauch für Woche 5 vergleichen, dann den Blick auf die Kurve lenken.*
+*Den Pfeilen folgen. Bei «Agent», «bestellt» und «Kosten» je einmal klicken.*
 
-Ich trenne zwei Fragen. Die erste ist, wie gut der Plan war. In meinem simulierten Beispiel stehen den zwanzigtausend geplanten Schachteln später knapp dreizehntausend tatsächlich benötigte gegenüber. Über alle Testjahre addiere ich die absoluten Fehler und teile sie durch den Gesamtbedarf. Das ergibt den WAPE. Vier Wochen im Voraus liegt er bei fast siebenunddreissig Prozent. Die zweite Frage lautet, wie viel man bei dieser Unsicherheit bestellen sollte. Hier setzt Reinforcement Learning an.
+In Python habe ich mit Gymnasium ein Lager nachgebaut. Die Daten sind künstlich. Der Agent ist der digitale Besteller. Er sieht den Plan und bestellt eine Menge. Das Lager berechnet die Kosten und zeigt ihm die nächste Woche. So habe ich in zwanzig Lagern parallel zwei Verfahren aus der Vorlesung trainiert, A2C und PPO.
 
-### 01:33–02:08 · 04 · Was der Agent entscheiden kann
+### 01:20–01:49 · 04 · Was muss der Agent wissen?
 
-*Den Weg vom Lager über die Bestellmenge zur Rückmeldung verfolgen.*
+*Drei Klicks für Prognose, Bestellmengen und Rückmeldung.*
 
-In der Vorlesung haben wir solche Folgen von Entscheidungen als Markov-Entscheidungsprozess kennengelernt. Der Agent braucht dafür mehr als den heutigen Lagerbestand. Es macht einen Unterschied, ob eine offene Lieferung nächste Woche oder in einem Monat eintrifft. Der Agent sieht deshalb auch die Liefertermine, fünf Prognosewerte und die Warnung vor einem Druckwechsel. Er wählt eine von sieben Bestellmengen. Nach dem Verbrauch meldet der Simulator die Kosten und den neuen Zustand zurück.
+Zwei Lager können gleich voll sein. Beim einen steht morgen ein Lastwagen vor der Tür, beim anderen kommt wochenlang nichts. Deshalb braucht der Agent auch Liefertermine und Prognosen. Jede Woche wählt er eine von sieben Mengen, auch null. So wird aus dem Markov-Entscheidungsprozess der Vorlesung eine konkrete Bestellaufgabe.
 
-## Wie PPO die Bestellmenge lernt
+## Wie der Agent aus Erfahrung lernt
 
-### 02:08–02:41 · 05 · Eine Woche im Modell
+### 01:49–02:18 · 05 · Warum eine Woche zu kurz ist
 
-*Dasselbe Testjahr bis 6b. Bestellung und späteren Wareneingang unterscheiden.*
+*Kurz fragen und warten. Dann Kosten, Bestand und den Unterschied einblenden.*
 
-Schauen wir uns die erste Messwoche an. Der PPO-Agent bestellt sechzigtausend Stück. Diese Menge kommt erst in Woche fünf. Nach dem aktuellen Verbrauch bleiben rund achtundzwanzigtausendsechshundert Stück übrig. Die Bestellung kostet achthundert Franken, die Lagerung rund vierhundertdreissig. Es gibt weder Rückstand noch Ausschuss. Der Simulator macht daraus eine negative Belohnung. Um zu beurteilen, ob sich die Bestellung lohnt, müssen wir auch die kommenden Wochen berücksichtigen.
+Was würden Sie bestellen, vierzigtausend oder sechzigtausend? In der ersten Woche kosten beide Varianten genau gleich viel. Wir zahlen für die Bestellung und für das, was schon im Lager liegt. Erst vier Wochen später liegen rechts zwanzigtausend Schachteln mehr. Der Agent muss also auch die späteren Folgen seiner Entscheidung berücksichtigen.
 
-### 02:41–03:13 · 06 · Wie der Agent lernt
+### 02:18–03:00 · 06 · Wie Actor und Critic zusammenarbeiten
 
-*Actor, Critic und TD-Fehler nacheinander zeigen. Dann zu Folie 6b wechseln.*
+*Erst den Actor zeigen. Mit drei Klicks Critic, TD-Fehler und PPO ergänzen.*
 
-Der Actor verteilt die Wahrscheinlichkeit auf sieben Bestellmengen. Hier bevorzugt er sechzigtausend Stück. Der Critic schätzt, was uns die aktuelle Lage langfristig kostet. Die Rückmeldung und der neue Schätzwert fallen zusammen etwas besser aus als erwartet. Das ergibt einen positiven TD-Fehler. Aus solchen Signalen lernt der Agent. PPO nutzt die Erfahrungen mehrfach und begrenzt mit Clipping den Anreiz für grosse Änderungen.
+Wie lernt der Agent ohne Musterlösung? Seine Strategie heisst Policy. Der Actor gibt jeder Menge eine Wahrscheinlichkeit. So probiert er im Training auch weniger naheliegende Mengen aus. Der Critic schätzt, wie gut die Lage langfristig ist. Nach einer Woche fällt die Bilanz samt Ausblick etwas besser aus als erwartet. Diese Abweichung heisst TD-Fehler. Mengen, die wiederholt besser abschneiden als erwartet, werden tendenziell wahrscheinlicher. PPO dämpft mit Clipping den Anreiz für sehr grosse Änderungen.
 
-### 03:13–03:38 · 06b · Wie verändert sich die Bestellung?
+### 03:00–03:30 · 06b · Was PPO gelernt hat
 
-*03:13 Start. 03:21 Klick auf 52’000. 03:28 Klick auf 468’000. 03:38 weiter zu Folie 7.*
+*03:00 Start. 03:09 erster Klick. 03:17 zweiter Klick. Bei 03:30 weiter.*
 
-Das sind gespeicherte Modellstände aus echtem Training in einem simulierten Lager. Anfangs wählt der Agent vierzigtausend Stück. Nach zweiundfünfzigtausend Schritten bestellt er sechzigtausend. Erst in Woche fünf kommt die grössere Lieferung an. Beim ausgewählten Modell bevorzugt er in dieser Lage sechzigtausend Stück mit rund achtundneunzig Prozent.
+Hier sehen Sie drei gespeicherte Modellstände in genau derselben Situation. Anfangs sind alle Mengen fast gleich wahrscheinlich. Nach dem ersten Trainingsabschnitt liegt die grosse Bestellung vorne. Später entfallen über achtundneunzig Prozent auf sechzigtausend Stück. Diese Zahl sagt, wie stark der Agent die Menge bevorzugt. Wie genau der Forecast ist, bleibt eine eigene Frage.
 
-### 03:38–04:00 · 07 · Wie ich die Verfahren vergleiche
+### 03:30–03:57 · 07 · Warum ich einen Zwischenstand wählte
 
-*Trainingsjahre und Validierung zeigen. Dann auf die 500 Testjahre wechseln.*
+*Zwei Klicks. Auf die markierten Punkte und dann auf die 500 Testjahre zeigen.*
 
-Für PPO und A2C gab es je drei Trainingsläufe mit zehntausend simulierten Jahren. Vierzig weitere Jahre dienten der Modellauswahl. Danach habe ich die Modelle eingefroren. Alle fünf Verfahren mussten sich auf denselben fünfhundert neuen Bedarfspfaden bewähren.
+Pro Verfahren gab es drei Starts mit je zehntausend simulierten Jahren. Auf vierzig separaten Jahren habe ich die Zwischenstände verglichen. Hier war PPO schon vor Trainingsende am günstigsten. Länger üben hilft also nicht immer. Erst danach kamen fünfhundert neue Jahre für den fairen Vergleich.
 
-## Was kostet eine bessere Versorgung?
+## Wie ich das Training geprüft habe
 
-### 04:00–04:37 · 08 · Kosten und Ausschuss im Jahresvergleich
+### 03:57–04:23 · 08 · Wie ich das Training nachweise
 
-*Zuerst die günstigste Regel, dann die Spalte mit dem Ausschuss zeigen.*
+*Ein Feld steht für ein Gewicht. Parameterzahl, Wiederholung und Kostenfrage einblenden.*
 
-Über fünfhundert Testjahre ist die Prognoseregel im Mittel am günstigsten. Sie kostet rund fünfundsechzigtausenddreihundert Franken pro Jahr. PPO liegt knapp fünfhundert Franken darüber. Die feste Bestellregel ist viel teurer, wirft aber am wenigsten weg. Das erklärt sich durch die kleineren Vorräte. Wer wenig auf Lager hat, hat beim Druckwechsel wenig zu entsorgen. Dafür fehlt häufiger Material für die Produktion.
+Jedes farbige Feld zeigt, wie sich eine Verbindung im Netz verändert hat. Insgesamt haben sich fast alle Parameter verändert. Beim erneuten Training mit denselben Zufallszahlen stimmten die Gewichte an allen vierzehn Prüfpunkten überein. Damit ist das Training nachvollziehbar. Aber spart die Strategie auch Geld?
 
-### 04:37–05:05 · 09 · Wie sicher ist der Unterschied?
+### 04:23–04:56 · 09 · Welche Regel muss der Agent schlagen?
 
-*Auf den Nullpunkt und die Intervalle zeigen.*
+*Zuerst die feste Regel. Dann die beiden Agenten und zuletzt die Prognoseregel zeigen.*
 
-Wie sicher ist dieser Kostenunterschied? Ich vergleiche immer zwei Verfahren im selben Jahr. Aus diesen Jahrespaaren ziehe ich zehntausend neue Stichproben. Die Spanne für PPO reicht von einem kleinen Vorteil bis zu Mehrkosten. Deshalb ist offen, ob PPO wirklich günstiger oder teurer ist als die einfache Prognoseregel.
+Hätte ich nur die feste Bestellregel getestet, wäre mein Urteil schnell gefallen. PPO spart im Vergleich fast sechzehntausend Franken pro Jahr. Doch eine einfache Regel kann ebenfalls die Prognose und die Lieferzeit nutzen. Gegen diese Regel kostet PPO im Mittel knapp fünfhundert Franken mehr. Die Differenz ist statistisch unsicher. Mein Fazit hängt also entscheidend davon ab, womit ich den Agenten vergleiche.
 
-### 05:05–05:31 · 10 · Wann sich eine Reserve lohnt
+### 04:56–05:19 · 10 · Was ein verzerrter Plan verändert
 
-*Die Zielgrenze von 95 Prozent als Studienannahme benennen.*
+*Beim Wort «senke» klicken. Danach die feste Regel hervorheben.*
 
-Wenn die Produktion zuverlässig beliefert werden muss, hilft eine zusätzliche Reserve. Damit lässt sich der Bedarf in knapp siebenundneunzig Prozent der Bedarfswochen vollständig decken. Die Reserve kostet allerdings rund zweitausendsiebenhundertfünfzig Franken mehr im Jahr. Und bei einem Druckwechsel bleibt mehr übrig.
+In einem separaten Test senke ich alle Prognosen um zwanzig Prozent. Der Bedarf bleibt gleich. Jetzt gewinnt die feste Regel, weil sie keine Prognose braucht. Meine Lehre daraus ist, alte Planstände mit dem tatsächlichen Verbrauch zu vergleichen.
 
-## Weitertraining und Druckwechsel
+## Was ich aus zwei weiteren Versuchen lerne
 
-### 05:31–05:50 · 11 · Was ein verzerrter Plan verändert
+### 05:19–05:44 · 11 · Was passiert, wenn Ausschuss stärker zählt?
 
-*Den Stresstest vom Ergebnis der 500 Jahre abgrenzen.*
+*Erst die Zusatzstrafe zeigen, dann die beiden gleichen Preise im Test.*
 
-Was, wenn der Plan systematisch zu tief liegt? In einem separaten Versuch senke ich die Prognose um zwanzig Prozent. Der tatsächliche Bedarf bleibt gleich. Jetzt gewinnt die feste Regel. Deshalb sollten wir die Planqualität regelmässig messen.
+Für den zweiten Versuch habe ich dasselbe PPO-Modell mit verschiedenen Belohnungen weitertrainiert. Grundsätzlich gibt es für Kosten Minuspunkte. In der Materialvariante habe ich für weggeworfene Schachteln zusätzliche Punkte abgezogen. Im Test rechne ich wieder für alle mit denselben Preisen. Was ändert sich im Lager?
 
-### 05:50–06:19 · 12 · Zwei Lager vor dem Druckwechsel
+### 05:44–06:08 · 12 · Zwei Lager vor dem Druckwechsel
 
-*Beim Verbrauch und beim Wechsel je einmal klicken.*
+*05:44 Lager. Bei «Produktion» klicken. Beim Wechsel erneut klicken und die Szene auslaufen lassen.*
 
-Kann PPO lernen, weniger wegzuwerfen? Ich habe drei Varianten weitertrainiert. Bei zwei davon zählt Abfall stärker. Rechts liegt durch frühere Entscheidungen weniger auf Lager. Beide liefern die benötigten Schachteln. Beim neuen Aufdruck werden die Reste unbrauchbar. Rechts entsorgen wir in diesem Beispiel zwanzigtausend Stück weniger. Andere Wechsel können anders ausgehen.
+Links sehen wir den bisherigen Agenten. Rechts hat das Materialmodell weniger Vorrat aufgebaut. Beide beliefern die Produktion in dieser Woche vollständig. Jetzt wechselt der Aufdruck. Rechts landen zwanzigtausend Schachteln weniger im Ausschuss. Das ist eine einzelne Woche. Hält der Vorteil über viele Jahre?
 
-### 06:19–06:47 · 13 · Der Preis für weniger Ausschuss
+### 06:08–06:40 · 13 · Was weniger Ausschuss kostet
 
-*Kostenmodell, Materialmodell und abschliessend die Unterschiede einblenden.*
+*PPO Kosten und PPO Material ergänzen. Beim dritten Klick auf die drei Unterschiede zeigen.*
 
-In tausend neuen Jahren spart das Materialmodell gegenüber dem bisherigen PPO dreizehn Prozent Ausschuss. Dafür steigen die jährlichen Kosten um rund sechzehnhundert Franken. Die Lieferfähigkeit fällt auf neunzig Prozent. Das wäre problematisch, wenn wir mindestens fünfundneunzig Prozent der Bedarfswochen vollständig beliefern wollen. Also habe ich die Aufgabe verändert.
+Dafür habe ich tausend neue Jahre ausgewertet. Schon das Weitertraining mit den üblichen Kosten reduziert den Ausschuss. Mit der Zusatzstrafe sinkt er gegenüber dem ursprünglichen Modell um dreizehn Prozent. Allerdings steigen die Kosten und die Lieferfähigkeit sinkt um gut zwei Prozentpunkte. Heute würde ich schon vor dem Training festlegen, wie zuverlässig wir liefern müssen.
 
-### 06:47–07:27 · 13b · Was bringt PPO im Vergleich?
+### 06:40–07:20 · 13b · Hilft PPO bei einem festen Serviceziel?
 
-*Reserve zeigen. Dann PPO, Regel 95 und zuletzt die Jahreszahlen einblenden.*
+*06:40 Reserve. Bei «PPO» klicken, danach Regel 95 zeigen. Zuletzt die Jahreszahlen einblenden.*
 
-Jetzt berechnet eine Regel, wann bestellt wird. PPO darf die Reserve anpassen. Gegenüber der bisherigen Reserve spart es sieben Prozent Ausschuss und rund siebenhundertfünfzig Franken im Jahr. Die Lieferfähigkeit sinkt auf gut fünfundneunzig Prozent. Ich habe auch eine einfache Regel auf dasselbe Ziel abgestimmt. Sie spart gegenüber PPO nochmals siebenhundertneun Franken und rund dreitausendvierhundert Schachteln. Beide erreichen das Ziel im Durchschnitt. PPO schafft es aber nur in sechshundertfünf von tausend Jahren.
+Mein dritter Versuch hatte deshalb ein klares Ziel. In mindestens fünfundneunzig Prozent der Bedarfswochen soll alles sofort verfügbar sein. Jetzt darf PPO nur die Bestellgrenze einer bestehenden Regel verschieben. Als Vergleich habe ich eine einfache Regel auf dasselbe Ziel abgestimmt. Beide schaffen es im Mittel über tausend weitere Jahre. Regel 95 kostet jährlich rund siebenhundert Franken weniger und spart gut dreitausend Schachteln. In einzelnen Jahren verfehlen beide das Ziel.
 
-### 07:27–08:00 · 14 · Was ich gelernt habe
+### 07:20–08:00 · 14 · Was ich aus den Versuchen mitnehme
 
-*Auf die Praxisfrage vom Anfang zurückkommen. Beim letzten Klick zur Kamera schauen.*
+*Drei Klicks. Bei «Zweitens», «Drittens» und «Praxistest» weiterklicken. Den Schlusssatz in die Kamera sprechen.*
 
-Was nehme ich mit? PPO bestellt seltener. Die zusätzlichen Lagerkosten sind aber höher als die Einsparung. Im Unternehmen würde ich für einen Artikel frühere OMP-Prognosen mit dem tatsächlichen Bedarf vergleichen. Dann würde ich Regel fünfundneunzig testen und PPO parallel Vorschläge machen lassen. Bei Druckwechseln würde ich besonders auf die Reste achten. Der Besteller entscheidet.
+Was nehme ich aus dem Projekt mit? Erstens muss ich dem Agenten Zeit geben, die Folgen einer Bestellung zu erleben. Zweitens beeinflusse ich mit der Belohnung, welche Kompromisse er eingeht. Drittens braucht jedes lernende System eine gute Vergleichsregel. Für einen Praxistest würde ich deshalb mit Regel 95 beginnen. PPO würde parallel Bestellvorschläge machen. Mit echten Daten könnten wir dann prüfen, wo PPO hilft. Die Entscheidung bleibt beim Besteller.
 
 ## Fragen nach dem Vortrag
 
-Diese Antworten gehören nicht zu den acht Minuten. Die Anhangfolien A1 bis A6 helfen bei fachlichen Nachfragen.
+Zusatzmaterial für Fragen. A1 bis A6 erklären die Theorie. A7 bis A9 zeigen Prognosefehler, statistische Unsicherheit und die Kosten der Reserve.
 
 ### Warum überhaupt Reinforcement Learning?
 
-Die heutige Aktion verändert den Bestand erst später. Die günstigste Entscheidung für eine einzelne Woche kann später einen Engpass auslösen. Ein lernendes Verfahren kann über mehrere Wochen abwägen. Ob sich der Aufwand lohnt, muss der Vergleich mit einer guten Regel zeigen.
+Eine Bestellung verändert den späteren Lagerbestand. Der Agent lernt, die Summe heutiger und abgezinster künftiger Belohnungen zu erhöhen. Bei uns sind das negative Kosten. Der Vergleich mit einer guten Regel zeigt, ob der Aufwand sinnvoll ist.
 
 ### Lernt das System einen besseren Forecast?
 
-Nein. Der Plan ist eine Eingabe. WAPE und Bias zeigen historische Fehler je Horizont. Das Netz lernt eine Bestellregel unter dieser Unsicherheit. Ein besserer Forecast bräuchte ein eigenes Prognosemodell.
+Der Plan ist eine Eingabe. Die Policy ordnet einer Lagersituation Wahrscheinlichkeiten für die Bestellmengen zu. Für den Test wählt der Agent die wahrscheinlichste Menge. Die Prognosegüte messe ich separat mit früheren Planständen und dem späteren Bedarf.
 
 ### Was ist der Unterschied zwischen PPO und A2C?
 
-Beide nutzen einen Actor und einen Critic. A2C aktualisiert das Modell synchron mit neu gesammelten Erfahrungen. PPO verwendet die Daten für mehrere Optimierungsschritte und begrenzt den Anreiz für grosse Änderungen der Aktionswahrscheinlichkeiten.
+A2C steht für Advantage Actor-Critic. Es nutzt synchron gesammelte Erfahrungen. PPO heisst Proximal Policy Optimization. Es nutzt dieselben neuen Erfahrungen für mehrere Updates. Clipping dämpft den Anreiz für sehr grosse Änderungen. Es garantiert keine feste Grenze.
 
 ### Warum gibt es im Bericht mehrere Kostenniveaus?
 
-Folien 8 bis 10 verwenden 500 Jahre. Folie 11 ist ein Stresstest. Die Werte auf 12 und 13 stammen aus einem ersten Nachtest, jene auf 13b aus einem zweiten. Die 13 % auf Folie 13 und die 7 % auf Folie 13b haben unterschiedliche Vergleichsmodelle.
+Folie 9 zeigt den ersten Test mit 500 Jahren. Folie 10 ist ein separater Stresstest. Für Folie 13 und 13b gab es je 1’000 neue Jahre mit anderen Zielsetzungen. Kosten und Material nur innerhalb desselben Versuchs vergleichen.
 
-### Sind das echte Roche Daten?
+### Sind das echte Roche-Daten?
 
 Nein. Die Zahlen sind synthetisch. Die statische Regel ist eine vereinfachte Referenz. Der Pilot braucht reale Planstände, fällige Bedarfe, Wareneingänge, Druckfreigaben und Kosten in einer dafür freigegebenen Umgebung.
 
-### Was bedeutet das Serviceziel?
+### Warum reicht ein Mittelwert von 95 Prozent nicht aus?
 
-Wir berechnen für jedes Jahr, wie viele Bedarfswochen vollständig beliefert wurden. Die 95.33 % sind der Mittelwert dieser Anteile. PPO liegt in 395 Jahren unter 95 %, Regel 95 in 389.
+Die Lieferfähigkeit ist der Anteil der Bedarfswochen, in denen sofort die gesamte Menge verfügbar war. Regel 95 erreicht die Zielquote in 611 von 1’000 Jahren. Wer jedes Jahr absichern will, muss das ausdrücklich als Ziel formulieren und neu prüfen.
 
 ### Was zeigt die Trainingskurve auf Folie 6b?
 
-Sie zeigt, wie stark der Actor im selben Zustand 60’000 Stück bevorzugt. Die Höhe der Kurve sagt nichts über den wirtschaftlichen Erfolg aus. Für die Auswahl zählen die mittleren Kosten in 40 Validierungsjahren. Bei 468’000 Schritten sind sie unter den zehn geprüften Ständen am niedrigsten.
+Die Kurve zeigt, wie stark der Actor bei derselben Beobachtung 60’000 Stück bevorzugt. Für die Auswahl zählen die mittleren Kosten auf 40 Validierungsjahren. Bei 468’000 Schritten waren sie am tiefsten. Die Präsentation spielt gespeicherte Stände ab.
 
 ### Wie kann ich das Training nachweisen?
 
-Im Ordner projekt prüft python trainingsnachweis.py --kurz den ersten PPO-Lernschritt. Für das Hybridmodell trainiert python testlauf95.py --kurz die ersten 52’000 Wochen neu. Beide Programme vergleichen die Gewichte mit gespeicherten Referenzen.
+Unter projekt startet python trainingsnachweis.py --kurz den ersten Trainingsabschnitt erneut. Das Protokoll unter fortsetzung/nachweis.txt belegt die vollständige Wiederholung. Die Grafik auf Folie 8 vergleicht die Gewichte der ersten Actor-Schicht bei 0 und 468’000 Schritten.
 
 ### Wann wären weniger Bestellungen finanziell interessant?
 
