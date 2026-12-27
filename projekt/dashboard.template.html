@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{
 <div class="links" id="downloads"><a class="btn" href="Simulation.html" download="Simulation.html">Simulation offline</a><a class="btn" href="Studienbericht.pdf" download="Studienbericht.pdf">Bericht PDF</a><a class="btn main" href="abgabe/">Vortrag und Git</a></div></div></header>
 <main class="wrap">
 <div class="line intro"><div><h1>Wann wird das Packmittel knapp?</h1><p>Ein Artikel, mehrere Bestellstrategien und dieselben 52 Wochen. Negative Werte zeigen Rückstände.</p></div><span class="tag">Simulation · keine Roche-Betriebsdaten</span></div>
-<div class="line" style="margin:0 0 12px;gap:12px;background:#e5efff;padding:16px 20px;border-left:4px solid #005eb8"><div style="flex:1 1 470px"><h2>Wie verändert PPO die Bestellmenge?</h2><p>95 % Lieferfähigkeit als Ziel · Vergleiche den Vorschlag mit der einfachen Regel und prüfe die vergangenen Prognosefehler.</p></div><button type="button" id="offerOpen" style="background:#005eb8;color:white">Vorschlag prüfen →</button></div>
+<div class="line" style="margin:0 0 12px;gap:12px;background:#e5efff;padding:16px 20px;border-left:4px solid #005eb8"><div style="flex:1 1 470px"><h2>Wie verändert PPO die Bestellmenge?</h2><p>Prüfe Bestellvorschläge und die historischen Prognosefehler. Abschnitt 05 zeigt, was PPO gegenüber derselben Formel ohne Anpassung bringt.</p></div><button type="button" id="offerOpen" style="background:#005eb8;color:white">Vorschlag prüfen →</button></div>
 <dialog id="offerDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
 <div style="text-align:right;background:#003c77;padding:5px 12px"><button id="offerClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>
 <iframe id="offerFrame" title="Bestellvorschlag prüfen" style="width:100%;height:calc(100% - 45px);border:none" data-offer="__OFFER__"></iframe></dialog>
@@ -44,7 +44,7 @@ function openOffer(){if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.offer;d.sho
 document.getElementById('offerOpen').onclick=openOffer;document.getElementById('offerClose').onclick=()=>d.close();
 if(location.hash==='#vorschlag')openOffer()})();
 </script>
-<div class="line" style="margin:0 0 18px;gap:12px;background:#e1f3f4;padding:16px 20px;border-left:4px solid #00726e"><div style="flex:1 1 470px"><h2>Was bringt das Weitertraining?</h2><p>1’000 neue Testjahre · PPO Material spart gegenüber dem bisherigen PPO 13.0 % Ausschuss. Die Kosten steigen um CHF 1’634 pro Jahr, das Wochen-OTIF sinkt um 2.12 Prozentpunkte.</p></div><button type="button" id="hallOpen" style="background:#00655f;color:white">Lageranimation öffnen →</button></div>
+<div class="line" style="margin:0 0 18px;gap:12px;background:#e1f3f4;padding:16px 20px;border-left:4px solid #00726e"><div style="flex:1 1 470px"><h2>Was bringt das Weitertraining?</h2><p>Der erste Test vergleicht zwei Trainingsstände über 1’000 Jahre. Im Kontrolltest mit gleicher Trainingsdauer und 2’000 neuen Jahren sinkt der Ausschuss um 13.7 %, die Lieferfähigkeit um 2.50 Prozentpunkte.</p></div><button type="button" id="hallOpen" style="background:#00655f;color:white">Lageranimation öffnen →</button></div>
 <dialog id="hallDialog" style="padding:0;width:min(1280px,96vw);max-width:98vw;height:94vh;max-height:98vh;border:0;border-radius:8px;overflow:hidden">
 <div style="text-align:right;background:#003c77;padding:5px 12px"><button id="hallClose" type="button" style="padding:6px 15px">Zurück zur Simulation ×</button></div>
 <iframe id="hallFrame" title="Lager und Nachtest" style="width:100%;height:calc(100% - 45px);border:none" data-hall="__WAREHOUSE__"></iframe></dialog>
@@ -56,7 +56,7 @@ if(location.hash==='#lager')openHall()})();
 </script>
 <section class="panel">
 <div class="line"><div class="options"><label>Szenario <select id="mode">
-<option value="kurs">Abgabe · PPO und A2C</option><option value="service">Serviceziel · neuer Test</option><option value="basis">Basis · Platz reservieren</option><option value="eingang">Platz bei Wareneingang</option><option value="abrufe">Unregelmässige Abrufe</option><option value="lieferzeit">3 bis 8 Wochen Lieferzeit</option><option value="prognose">Prognose 20 % zu tief</option><option value="druck">Druckversion fixiert</option><option value="stabil">Kein Versionswechsel</option></select></label><label>Testjahr <select id="year"></select></label></div><div id="signal" class="pill" role="status"></div></div>
+<option value="kurs">Abgabe · PPO und A2C</option><option value="service">Reserve · früherer Test</option><option value="basis">Basis · Platz reservieren</option><option value="eingang">Platz bei Wareneingang</option><option value="abrufe">Unregelmässige Abrufe</option><option value="lieferzeit">3 bis 8 Wochen Lieferzeit</option><option value="prognose">Prognose 20 % zu tief</option><option value="druck">Druckversion fixiert</option><option value="stabil">Kein Versionswechsel</option></select></label><label>Testjahr <select id="year"></select></label></div><div id="signal" class="pill" role="status"></div></div>
 <p class="note" id="scenario"></p>
 <div class="line"><h2>Nettobestand <span class="small"> &nbsp;·&nbsp; Tsd. Stück</span></h2><div class="legend" id="legend"></div></div>
 <svg class="chart" id="chart" role="img" aria-label="Bestände zum Ende jeder Woche nach Verbrauch und Verschrottung. Die Bedarfssäulen zeigen die gemeinsame Nachfrage."></svg>
@@ -139,7 +139,7 @@ function showPolicy(){
   const mark=it.querySelector('span');
   mark.style.height=p[i]/10+'%';mark.style.setProperty('--amt',p[i]/10+'%');
  });
- by('impact').textContent=(chosen===0?'Das Netz wählt keine Bestellung.':'Das Netz wählt '+r[3]+' Tsd. Stück. ')+(r[2]<r[3]?'Die Platzreservierung begrenzt die Menge auf '+r[2]+' Tsd. Stück. ':'')+(r[4]?'Geplanter Eingang in Woche '+(w+1+r[4])+'. ':' ')+'Wochenkosten von PPO insgesamt CHF '+cash(r[6])+'.';
+ by('impact').textContent=(chosen===0?'Das Netz wählt keine Bestellung. ':'Das Netz wählt '+r[3]+' Tsd. Stück. ')+(r[2]<r[3]?'Die Platzreservierung begrenzt die Menge auf '+r[2]+' Tsd. Stück. ':'')+(r[4]?'Geplanter Eingang in Woche '+(w+1+r[4])+'. ':' ')+'Wochenkosten von PPO insgesamt CHF '+cash(r[6])+'.';
 }
 function setWeek(n){
  w=Math.min(51,Math.max(0,n)); by('slider').value=w+1; by('week').value='Woche '+(w+1);

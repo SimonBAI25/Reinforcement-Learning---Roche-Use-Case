@@ -1,6 +1,12 @@
 # Technische Prüfung vor einer Änderung
 
-## Ergebnisse im Browser prüfen
+## Kontrolltest und Abgabepakete
+
+Nach der Installation startet `python pruefen.py` im Stammverzeichnis alle 46 Unit-Tests und die Rechenprüfungen. `python projekt/kontrolltest.py` berechnet allein die 2’000 Kontrolljahre einschliesslich der Intervalle neu. `python projekt/abgabecheck.py` gleicht die Inhalte der beiden aktuellen ZIP-Pakete, die Folien 13 und 13b und die eingebetteten Ansichten mit den Quelldateien ab.
+
+In Bestellvorschlag.html «2’000 Kontrolljahre» öffnen. Die Grundformel ohne PPO ergibt als Referenz CHF 335 Mehrkosten für PPO. Bei Regel 95 sind es CHF 440. [Versuchsplan und Interpretation](dokumentation/Kontrolltest.md)
+
+## Ersten Servicetest im Browser prüfen
 
 In Bestellvorschlag.html «Bestellkosten prüfen» wählen. Der Standardwert CHF 800 ergibt CHF 709 Mehrkosten pro Jahr für PPO gegenüber Regel 95. Zwischen CHF 1’029 und CHF 1’030 kippt der Vergleich dieser beiden Varianten. Die Mengen bleiben unverändert. Der ausführliche [Rechenweg](dokumentation/Serviceziel.md) erläutert die Grenzen der Aussage.
 
@@ -8,7 +14,7 @@ In Bestellvorschlag.html «Bestellkosten prüfen» wählen. Der Standardwert CHF
 
 [Verfahren und Auswertung](dokumentation/Serviceziel.md) · [Protokoll](projekt/ziel95/pruefung.txt)
 
-`python projekt/testlauf95.py --kurz` trainiert 52’000 Schritte erneut. `python pruefen.py` enthält sechs weitere Unit-Tests zum Hybridmodell sowie den vollständigen Test mit 364’000 Messwochen.
+`python projekt/testlauf95.py --kurz` trainiert 52’000 Schritte erneut. `python projekt/testlauf95.py` wiederholt den ersten Servicetest mit 364’000 Messwochen.
 
 ## Neues Training belegen
 
@@ -20,7 +26,7 @@ Nach der Installation aus dem Projektstamm `python projekt/trainingsnachweis.py 
 
 Die Referenzwerte stehen unter `projekt/vergleich`. Für Änderungen einen eigenen Branch verwenden. Die Tests laufen mit `python pruefen.py` im Stammverzeichnis. Der Befehl trainiert kein neues Modell.
 
-Die zusätzliche Prüfung für die manuelle Präsentation startet mit `python projekt/trainingsdemo.py --pruefen` im Stammverzeichnis. Sie vergleicht die gespeicherten PPO-Stände mit Folie 6b. [Reproduktion](projekt/README.md#trainingsdemo-auf-folie-6b)
+Die Einzelprüfung für die manuelle Präsentation startet mit `python projekt/trainingsdemo.py --pruefen` im Stammverzeichnis. Sie vergleicht die gespeicherten PPO-Stände mit Folie 6b. [Reproduktion](projekt/README.md#trainingsdemo-auf-folie-6b)
 
 Bei geänderter Simulationslogik sind die betroffenen Versuche mit den dokumentierten Seeds neu zu berechnen. Parameter ausschliesslich anhand der Validierung festlegen. Für neue Fragestellungen weitere Testjahre reservieren und die frühere Stichprobe als explorativ kennzeichnen. Modellstart und Szenario-Seed sind verschiedene Grössen.
 

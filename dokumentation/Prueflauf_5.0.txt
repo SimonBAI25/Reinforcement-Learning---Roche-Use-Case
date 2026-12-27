@@ -1,0 +1,277 @@
+Version 5.0 · Prüfung der veröffentlichten Auswertung
+Die Kurztrainings sind getrennt vom vollständigen Rechentest aufgeführt.
+
+1 · python pruefen.py (Stammverzeichnis)
+
+Prüfe -m unittest -v
+test_a2c_evaluation (test_actor_critic.TestFinal.test_a2c_evaluation) ... ok
+test_bias_can_cancel (test_actor_critic.TestFinal.test_bias_can_cancel) ... ok
+test_horizons (test_actor_critic.TestFinal.test_horizons) ... ok
+test_test_window_and_budget (test_actor_critic.TestFinal.test_test_window_and_budget) ... ok
+test_disjoint (test_hybrid.Checks.test_disjoint) ... ok
+test_eligibility_before_ranking (test_hybrid.Checks.test_eligibility_before_ranking) ... ok
+test_equal_paths (test_hybrid.Checks.test_equal_paths) ... ok
+test_neutral_reproduces_rule (test_hybrid.Checks.test_neutral_reproduces_rule) ... ok
+test_no_future_leak (test_hybrid.Checks.test_no_future_leak) ... ok
+test_signal_and_timing (test_hybrid.Checks.test_signal_and_timing) ... ok
+test_api (test_inventory.TestInventory.test_api) ... ok
+test_backlog_and_older_orders_first (test_inventory.TestInventory.test_backlog_and_older_orders_first) ... ok
+test_capacity_reservation (test_inventory.TestInventory.test_capacity_reservation) ... ok
+test_common_random_numbers (test_inventory.TestInventory.test_common_random_numbers) ... ok
+test_lead_and_no_overtaking (test_inventory.TestInventory.test_lead_and_no_overtaking) ... ok
+test_moments_and_forecast (test_inventory.TestInventory.test_moments_and_forecast) ... ok
+test_notice_four_decisions (test_inventory.TestInventory.test_notice_four_decisions) ... ok
+test_policies_and_visibility (test_inventory.TestInventory.test_policies_and_visibility) ... ok
+test_random_mass_budget (test_inventory.TestInventory.test_random_mass_budget) ... ok
+test_split (test_inventory.TestInventory.test_split) ... ok
+test_terminal_and_bad_action (test_inventory.TestInventory.test_terminal_and_bad_action) ... ok
+test_constant_effect_in_bootstrap (test_kontrolle.ControlTests.test_constant_effect_in_bootstrap) ... ok
+test_denominator_is_weeks_with_demand (test_kontrolle.ControlTests.test_denominator_is_weeks_with_demand) ... ok
+test_key_normalization (test_kontrolle.ControlTests.test_key_normalization) ... ok
+test_reject_broken_pair (test_kontrolle.ControlTests.test_reject_broken_pair) ... ok
+test_replay_cost_components (test_kontrolle.ControlTests.test_replay_cost_components) ... ok
+test_same_paths_new_years (test_kontrolle.ControlTests.test_same_paths_new_years) ... ok
+test_actor_critic (test_lernbeispiel.TestLernbeispiel.test_actor_critic) ... ok
+test_forecast_alignment (test_lernbeispiel.TestLernbeispiel.test_forecast_alignment) ... ok
+test_replay (test_lernbeispiel.TestLernbeispiel.test_replay) ... ok
+test_tradeoffs (test_lernbeispiel.TestLernbeispiel.test_tradeoffs) ... ok
+test_all_scenarios (test_review.ReviewTests.test_all_scenarios) ... ok
+test_calendar_quality (test_review.ReviewTests.test_calendar_quality) ... ok
+test_coupling (test_review.ReviewTests.test_coupling) ... ok
+test_early_warnings (test_review.ReviewTests.test_early_warnings) ... ok
+test_eight_weeks (test_review.ReviewTests.test_eight_weeks) ... ok
+test_fixed_print (test_review.ReviewTests.test_fixed_print) ... ok
+test_forecast_target (test_review.ReviewTests.test_forecast_target) ... ok
+test_new_split (test_review.ReviewTests.test_new_split) ... ok
+test_receipt_limit (test_review.ReviewTests.test_receipt_limit) ... ok
+test_release_quality (test_review.ReviewTests.test_release_quality) ... ok
+test_disjoint_seeds (test_servicecheck.ServiceCheckTests.test_disjoint_seeds) ... ok
+test_identical_measurement_window (test_servicecheck.ServiceCheckTests.test_identical_measurement_window) ... ok
+test_still_open_receipt_prevents_overtaking (test_servicecheck.ServiceCheckTests.test_still_open_receipt_prevents_overtaking) ... ok
+test_threshold_and_infeasibility (test_servicecheck.ServiceCheckTests.test_threshold_and_infeasibility) ... ok
+test_written_off_receipt_does_not_delay_order (test_servicecheck.ServiceCheckTests.test_written_off_receipt_does_not_delay_order) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 7.700s
+
+OK
+Prüfe audit.py
+Warnwochen 334, mehr 210, gleich 124, weniger 0
+Zusatzmenge ab Stichtag 3780 von 3940 Tsd. Stück (95.94%)
+Signal minus ausgeblendetes Signal, CHF -1204.3019067433565 [-2671.12253735   140.66741119]
+          total_chf  otif_pct  fill_pct  backlog_weeks  mean_inventory  scrap_chf
+policy
+SAP       81184.336    88.205    91.962           5.95          37.337   1888.191
+Forecast  74116.072    88.315    92.799           5.88          34.424   1774.086
+PPO       76250.845    88.201    92.592           5.92          35.456   1846.086
+Datenprüfung erfolgreich.
+Prüfe audit_review.py
+basis 15600 Wochen, 1500 Jahreswerte geprüft
+eingang 15600 Wochen, 1500 Jahreswerte geprüft
+abrufe 15600 Wochen, 1500 Jahreswerte geprüft
+lieferzeit 15600 Wochen, 1500 Jahreswerte geprüft
+prognose 15600 Wochen, 1500 Jahreswerte geprüft
+druck 15600 Wochen, 1500 Jahreswerte geprüft
+stabil 15600 Wochen, 1500 Jahreswerte geprüft
+service 5200 Wochen, 500 Jahreswerte geprüft
+114400 Wochen insgesamt
+Sechs Trainingsprotokolle vollständig.
+Prüfe audit_service.py
+Servicetest geprüft. 36 Varianten, 26000 Wochen, 3000 Jahreswerte einschliesslich der Kontrollauswahl.
+Prüfe audit_final.py
+Abschlussprüfung erfolgreich. 4’500 Jahreswerte und 234’000 Messwochen neu simuliert.
+26’000 Demowochen, sechs Modelle, Prognosen und gepaarte Intervalle geprüft.
+Prüfe trainingsnachweis.py
+Python 3.12.14 | PyTorch 2.9.1+cpu | Gymnasium 1.2.3 | Stable-Baselines3 2.7.1
+Modell | Wochen | Adam-Schritte | veränderte Parameter gegenüber Bezug | SHA-256
+Start 0 0 – ec022c52a2231eb376a8020ce828be79c0fc14cf4938f7d1bed640a9657a4b46
+Basis 468000 5625 10760/10888 52603664618d1806db02900299b3f34f3040a53f5f0ac11bf2e57db708ea09da
+Kosten 1040000 12500 10760/10888 9da5f8df27ada1a8e8221d7fb24064e3c3618e9ec7b81a3eb16c978eb830ecf0
+Material 624000 7500 10760/10888 efa4a9c7b6fd1a28f9cc03f186db6346e9d2c5a5eacfde1613f2e6f923d60fb8
+33’000 Episoden, Belohnungsformel und Auswahl aus 33 zusätzlichen Ständen geprüft.
+Prüfe materialtest.py
+  policy  total_chf  scrap_pcs  otif_pct  backlog_weeks  mean_inventory  orders
+     Fix  80468.332  41723.641    88.932          5.592          42.677  21.536
+Forecast  65494.626  51493.639    92.921          3.564          44.897  18.128
+ Service  68716.274  60354.344    96.706          1.659          55.702  19.722
+  Bisher  66663.074  50552.790    92.386          3.840          44.383  18.638
+  Kosten  66277.204  46908.846    91.944          4.055          42.297  19.597
+Material  68297.342  43991.780    90.271          4.908          38.080  21.928
+Neue Auswertung geprüft. 6 Verfahren, 1’000 Jahrespaare, alle 312’000 Messwochen.
+Prüfe testlauf95.py
+    plan     cost  holding    scrap  service    stock  orders  fill  year95    score
+   PPO95 67755.92 39974.37 58742.44    95.33 51234.47   19.86 97.20    60.5 93617.35
+ Regel95 67047.03 37148.68 55327.97    95.29 47618.81   22.95 97.22    61.1 91154.17
+ OhnePPO 67242.12 40463.17 59055.56    95.86 51858.32   19.88 97.53    67.0 93379.27
+ Reserve 68508.08 42777.99 63166.19    96.61 54824.35   19.92 97.96    73.6 96213.69
+Prognose 65581.98 34545.48 51200.25    92.67 44281.91   18.24 95.60    36.3 87974.74
+Material 68055.95 29248.31 44928.43    90.03 37497.65   22.06 94.04    21.8 87172.95
+  Kosten 66469.72 32367.79 48365.00    91.64 41494.03   19.81 95.02    30.3 87490.11
+7 Verfahren, 364’000 Messwochen, 520 Vorschläge, Auswahl und Training geprüft.
+Prüfe trainingsdemo.py --pruefen
+14 Modellstände und 10 Validierungspunkte geprüft. Gewichte des besten Stands identisch.
+Prüfe kontrolltest.py
+Material624 geprüft
+Kosten624 geprüft
+PPO95 geprüft
+OhnePPO geprüft
+Regel95 geprüft
+Reserve geprüft
+       plan      cost  order_chf   holding  backlog_chf  scrap_chf     scrap  service  orders  year95  years_at_target
+Material624 67632.218    17596.0 29543.714    17954.413   2538.092 42301.526   90.226  21.995   21.05              421
+  Kosten624 65715.095    14954.8 34865.684    12954.382   2940.228 49003.802   92.728  18.694   36.40              728
+      PPO95 66974.311    15793.6 40358.029     7452.349   3370.332 56172.201   95.746  19.742   64.25             1285
+    OhnePPO 66639.386    15818.4 40755.989     6646.814   3418.182 56969.704   96.029  19.773   68.35             1367
+    Regel95 66534.787    18276.4 37487.124     7569.047   3202.216 53370.269   95.555  22.846   62.80             1256
+    Reserve 68178.406    15850.4 43254.047     5462.707   3611.251 60187.521   96.822  19.813   77.75             1555
+       plan  reference      metric     delta        lo        hi
+Material624  Kosten624        cost  1917.123  1491.191  2343.164
+Material624  Kosten624   order_chf  2641.200  2598.400  2684.400
+Material624  Kosten624     holding -5321.971 -5449.895 -5194.827
+Material624  Kosten624 backlog_chf  5000.030  4562.148  5433.249
+Material624  Kosten624   scrap_chf  -402.137  -463.161  -341.891
+Material624  Kosten624       scrap -6702.276 -7719.353 -5698.176
+Material624  Kosten624     service    -2.502    -2.685    -2.321
+Material624  Kosten624      orders     3.302     3.248     3.356
+Material624  Kosten624      year95   -15.350   -17.400   -13.300
+      PPO95    OhnePPO        cost   334.925    61.935   604.572
+      PPO95    OhnePPO   order_chf   -24.800   -54.800     4.400
+      PPO95    OhnePPO     holding  -397.960  -516.547  -277.508
+      PPO95    OhnePPO backlog_chf   805.535   554.220  1061.039
+      PPO95    OhnePPO   scrap_chf   -47.850  -106.372     9.480
+      PPO95    OhnePPO       scrap  -797.504 -1772.862   158.005
+      PPO95    OhnePPO     service    -0.283    -0.403    -0.169
+      PPO95    OhnePPO      orders    -0.031    -0.068     0.005
+      PPO95    OhnePPO      year95    -4.100    -6.100    -2.050
+      PPO95    Regel95        cost   439.524   163.137   710.685
+      PPO95    Regel95   order_chf -2482.800 -2521.200 -2445.200
+      PPO95    Regel95     holding  2870.906  2752.646  2991.773
+      PPO95    Regel95 backlog_chf  -116.697  -373.962   134.643
+      PPO95    Regel95   scrap_chf   168.116   111.506   222.874
+      PPO95    Regel95       scrap  2801.932  1858.442  3714.559
+      PPO95    Regel95     service     0.191     0.067     0.314
+      PPO95    Regel95      orders    -3.104    -3.152    -3.057
+      PPO95    Regel95      year95     1.450    -0.600     3.500
+      PPO95    Reserve        cost -1204.095 -1452.873  -951.523
+      PPO95    Reserve   order_chf   -56.800   -87.600   -26.800
+      PPO95    Reserve     holding -2896.018 -3012.427 -2779.135
+      PPO95    Reserve backlog_chf  1989.642  1762.699  2220.794
+      PPO95    Reserve   scrap_chf  -240.919  -298.456  -183.838
+      PPO95    Reserve       scrap -4015.320 -4974.265 -3063.970
+      PPO95    Reserve     service    -1.076    -1.189    -0.966
+      PPO95    Reserve      orders    -0.071    -0.110    -0.034
+      PPO95    Reserve      year95   -13.500   -15.500   -11.500
+Material624 Mittelwert     service    90.226    89.982    90.469
+  Kosten624 Mittelwert     service    92.728    92.519    92.940
+      PPO95 Mittelwert     service    95.746    95.598    95.893
+    OhnePPO Mittelwert     service    96.029    95.889    96.171
+    Regel95 Mittelwert     service    95.555    95.397    95.712
+    Reserve Mittelwert     service    96.822    96.697    96.950
+6 Verfahren, 2’000 gemeinsame Jahrespfade, 624’000 Messwochen, 4 Vergleiche.
+Prüfe abgabecheck.py
+Folien, Simulation, eingebettete Daten und beide ZIP-Pakete stimmen überein.
+
+2 · Im Ordner projekt, python trainingsdemo.py --pruefen, python trainingsnachweis.py --kurz und python testlauf95.py --kurz
+
+14 Modellstände und 10 Validierungspunkte geprüft. Gewichte des besten Stands identisch.
+Python 3.12.14 | PyTorch 2.9.1+cpu | Gymnasium 1.2.3 | Stable-Baselines3 2.7.1
+Modell | Wochen | Adam-Schritte | veränderte Parameter gegenüber Bezug | SHA-256
+Start 0 0 – ec022c52a2231eb376a8020ce828be79c0fc14cf4938f7d1bed640a9657a4b46
+Basis 468000 5625 10760/10888 52603664618d1806db02900299b3f34f3040a53f5f0ac11bf2e57db708ea09da
+Kosten 1040000 12500 10760/10888 9da5f8df27ada1a8e8221d7fb24064e3c3618e9ec7b81a3eb16c978eb830ecf0
+Material 624000 7500 10760/10888 efa4a9c7b6fd1a28f9cc03f186db6346e9d2c5a5eacfde1613f2e6f923d60fb8
+33’000 Episoden, Belohnungsformel und Auswahl aus 33 zusätzlichen Ständen geprüft.
+receipt_ppo_B_250_742 2080 val CHF 113947 stops 16.25
+0 Wochen, 0 Adam-Schritte. Alle Gewichte bitgleich mit stand_000000.zip.
+2080 Wochen, 25 Adam-Schritte. Alle Gewichte bitgleich mit stand_002080.zip.
+ppo_2026 52000 Training, letzte 40 Jahre 95.45 Gewicht 5336
+52’000 Trainingsschritte neu berechnet. Die Netzgewichte sind bitgleich.
+
+3 · Frisch entpacktes Trainingspaket, python -m unittest -v, beide Kurztrainings und python kontrolltest.py
+
+test_disjoint (test_hybrid.Checks.test_disjoint) ... ok
+test_eligibility_before_ranking (test_hybrid.Checks.test_eligibility_before_ranking) ... ok
+test_equal_paths (test_hybrid.Checks.test_equal_paths) ... ok
+test_neutral_reproduces_rule (test_hybrid.Checks.test_neutral_reproduces_rule) ... ok
+test_no_future_leak (test_hybrid.Checks.test_no_future_leak) ... ok
+test_signal_and_timing (test_hybrid.Checks.test_signal_and_timing) ... ok
+test_constant_effect_in_bootstrap (test_kontrolle.ControlTests.test_constant_effect_in_bootstrap) ... ok
+test_denominator_is_weeks_with_demand (test_kontrolle.ControlTests.test_denominator_is_weeks_with_demand) ... ok
+test_key_normalization (test_kontrolle.ControlTests.test_key_normalization) ... ok
+test_reject_broken_pair (test_kontrolle.ControlTests.test_reject_broken_pair) ... ok
+test_replay_cost_components (test_kontrolle.ControlTests.test_replay_cost_components) ... ok
+test_same_paths_new_years (test_kontrolle.ControlTests.test_same_paths_new_years) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.325s
+
+OK
+Python 3.12.14 | PyTorch 2.9.1+cpu | Gymnasium 1.2.3 | Stable-Baselines3 2.7.1
+Modell | Wochen | Adam-Schritte | veränderte Parameter gegenüber Bezug | SHA-256
+Start 0 0 – ec022c52a2231eb376a8020ce828be79c0fc14cf4938f7d1bed640a9657a4b46
+Basis 468000 5625 10760/10888 52603664618d1806db02900299b3f34f3040a53f5f0ac11bf2e57db708ea09da
+Kosten 1040000 12500 10760/10888 9da5f8df27ada1a8e8221d7fb24064e3c3618e9ec7b81a3eb16c978eb830ecf0
+Material 624000 7500 10760/10888 efa4a9c7b6fd1a28f9cc03f186db6346e9d2c5a5eacfde1613f2e6f923d60fb8
+33’000 Episoden, Belohnungsformel und Auswahl aus 33 zusätzlichen Ständen geprüft.
+receipt_ppo_B_250_742 2080 val CHF 113947 stops 16.25
+0 Wochen, 0 Adam-Schritte. Alle Gewichte bitgleich mit stand_000000.zip.
+2080 Wochen, 25 Adam-Schritte. Alle Gewichte bitgleich mit stand_002080.zip.
+ppo_2026 52000 Training, letzte 40 Jahre 95.45 Gewicht 5336
+52’000 Trainingsschritte neu berechnet. Die Netzgewichte sind bitgleich.
+Material624 geprüft
+Kosten624 geprüft
+PPO95 geprüft
+OhnePPO geprüft
+Regel95 geprüft
+Reserve geprüft
+       plan      cost  order_chf   holding  backlog_chf  scrap_chf     scrap  service  orders  year95  years_at_target
+Material624 67632.218    17596.0 29543.714    17954.413   2538.092 42301.526   90.226  21.995   21.05              421
+  Kosten624 65715.095    14954.8 34865.684    12954.382   2940.228 49003.802   92.728  18.694   36.40              728
+      PPO95 66974.311    15793.6 40358.029     7452.349   3370.332 56172.201   95.746  19.742   64.25             1285
+    OhnePPO 66639.386    15818.4 40755.989     6646.814   3418.182 56969.704   96.029  19.773   68.35             1367
+    Regel95 66534.787    18276.4 37487.124     7569.047   3202.216 53370.269   95.555  22.846   62.80             1256
+    Reserve 68178.406    15850.4 43254.047     5462.707   3611.251 60187.521   96.822  19.813   77.75             1555
+       plan  reference      metric     delta        lo        hi
+Material624  Kosten624        cost  1917.123  1491.191  2343.164
+Material624  Kosten624   order_chf  2641.200  2598.400  2684.400
+Material624  Kosten624     holding -5321.971 -5449.895 -5194.827
+Material624  Kosten624 backlog_chf  5000.030  4562.148  5433.249
+Material624  Kosten624   scrap_chf  -402.137  -463.161  -341.891
+Material624  Kosten624       scrap -6702.276 -7719.353 -5698.176
+Material624  Kosten624     service    -2.502    -2.685    -2.321
+Material624  Kosten624      orders     3.302     3.248     3.356
+Material624  Kosten624      year95   -15.350   -17.400   -13.300
+      PPO95    OhnePPO        cost   334.925    61.935   604.572
+      PPO95    OhnePPO   order_chf   -24.800   -54.800     4.400
+      PPO95    OhnePPO     holding  -397.960  -516.547  -277.508
+      PPO95    OhnePPO backlog_chf   805.535   554.220  1061.039
+      PPO95    OhnePPO   scrap_chf   -47.850  -106.372     9.480
+      PPO95    OhnePPO       scrap  -797.504 -1772.862   158.005
+      PPO95    OhnePPO     service    -0.283    -0.403    -0.169
+      PPO95    OhnePPO      orders    -0.031    -0.068     0.005
+      PPO95    OhnePPO      year95    -4.100    -6.100    -2.050
+      PPO95    Regel95        cost   439.524   163.137   710.685
+      PPO95    Regel95   order_chf -2482.800 -2521.200 -2445.200
+      PPO95    Regel95     holding  2870.906  2752.646  2991.773
+      PPO95    Regel95 backlog_chf  -116.697  -373.962   134.643
+      PPO95    Regel95   scrap_chf   168.116   111.506   222.874
+      PPO95    Regel95       scrap  2801.932  1858.442  3714.559
+      PPO95    Regel95     service     0.191     0.067     0.314
+      PPO95    Regel95      orders    -3.104    -3.152    -3.057
+      PPO95    Regel95      year95     1.450    -0.600     3.500
+      PPO95    Reserve        cost -1204.095 -1452.873  -951.523
+      PPO95    Reserve   order_chf   -56.800   -87.600   -26.800
+      PPO95    Reserve     holding -2896.018 -3012.427 -2779.135
+      PPO95    Reserve backlog_chf  1989.642  1762.699  2220.794
+      PPO95    Reserve   scrap_chf  -240.919  -298.456  -183.838
+      PPO95    Reserve       scrap -4015.320 -4974.265 -3063.970
+      PPO95    Reserve     service    -1.076    -1.189    -0.966
+      PPO95    Reserve      orders    -0.071    -0.110    -0.034
+      PPO95    Reserve      year95   -13.500   -15.500   -11.500
+Material624 Mittelwert     service    90.226    89.982    90.469
+  Kosten624 Mittelwert     service    92.728    92.519    92.940
+      PPO95 Mittelwert     service    95.746    95.598    95.893
+    OhnePPO Mittelwert     service    96.029    95.889    96.171
+    Regel95 Mittelwert     service    95.555    95.397    95.712
+    Reserve Mittelwert     service    96.822    96.697    96.950
+6 Verfahren, 2’000 gemeinsame Jahrespfade, 624’000 Messwochen, 4 Vergleiche.

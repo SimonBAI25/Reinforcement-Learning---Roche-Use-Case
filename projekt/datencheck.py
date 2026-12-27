@@ -9,7 +9,9 @@ LEADS = ["artikel","bestellt","freigegeben"]
 
 
 def article(d):
-    if d.artikel.isna().any() or d.artikel.str.strip().eq("").any():
+    # Auch im Lieferprotokoll dieselbe Kennung verwenden. Doppelzeilen danach erkennen.
+    d["artikel"] = d.artikel.str.strip()
+    if d.artikel.isna().any() or d.artikel.eq("").any():
         raise ValueError("Anonymisierte Artikelkennung fehlt")
 
 

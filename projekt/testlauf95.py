@@ -23,12 +23,14 @@ PARAMS = [f'{i}_{j}' for i,j in GRID]
 BASE = ROOT/'fortsetzung'
 
 
-def simulate(plan, seeds, paths, hybrid=False, collect=False):
+def simulate(plan, seeds, paths, hybrid=False, collect=False, *, components=False):
     """Gleiche exogene Szenarien und Preise für alle. OTIF ist eine Quote je Jahr."""
     envs = [RocheInventoryEnv(config('eingang')) for _ in seeds]
     obs = [e.reset(seed=s,options={'scenario':p})[0] for e,s,p in zip(envs,seeds,paths)]
     a = np.zeros((len(seeds),10))
     example = []
+    if components:
+        fees = np.zeros((len(seeds), 3))
     for t in range(BURN+52):
         if hybrid:
             codes, points = zip(*(encode(e,x) for e,x in zip(envs,obs)))
@@ -48,6 +50,8 @@ def simulate(plan, seeds, paths, hybrid=False, collect=False):
                 assert abs(d['total_chf']-(800*(o>0)+15*(d['inventory']+d['deferred'])+
                            250*d['backlog']+60*d['scrap'])) < 1e-6
                 assert abs(e.position-(d['position']+d['order']-d['demand']-d['scrap'])) < 1e-6
+            if components:
+                fees[j] += (d['order_chf'], d['backlog_chf'], d['scrap_chf'])
             oif = d['otif']
             a[j] += (d['total_chf'],d['holding_chf'],d['scrap']*1000,oif==1,
                      oif is not None,d['inventory']*1000,o>0,d['on_time'],d['demand'],d['change'])
@@ -70,6 +74,9 @@ def simulate(plan, seeds, paths, hybrid=False, collect=False):
     y = pd.DataFrame(dict(seed=seeds,cost=cost,holding=hold,scrap=scrap,service=service,
                    stock=stock/52,orders=orders,fill=100*served/demand,year95=100*(service>=TARGET),
                    score=score(cost,hold,scrap/1000),changes=changes,positive=n,full=full))
+    if components:
+        y['order_chf'], y['backlog_chf'], y['scrap_chf'] = fees.T
+        np.testing.assert_allclose(fees.sum(axis=1) + hold, cost, rtol=1e-10)
     return y,pd.DataFrame(example)
 
 

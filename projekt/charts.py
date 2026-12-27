@@ -62,7 +62,7 @@ def learning():
         ax.plot(block.steps/1000,block.episode_reward,color=col,lw=1.8,
                 label=f"Lauf {run}   ·   Lernrate {lr}")
         bx.plot(v.steps/1000,v.mean_chf/1000,marker="o",ms=4,color=col,lw=1.7)
-    ax.set_title("Training   /   Reward pro Jahr, Mittel aus je 200 Episoden",loc="left",fontsize=10,pad=7)
+    ax.set_title("Training   /   Umgebungsreward pro Jahr (je 200 Episoden)",loc="left",fontsize=10,pad=7)
     bx.set_title("Validierung   /   mittlere Jahreskosten in Tsd. CHF",loc="left",fontsize=10,pad=7)
     ax.set_yticks([-120,-105,-90,-75])
     ax.set_ylim(-122,-69)

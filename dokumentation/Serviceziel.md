@@ -1,8 +1,12 @@
-# Wer erreicht eine Lieferfähigkeit von 95 %?
+# Erster Servicetest mit 1’000 Jahren
 
-**Für den ersten Praxistest empfiehlt sich die abgestimmte Prognoseregel.** Im Nachtest liegen sie und das neu trainierte Hybridmodell im Mittel knapp über dem Ziel. Die Regel verursacht CHF 709 weniger Kosten und 3’414 weniger unbrauchbare Schachteln pro Jahr. Das Hybridmodell bestellt dafür rund dreimal weniger. Ob diese Arbeitsersparnis in einem Betrieb relevant ist, wäre separat zu messen.
+Der [anschliessende Kontrolltest mit 2’000 Jahren](Kontrolltest.md) ist die Grundlage für die Folien 13 und 13b und die aktuelle Empfehlung. Im Rücktest sollten Regel 95 und die Grundformel ohne PPO zuerst gegen die bisherige Praxis antreten.
 
-[Interaktive Bestellvorschläge als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/projekt/Bestellvorschlag.html) · [Trainingspaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.8.0/dokumentation/Trainingspaket.zip) · [Studienbericht S. 14](Studienbericht.pdf) · [Folien 13b und 14](../vortrag/Folien.pdf)
+## Ergebnisse der ersten Stichprobe
+
+Regel 95 verursacht hier CHF 709 weniger Kosten und 3’414 weniger unbrauchbare Schachteln pro Jahr als das Hybridmodell. Beim mittleren Service ist der Unterschied in dieser Stichprobe unsicher. Der Kostenregler in der Demo verwendet ausschliesslich diese ersten 1’000 Jahre.
+
+[Interaktive Bestellvorschläge als HTML](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/projekt/Bestellvorschlag.html) · [Trainingspaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/dokumentation/Trainingspaket.zip) · [Studienbericht S. 14](Studienbericht.pdf) · [Kontrolle in 13b und A10](../vortrag/Folien.pdf)
 
 Gegenüber der bisherigen Reserve spart PPO 7.0 % Ausschuss und 6.6 % Lagerkosten. Die gesamten Modellkosten sinken um CHF 752 im Jahr. Die Lieferfähigkeit nimmt um 1.28 Prozentpunkte ab. Diese Reserve ist eine simulierte Vergleichsregel. Eine Aussage über die reale Bestellpraxis wäre erst mit Betriebsdaten möglich.
 
@@ -67,7 +71,7 @@ Kostengleichheit bei 800 + 708.89 / 3.091 ≈ CHF 1’029 je Bestellung
 
 Die Schwelle ist eine nachträgliche Modellrechnung mit Mittelwerten. Sie gilt für genau diese zwei Strategien. Bei diesem Preis ist die zugrunde liegende Formel ohne PPO weiterhin günstiger als beide. Für einen belastbaren Entscheid bei veränderten Kosten müsste man erneut trainieren, die Vergleichsregeln neu abstimmen und unabhängig testen.
 
-In [Bestellvorschlag.html](../projekt/Bestellvorschlag.html) führt der Link «Bestellkosten prüfen» zum Schieberegler. Die vier Verfahren, die das mittlere Serviceziel erfüllen, werden für den gewählten Preis neu bewertet. Ausgangspunkt sind die [ungerundeten Jahresmittel](../projekt/ziel95/ergebnis.csv). Kosten für Betrieb und Wartung eines Lernsystems sind nicht enthalten.
+In [Bestellvorschlag.html](../projekt/Bestellvorschlag.html) führt der Link «Bestellkosten prüfen» zum Schieberegler. Die vier Verfahren, die das mittlere Serviceziel erfüllen, werden für den gewählten Preis neu bewertet. Ausgangspunkt sind die [ungerundeten Jahresmittel](../projekt/ziel95/ergebnis.csv). Kosten für Betrieb und Wartung eines Lernsystems sind nicht enthalten. Der rechnerische Schnittpunkt mit Regel 95 liegt für die separate Kontrolle bei CHF 942. Die Unterschiede zwischen den Stichproben sind kein neuer Preisvorschlag.
 
 ## Wie wurde trainiert?
 

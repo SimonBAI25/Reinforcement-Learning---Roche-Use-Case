@@ -19,7 +19,7 @@ Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgest
 | 9 · 21–29, 32–34 | Funktionsapproximation und Deep Q-Learning | Die 15 teils stetigen Eingaben gehen an neuronale Netze. DQN mit Replay und Zielnetz ist eine mögliche Alternative. Eingesetzt wurden PPO und A2C. | 6, 8, A3 |
 | 10 · 41–54 | Gymnasium, Aktionsraum und Wrapper | [Umgebung](../projekt/inventory.py) mit `Box(15)`, `Discrete(7)`, `reset`, `step` und Zeitlimit. [TrainingStream](../projekt/train.py) skaliert die Belohnung nochmals. | 3–5, A1 |
 | 11 · 14–24, 31–33 | Exploration und Modellfehler | Entropiegewicht 0.005. Der [Stresstest](../projekt/review.py) verändert die Prognosen bei unveränderten Bedarfen. | 7, 10 |
-| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 11–13, A2–A4 |
+| 12 · 10–17, 27–41 | Actor-Critic, Advantage, mehrstufige TD-Ziele, Clipping | [A2C](../projekt/actor_critic.py) aktualisiert synchron nach je 260 Übergängen. [PPO](../projekt/train.py) verwendet je Rollout fünf Epochen. | 6, 6b, 11–13b, A2–A4 |
 
 ## Drei Fragen nach dem Training
 
@@ -31,17 +31,17 @@ Die nachstehenden Seitenzahlen beziehen sich auf die PDF-Zählung der bereitgest
 
 Die [Gymnasium-Umgebung](../projekt/hybrid95.py) aus dem 95-%-Test erweitert den Zustand um drei abgeleitete Merkmale. Sie verwendet sieben diskrete Aktionen zur Anpassung der Reserve (Woche 3 und 10). Die Belohnung berücksichtigt Kosten, Ausschuss und eine im Training veränderliche Strafe für verfehlte Bedarfswochen. PPO passt mit Actor und Critic die Policy und die Wertschätzung an (Woche 6, 7 und 12). Der Agent verbessert keine Prognosen.
 
-Die [Evaluation](Serviceziel.md) trennt Training, Auswahl und Test. Die Servicevorgabe ist eine projektspezifische Erweiterung. Der Studienbericht zeigt die Resultate auf Seite 14. Das [Beispiel in der Disposition](../projekt/Bestellvorschlag.html) stellt zwei Entscheidungen im selben Zustand gegenüber.
+Die [Evaluation](Serviceziel.md) trennt Training, Auswahl und Test. Die Servicevorgabe ist eine projektspezifische Erweiterung. Der Studienbericht zeigt den ersten Servicetest auf Seite 14 und die Kontrolle auf Seite 15. Das [Beispiel in der Disposition](../projekt/Bestellvorschlag.html) stellt zwei Entscheidungen im selben Zustand gegenüber.
 
 ### Was der Vergleich auf Folie 13b lehrt
 
-Die Folie unterscheidet die bisherige Reserve, die mit PPO gesteuerte Variante und Regel 95. Das illustriert die Rolle der Vergleichsstrategie bei der Evaluation. Gegenüber der Reserve sinkt der Ausschuss um 7.0 %. Gegenüber der abgestimmten Regel verliert das Hybridmodell bei Kosten und Ausschuss. Den isolierten Effekt der gelernten Aktion zeigt der [Vergleich mit derselben Ausgangsformel ohne PPO](Serviceziel.md).
+Der [Kontrolltest](Kontrolltest.md) trennt zwei Fragen. Beim Vergleich derselben Formel mit und ohne PPO ändert sich nur der Eingriff des Agenten. Er kostet CHF 335 pro Jahr und senkt die Lieferfähigkeit um 0.28 Prozentpunkte. Wer stattdessen die separat optimierte Regel 95 als Referenz nimmt, sieht einen Servicegewinn von 0.19 Prozentpunkten für CHF 440. Das zeigt, weshalb eine gute Vergleichsstrategie zur Evaluation gehört. A10 trennt die ersten Nachtests von der Kontrolle.
 
-Die Kostenansicht bewertet gespeicherte Entscheidungen zu anderen Preisen. Für eine neue optimale Policy müsste man die Belohnung im Training ändern und die Auswahl wiederholen.
+Der Preisregler bewertet die gespeicherten Entscheidungen des ersten Servicetests bei veränderten Preisen. Für die Suche nach einer neuen Policy müsste man die Belohnung im Training ändern und die Auswahl wiederholen.
 
 ## Anwendung in der Fortsetzung
 
-Auf Folie 12 wird sichtbar, wie frühere Aktionen den Lagerbestand beim Druckwechsel bestimmen. Das ist der Bezug zur zeitlichen Folge von Entscheidungen aus Woche 3 und 4. Folie 13 zeigt, wie sich die gewählte Belohnung auswirkt. Der [Actor und der Critic](../projekt/weiterlernen.py) werden mit PPO weitertrainiert. Verglichen wird anschliessend zu einheitlichen Preisen. So bleiben verändertes Lernziel und wirtschaftliche Bewertung getrennt.
+Auf Folie 12 wird sichtbar, wie frühere Aktionen den Lagerbestand beim Druckwechsel bestimmen. Das ist der Bezug zur zeitlichen Folge von Entscheidungen aus Woche 3 und 4. Folie 13 zeigt, wie sich die gewählte Belohnung auswirkt. Der [Actor und der Critic](../projekt/weiterlernen.py) werden mit PPO weitertrainiert. Verglichen wird anschliessend zu einheitlichen Preisen. So bleiben verändertes Lernziel und wirtschaftliche Bewertung getrennt. Für Folie 13 vergleiche ich beide Agenten nach genau 624’000 Schritten. Damit kann längeres Training allein den gemessenen Unterschied nicht erklären. Die Kontrolle verwendet einen gemeinsamen Trainingsstart. Andere Starts können anders ausfallen.
 
 Die [Prüfanleitung](Weitertraining.md) zeigt die Schritte aus Woche 10 und 12 an einem echten Trainingslauf. Je 20 Gymnasium-Umgebungen liefern 104 Übergänge. Fünf Epochen mit fünf Teilmengen ergeben 25 Aktualisierungen mit Adam.
 
@@ -82,6 +82,7 @@ Die Befehle laufen nach der [Installation](../README.md) im Ordner `projekt`.
 ```bash
 python lernbeispiel.py
 python -m unittest -v test_lernbeispiel
+python kontrolltest.py
 python dashboard.py
 ```
 

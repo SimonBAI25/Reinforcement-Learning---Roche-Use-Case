@@ -1,6 +1,14 @@
 # Versuchsplan und Reproduktion
 
-## Woraus sich die Empfehlung ergibt
+## Die beiden Fragen im Kontrolltest
+
+[Zu den Ausgaben der Prüfprogramme und Kurztrainings](../dokumentation/Prueflauf_5.0.txt)
+
+Der [vorab festgelegte Test](kontrolle/Versuchsplan.md) stellt zwei Materialmodelle bei derselben Trainingsdauer gegenüber und isoliert beim Serviceziel den Eingriff des lernenden Agenten. [Interpretation und Grenzen](../dokumentation/Kontrolltest.md) · [Mittelwerte](kontrolle/ergebnis.csv) · [Gepaarte Unterschiede](kontrolle/differenzen.csv)
+
+Im Ordner `projekt` berechnet `python kontrolltest.py` alle 2’000 Jahresszenarien für sechs Verfahren neu und vergleicht die Jahreswerte samt Statistik mit den Referenzen. `--export lokal/kontrolle` schreibt stattdessen die Ergebnisse in einen neuen Ordner. Das Programm prüft die Netzgewichte vor der Auswertung. `python abgabecheck.py` vergleicht die Offline-Pakete mit den einzelnen Dateien und prüft die Werte im Vortrag.
+
+## Preisvergleich im ersten Servicetest mit 1’000 Jahren
 
 Die ungerundeten [Ergebnisse je Jahr](ziel95/jahre.csv) ergeben im Mittel 3.091 weniger Bestellungen mit PPO gegenüber Regel 95. Die simulierten Mehrkosten von CHF 708.89 entsprechen rund CHF 229 je vermiedener Bestellung zusätzlich zum heutigen Modellansatz von CHF 800. Der [Preisvergleich](../dokumentation/Serviceziel.md) hält die Bestellentscheidungen konstant. Er löst kein Training aus.
 
@@ -16,7 +24,7 @@ python testlauf95.py --vergleich lokal/service
 python testlauf95.py --quelle lokal/service --ziel lokal/resultate
 ```
 
-`python vorschlag.py` erzeugt die interaktive HTML-Datei aus dem archivierten Test. `python dashboard.py` integriert sie zusätzlich in die vollständige Simulation.
+`python vorschlag.py` erzeugt die interaktive HTML-Datei aus dem ersten Servicetest und der neuen Kontrolle. `python dashboard.py` integriert sie zusätzlich in die vollständige Simulation.
 
 ## Weitertraining und Reproduktion 4.6
 
@@ -36,6 +44,8 @@ Die [Modellauswahl](fortsetzung/auswahl.json) verwendet 250 Validierungsjahre. D
 [Alle Dokumente und Downloads](../DOWNLOADS.md)
 
 ## Trainingsdemo auf Folie 6b
+
+Die Spalte `episode_reward` im ursprünglichen Trainingsprotokoll summiert die negativen Modellkosten geteilt durch 1’000. Der Wrapper im Basislauf multipliziert diese Belohnungen beim Lernen mit 0.1. Der ungewichtete Reward am Netz entspricht deshalb den negativen Kosten geteilt durch 10’000. Die CHF-Beträge in den Vergleichen bleiben unverändert.
 
 Die [manuelle Präsentation](../vortrag/README.md) spielt gespeicherte Zustände des PPO-Laufs `receipt_ppo_B_250_742` ab. Sie benötigt weder Python noch eine Netzwerkverbindung. Für die Reproduktion aus dem Ordner `projekt` die [Projektumgebung](../README.md#installation-und-prüfung) verwenden.
 
@@ -116,7 +126,7 @@ python audit_final.py
 
 Windows PowerShell verwendet `./.venv/Scripts/Activate.ps1` für die Aktivierung. Unter macOS kann PyTorch direkt über die requirements-Datei installiert werden.
 
-34 Tests prüfen unter anderem Gymnasium und Stable-Baselines3, die Massenbilanz, überholungsfreie und achtwöchige Lieferungen, den Lieferantenpuffer, den Versionswechsel, die Qualität von Eingabedaten und die Trennung der Stichproben. Die vier Prüfprogramme kontrollieren Wochen- und Jahresdateien sowie die Auswahl der Serviceregel. Weitere 400 Testjahre je Szenario liegen als Jahreswerte vor. Die Wochen können mit den mitgelieferten Modellen reproduziert werden.
+46 Tests prüfen unter anderem Gymnasium und Stable-Baselines3, die Massenbilanz, überholungsfreie und achtwöchige Lieferungen, den Lieferantenpuffer, den Versionswechsel, die Qualität von Eingabedaten und die Trennung der Stichproben. Die vier oben aufgeführten Prüfprogramme kontrollieren Wochen- und Jahresdateien sowie die Auswahl der Serviceregel. Weitere 400 Testjahre je Szenario liegen als Jahreswerte vor. Die Wochen können mit den mitgelieferten Modellen reproduziert werden. Alle Auswertungen einschliesslich beider Nachtests, der Kontrolle und der Abgabepakete starten mit `python ../pruefen.py`.
 
 ## Reproduktion mit gespeicherten Modellen
 

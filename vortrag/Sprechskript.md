@@ -1,8 +1,8 @@
 # Sprechskript für die Teams-Aufnahme
 
-[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
+[Präsentation laden](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/vortrag/Praesentation.html) · [PDF mit Zeitmarken](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/vortrag/Sprechskript.docx) · [Alle Downloads](../DOWNLOADS.md)
 
-Acht Minuten mit 14 Hauptfolien und den Einschüben 6b und 13b. Der Vortrag führt vom simulierten Lager über das Training zur Entscheidung für einen Praxistest.
+Acht Minuten mit 14 Hauptfolien und zwei Einschüben. Im Zentrum stehen das Lernen im Simulator, die drei Versuche und der abschliessende Kontrolltest.
 
 ### Präsentation vorbereiten
 
@@ -12,7 +12,7 @@ Mit F schaltest du ins Vollbild. Ein Klick auf die Folie, die Leertaste oder der
 
 ### Die drei Versuche proben
 
-T startet die Trainingsdemo. Mit L springst du zum Lager. Klicke jeweils zweimal weiter. Z zeigt auf Folie 13b die bisherige Reserve. Drei Klicks ergänzen PPO, Regel 95 und das Fazit. Mit Pos1 kehrst du zum Beginn zurück.
+T startet die Trainingsdemo. Mit L springst du zum Lager. Klicke jeweils zweimal weiter. Z zeigt auf Folie 13b die Grundformel ohne PPO. Drei Klicks ergänzen PPO, Regel 95 und das Fazit. Mit Pos1 kehrst du zum Beginn zurück.
 
 Zeitkontrolle für die Probe. Um 03:00 beginnt die Trainingsdemo, um 04:23 der Kostenvergleich und um 05:44 die Lagerszene. Das Serviceziel folgt bei 06:40, das Fazit bei 07:20.
 
@@ -26,7 +26,7 @@ Zeitkontrolle für die Probe. Um 03:00 beginnt die Trainingsdemo, um 04:23 der K
 
 4. Beende zuerst die Aufzeichnung und dann die Besprechung. Prüfe im Besprechungschat oder in OneDrive die Lautstärke, die Lesbarkeit der Diagramme und die Dauer. Kürze bei Bedarf den Vor- und Nachlauf.
 
-Plane für die Animationen kurze Pausen ein. Die 8 Minuten sind ein Richtwert. Falls du bei 06:40 im Rückstand bist, nenne auf Folie 13b nur das Ziel und den Vergleich mit Regel 95.
+Kurze Pausen für die Animationen einplanen. Bei Zeitdruck ab 06:40 nur die Grundformel mit und ohne PPO vergleichen und Regel 95 kurz als günstigste Alternative nennen.
 
 ## Was ich gebaut und ausprobiert habe
 
@@ -110,31 +110,31 @@ Für den zweiten Versuch habe ich dasselbe PPO-Modell mit verschiedenen Belohnun
 
 ### 05:44–06:08 · 12 · Zwei Lager vor dem Druckwechsel
 
-*05:44 Lager. Bei «Produktion» klicken. Beim Wechsel erneut klicken und die Szene auslaufen lassen.*
+*05:44 Lager. Bei «Produktion» klicken, beim Druckwechsel nochmals klicken.*
 
-Links sehen wir den bisherigen Agenten. Rechts hat das Materialmodell weniger Vorrat aufgebaut. Beide beliefern die Produktion in dieser Woche vollständig. Jetzt wechselt der Aufdruck. Rechts landen zwanzigtausend Schachteln weniger im Ausschuss. Das ist eine einzelne Woche. Hält der Vorteil über viele Jahre?
+Hier sehen wir eine Woche aus dem ersten Materialtest. Links der frühere Agent, rechts das weitertrainierte Modell. Beide liefern alles an die Produktion. Jetzt wechselt der Aufdruck. Rechts bleiben zwanzigtausend Schachteln weniger übrig. Aber lag das an der Strafe oder am längeren Training?
 
-### 06:08–06:40 · 13 · Was weniger Ausschuss kostet
+### 06:08–06:40 · 13 · Was bewirkt die Zusatzstrafe?
 
-*PPO Kosten und PPO Material ergänzen. Beim dritten Klick auf die drei Unterschiede zeigen.*
+*Bei «mit Zusatzstrafe» klicken. Dann die Unterschiede und zuletzt die Lehre zeigen.*
 
-Dafür habe ich tausend neue Jahre ausgewertet. Schon das Weitertraining mit den üblichen Kosten reduziert den Ausschuss. Mit der Zusatzstrafe sinkt er gegenüber dem ursprünglichen Modell um dreizehn Prozent. Allerdings steigen die Kosten und die Lieferfähigkeit sinkt um gut zwei Prozentpunkte. Heute würde ich schon vor dem Training festlegen, wie zuverlässig wir liefern müssen.
+Zur Kontrolle vergleiche ich zwei Modelle, die gleich lange trainiert haben. Beide durchlaufen dieselben zweitausend neuen Jahre. Mit Zusatzstrafe landet knapp vierzehn Prozent weniger Material im Abfall. Allerdings steigen die Kosten um rund neunzehnhundert Franken pro Jahr. Die Lieferfähigkeit sinkt um zweieinhalb Prozentpunkte. Meine Lehre daraus ist, vor dem Training festzulegen, wie zuverlässig wir liefern müssen.
 
 ### 06:40–07:20 · 13b · Hilft PPO bei einem festen Serviceziel?
 
-*06:40 Reserve. Bei «PPO» klicken, danach Regel 95 zeigen. Zuletzt die Jahreszahlen einblenden.*
+*06:40 Grundformel. Bei «PPO», «Regel 95» und «Fazit» klicken.*
 
-Mein dritter Versuch hatte deshalb ein klares Ziel. In mindestens fünfundneunzig Prozent der Bedarfswochen soll alles sofort verfügbar sein. Jetzt darf PPO nur die Bestellgrenze einer bestehenden Regel verschieben. Als Vergleich habe ich eine einfache Regel auf dasselbe Ziel abgestimmt. Beide schaffen es im Mittel über tausend weitere Jahre. Regel 95 kostet jährlich rund siebenhundert Franken weniger und spart gut dreitausend Schachteln. In einzelnen Jahren verfehlen beide das Ziel.
+Im dritten Versuch muss in mindestens fünfundneunzig Prozent der Bedarfswochen alles sofort da sein. Die Grundformel schafft das bereits. PPO darf jetzt die Bestellgrenze verschieben. Das kostet jährlich dreihundertfünfunddreissig Franken mehr und wir liefern etwas seltener vollständig. Regel 95 ist eine zweite, separat abgestimmte Regel. Sie kostet am wenigsten. Gegen sie liefert PPO etwas besser, erzeugt aber mehr Ausschuss. Mein Fazit hängt also davon ab, womit ich vergleiche.
 
 ### 07:20–08:00 · 14 · Was ich aus den Versuchen mitnehme
 
-*Drei Klicks. Bei «Zweitens», «Drittens» und «Praxistest» weiterklicken. Den Schlusssatz in die Kamera sprechen.*
+*Bei «Zweitens», «Drittens» und «Rücktest» klicken. Zum Schluss in die Kamera schauen.*
 
-Was nehme ich aus dem Projekt mit? Erstens muss ich dem Agenten Zeit geben, die Folgen einer Bestellung zu erleben. Zweitens beeinflusse ich mit der Belohnung, welche Kompromisse er eingeht. Drittens braucht jedes lernende System eine gute Vergleichsregel. Für einen Praxistest würde ich deshalb mit Regel 95 beginnen. PPO würde parallel Bestellvorschläge machen. Mit echten Daten könnten wir dann prüfen, wo PPO hilft. Die Entscheidung bleibt beim Besteller.
+Was habe ich gelernt? Erstens wirkt eine Bestellung über Wochen. Deshalb muss der Agent spätere Folgen mitdenken. Zweitens steuert die Belohnung sein Verhalten. Weniger Abfall kann mehr Fehlmengen bedeuten. Drittens sehe ich den Beitrag von PPO am klarsten, wenn ich es in derselben Formel ein- und ausschalte. Im Rücktest würde ich beide einfachen Regeln mit früheren Plänen und tatsächlichem Verbrauch prüfen. PPO läuft zum Vergleich mit. Die Entscheidung bleibt beim Besteller.
 
 ## Fragen nach dem Vortrag
 
-Zusatzmaterial für Fragen. A1 bis A6 erklären die Theorie. A7 bis A9 zeigen Prognosefehler, statistische Unsicherheit und die Kosten der Reserve.
+A1 bis A6 erklären die Theorie. A7 bis A9 zeigen Prognosefehler, Unsicherheit und Reserve. A10 ordnet den neuen Kontrolltest und die früheren Zahlen ein.
 
 ### Warum überhaupt Reinforcement Learning?
 
@@ -150,7 +150,7 @@ A2C steht für Advantage Actor-Critic. Es nutzt synchron gesammelte Erfahrungen.
 
 ### Warum gibt es im Bericht mehrere Kostenniveaus?
 
-Folie 9 zeigt den ersten Test mit 500 Jahren. Folie 10 ist ein separater Stresstest. Für Folie 13 und 13b gab es je 1’000 neue Jahre mit anderen Zielsetzungen. Kosten und Material nur innerhalb desselben Versuchs vergleichen.
+Folie 9 zeigt 500 Jahre, Folie 10 einen Stresstest. Das Lager auf Folie 12 stammt aus dem ersten Materialtest. Die Folien 13 und 13b zeigen dieselben 2’000 neuen Jahre. A10 erklärt die früheren Tests mit je 1’000 Jahren.
 
 ### Sind das echte Roche-Daten?
 
@@ -158,7 +158,7 @@ Nein. Die Zahlen sind synthetisch. Die statische Regel ist eine vereinfachte Ref
 
 ### Warum reicht ein Mittelwert von 95 Prozent nicht aus?
 
-Die Lieferfähigkeit ist der Anteil der Bedarfswochen, in denen sofort die gesamte Menge verfügbar war. Regel 95 erreicht die Zielquote in 611 von 1’000 Jahren. Wer jedes Jahr absichern will, muss das ausdrücklich als Ziel formulieren und neu prüfen.
+Regel 95 erreicht das Ziel im Mittel, aber nur in 1’256 der 2’000 Jahre. Die Grundformel schafft es in 1’367 Jahren. Wer jedes Jahr absichern muss, braucht ein anderes Ziel und einen neuen Test.
 
 ### Was zeigt die Trainingskurve auf Folie 6b?
 
@@ -170,4 +170,4 @@ Unter projekt startet python trainingsnachweis.py --kurz den ersten Trainingsabs
 
 ### Wann wären weniger Bestellungen finanziell interessant?
 
-PPO spart gegenüber Regel 95 etwa drei Bestellungen im Jahr. Bei unveränderten Entscheidungen wäre der Kostenvorteil der Regel erst bei rund CHF 1’029 je Bestellung aufgebraucht. CHF 800 sind bereits eingerechnet. Das ist eine Modellrechnung für diese zwei Varianten.
+Mit PPO entfallen gegenüber Regel 95 etwa drei Bestellungen pro Jahr. Der rechnerische Kostengleichstand liegt im ersten Servicetest bei CHF 1’029 pro Bestellung und in der Kontrolle bei CHF 942. Beide Werte gelten nur für dieses Paar bei unveränderten Entscheidungen.

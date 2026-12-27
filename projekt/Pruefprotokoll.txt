@@ -80,3 +80,14 @@ Drei neue Trainingsläufe zu 416’000 Schritten. Auswahl unter je 24 Regeln und
 Gewählter Modellstart 2026 unabhängig neu trainiert. Neun Zustände bitgleich, 8’000 Trainingsjahre bestätigt.
 Sieben Verfahren, 364’000 Messwochen, 520 Bestellbeispiele und beide eingebetteten Ansichten geprüft.
 55 Präsentationsschritte, sechs Anhangsseiten und Tastatursteuerung in Chromium überprüft.
+
+Ergänzung 5.0 · Kontrolle mit unveränderten Modellen
+46 Unit-Tests und sämtliche Programme in pruefen.py liefen erfolgreich durch.
+Alle 4’500 Jahreswerte des Vergleichs PPO/A2C aus 234’000 Messwochen neu simuliert.
+Materialtest und erster Servicetest mit 312’000 bzw. 364’000 Messwochen bestätigt.
+Kontrolltest mit sechs Verfahren auf 2’000 gemeinsamen Jahrespfaden und 624’000 Messwochen.
+Daten, Kostenbestandteile und 10’000 Bootstrap-Stichproben gegen die Archivwerte geprüft.
+Kein neues Volltraining. Kurztraining 2’080 Schritte und Hybridlauf 52’000 Schritte wiederholt.
+Gewichte in der Referenzumgebung bitgleich. Auch aus dem entpackten Trainingspaket geprüft.
+Klicksteuerung, 55 Vortragsschritte, zehn Anhangfolien, Simulation und Offline-Ansichten in Chromium.
+Originalausgaben der Prüfprogramme siehe dokumentation/Prueflauf_5.0.txt.

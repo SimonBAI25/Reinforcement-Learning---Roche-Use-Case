@@ -1,6 +1,6 @@
 # Präsentation zum Weiterklicken
 
-**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
+**[Praesentation.html herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/vortrag/Praesentation.html)** · [Sprechskript](Sprechskript.md) · [Projektübersicht](../README.md)
 
 Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Öffnen auf die Titelfolie klicken. Die Lagerfahrt beginnt. Nach jedem Schritt bleibt die Folie stehen. Du bestimmst, wann der nächste Teil erscheint.
 
@@ -18,7 +18,7 @@ Die einzelne HTML-Datei läuft offline in Edge, Chrome oder Firefox. Nach dem Ö
 | Pos1 oder Ende | Zum Titel oder zum Fazit springen |
 | A | Methodenanhang öffnen und zur gleichen Stelle im Vortrag zurückkehren |
 
-Die 14 Hauptfolien und die beiden Einschübe 6b und 13b enthalten zusammen 55 Schritte. Auf der Schlussfolie endet der Vortrag. Die neun Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
+Die 14 Hauptfolien und die beiden Einschübe 6b und 13b enthalten zusammen 55 Schritte. Auf der Schlussfolie endet der Vortrag. Die zehn Anhangsfolien sind nur über **A** oder die Schaltfläche **Anhang** erreichbar. Im Vollbild erscheint die Steuerung auch dann, wenn der Mauszeiger ganz an den unteren Bildschirmrand fährt.
 
 Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterklicken. Die Zeitmarken im Skript sind Richtwerte für acht Minuten.
 
@@ -34,11 +34,11 @@ Für eine Teams-Aufnahme das Browserfenster teilen und die Folien selbst weiterk
 | 06:40 | 13b | Hilft PPO, wenn es nur die Bestellgrenze anpasst? |
 | 07:20 | 14 | Welche drei Erkenntnisse nehme ich in einen Praxistest mit? |
 
-Die [PDF-Folien](Folien.pdf) zeigen den letzten Schritt jeder Folie. Im Anhang erklären A1 bis A6 die Methoden. A7 bis A9 enthalten die Prognosefehler, die Unsicherheit des Kostenvergleichs und die Reserve. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
+Die [PDF-Folien](Folien.pdf) zeigen den letzten Schritt jeder Folie. Im Anhang erklären A1 bis A6 die Methoden. A7 bis A9 enthalten die Prognosefehler, die Unsicherheit des Kostenvergleichs und die Reserve. A10 stellt die ursprünglichen Versuche und die spätere Kontrolle gegenüber. Das ZIP enthält zusätzlich das Sprechskript, den Studienbericht und das Management Summary.
 
 ## Trainingsdemo in 30 Sekunden
 
-[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/vortrag/Sprechskript.docx)
+[ZIP mit HTML, Skript und Dokumentation](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/vortrag/Klickpraesentation.zip) · [PDF](Sprechskript.pdf) · [Word-Datei](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/vortrag/Sprechskript.docx)
 
 | Zeitpunkt | Eingabe | Worauf das Publikum achten soll |
 |---|---|---|
@@ -51,13 +51,15 @@ Die rechte Grafik zeigt die ersten fünf Messwochen. Orange markiert den Rückst
 
 ## Lagervergleich ab 05:44
 
-Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die nächste Folie stellt das Beispiel dem Mittel von 1’000 Jahren gegenüber. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Lager.html).
+Mit **L** zu Folie 12 springen. Zuerst den Bestand vergleichen. Dann mit dem ersten Klick die Lieferung an die Produktion und mit dem zweiten den Ausschuss zeigen. Die Szene stammt aus dem ersten Materialtest. Folie 13 prüft auf 2’000 neuen Jahren, was bei gleicher Trainingsdauer übrig bleibt. Mehr Fälle gibt es im [frei steuerbaren Lager](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/projekt/Lager.html).
 
-Folie 9 zeigt die ursprünglichen 500 Testjahre. Folie 10 prüft einen systematisch zu tiefen Forecast in einem separaten Test. Die Folien 11 bis 13 zeigen den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/dokumentation/Trainingspaket.zip).
+Folie 9 zeigt die ursprünglichen 500 Testjahre. Folie 10 prüft einen systematisch zu tiefen Forecast in einem separaten Test. Die Folien 11 und 12 zeigen den [Nachtest](../dokumentation/Weitertraining.md). Die Lageranimation illustriert gespeicherte Bestellentscheidungen. Zum tatsächlichen Trainieren eignet sich das [Prüfpaket](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/dokumentation/Trainingspaket.zip).
 
 ## Serviceziel ab 06:40
 
-**Z** zeigt zuerst die bisherige Reserve auf Folie 13b. Beim ersten Klick erscheint PPO. Der Ausschuss sinkt um 7.0 %, die Lagerkosten um 6.6 %. Beim zweiten Klick erscheint Regel 95. Sie spart gegenüber PPO jährlich CHF 709 und 3’414 Schachteln. Beim dritten Klick den Unterschied zwischen Mittelwert und einzelnen Jahren erklären. Der Schieberegler «Bestellkosten prüfen» in der Demo ist für Rückfragen nach dem Vortrag gedacht. Bei 07:20 beginnt das Fazit. [Test und Daten](../dokumentation/Serviceziel.md) · [Vorschläge für die Disposition](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.9.0/projekt/Bestellvorschlag.html)
+**Z** zeigt die Grundformel ohne PPO. Beim ersten Klick dieselbe Formel mit PPO einblenden. Der Eingriff kostet jährlich CHF 335 und die Lieferfähigkeit sinkt um 0.28 Prozentpunkte. Beim zweiten Klick erscheint Regel 95. Gegenüber dieser Regel gewinnt PPO 0.19 Prozentpunkte, kostet aber CHF 440 mehr. Der dritte Klick zeigt das Fazit.
+
+[Kontrolltest und Intervalle](../dokumentation/Kontrolltest.md) · [Sprechtext mit Zeitmarken](Sprechskript.md) · [Daten](../projekt/kontrolle/ergebnis.csv)
 
 ## Frühere Fassung mit Zeitsteuerung
 

@@ -1,4 +1,7 @@
 """Abschlusslauf aus Jahres- und Wochenwerten plus Trainingsprotokollen prüfen."""
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import torch
@@ -6,7 +9,8 @@ from stable_baselines3 import A2C
 from actor_critic import FINAL_AC, OUT, SEEDS, scenarios, forecast_quality, run
 from servicecheck import compare
 from train import MODEL_DIR, RESULTS
-from review import load
+from review import load, totals
+from baselines import SAP, Forecast
 
 
 def check():
@@ -34,6 +38,10 @@ def check():
     pd.testing.assert_frame_equal(compare(y,"Forecast"),pd.read_csv(OUT/"differenzen.csv"))
     paths=scenarios("eingang",FINAL_AC)
     pd.testing.assert_frame_equal(forecast_quality(paths),pd.read_csv(OUT/"prognose.csv"))
+    params = json.loads(Path('review/eingang_regeln.json').read_text())
+    reserve = json.loads(Path('servicecheck/auswahl.json').read_text())['Mit_Puffer']
+    plans = {'SAP': SAP(**params['SAP']), 'Forecast': Forecast(**params['Forecast']),
+             'Service': Forecast(**reserve)}
     for start in SEEDS:
         for kind,base,step in [("PPO","receipt_ppo_B_250_",52000),("A2C","receipt_a2c_",26000)]:
             modelname=base+str(start)
@@ -44,11 +52,16 @@ def check():
             model=load(modelname) if kind=="PPO" else A2C.load(MODEL_DIR/modelname,device="cpu")
             assert model.num_timesteps==v.loc[v.mean_chf.idxmin(),"steps"]
             policy=f"{kind}_{start}"
-            part=run(policy,model,"eingang",paths[:5],list(FINAL_AC)[:5])
-            np.testing.assert_allclose(part.groupby("seed").total_chf.sum(),
-                 y[(y.policy==policy)&(y.seed<FINAL_AC.start+5)].sort_values("seed").total_chf)
-    print("Abschlussprüfung erfolgreich. 4’500 Jahreswerte, 26’000 Wochen, sechs Modelle, Prognosen und gepaarte Intervalle.")
+            plans[policy] = model
+    # Für alle neun Verfahren jeden Jahreswert neu simulieren, auch ausserhalb der Demo.
+    for policy, model in plans.items():
+        part = run(policy, model, "eingang", paths, FINAL_AC)
+        annual = totals(part).sort_values("seed").reset_index(drop=True)
+        original = y[y.policy == policy].sort_values("seed").reset_index(drop=True)
+        pd.testing.assert_frame_equal(annual, original, rtol=1e-9, atol=1e-7, check_dtype=False)
+    print("Abschlussprüfung erfolgreich. 4’500 Jahreswerte und 234’000 Messwochen neu simuliert.")
+    print("26’000 Demowochen, sechs Modelle, Prognosen und gepaarte Intervalle geprüft.")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     check()

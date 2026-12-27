@@ -55,6 +55,8 @@ class Track(BaseCallback):
     def _on_step(self):
         for done, info in zip(self.locals["dones"], self.locals["infos"]):
             if done:
+                # Historische Spalte episode_reward ist der Umgebungs-Return.
+                # Der Trainings-Wrapper skaliert jede dieser Belohnungen mit 0.1.
                 self.curves.writerow([self.num_timesteps, self.completed, -info["cumulative_chf"]/1000])
                 self.completed += 1
         return True

@@ -2,7 +2,11 @@
 
 **Ja.** Im Projekt gibt es drei verschiedene Dinge. Die Simulation erzeugt die Übungsaufgaben. Im Training verändert ein Lernverfahren die Zahlen in einem neuronalen Netz. Die Lageranimation spielt ausgewählte Ergebnisse ab. Wer prüfen will, ob das Netz wirklich lernt, kann das Training mit dem untenstehenden Befehl wiederholen.
 
-[Erklärung und Nachweis auf drei Seiten](Trainingsnachweis.pdf) · [Kleines Prüfprogramm mit Modellen herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/dokumentation/Trainingspaket.zip) · [Protokoll der vollständigen Wiederholung](../projekt/fortsetzung/nachweis.txt) · [Lager öffnen nach Download](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v4.6.0/projekt/Lager.html)
+[Erklärung und Nachweis auf drei Seiten](Trainingsnachweis.pdf) · [Kleines Prüfprogramm mit Modellen herunterladen](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/dokumentation/Trainingspaket.zip) · [Protokoll der vollständigen Wiederholung](../projekt/fortsetzung/nachweis.txt) · [Lager öffnen nach Download](https://github.com/SimonBAI25/Reinforcement-Learning---Roche-Use-Case/raw/refs/tags/v5.0.0/projekt/Lager.html)
+
+## Was gleich langes Training zeigt
+
+Der [Kontrolltest](Kontrolltest.md) vergleicht die Fortsetzungen mit Aufschlag 0 und 600 bei je 624’000 Schritten. Bei gleichem Trainingsumfang sinkt der Ausschuss um 13.7 %, die Lieferfähigkeit aber auch um 2.50 Prozentpunkte. Der zugehörige Zwischenstand ohne Aufschlag liegt in [Kosten624.zip](../projekt/kontrolle/Kosten624.zip). Seine Gewichte stimmen mit dem ursprünglichen [Gewichtsprotokoll](../projekt/fortsetzung/gewichte.json) überein. Beide Modelle werden im Kontrolltest nur ausgewertet.
 
 ## Wo der 95-%-Test anschliesst
 
@@ -80,7 +84,7 @@ Wer nur die drei Fortsetzungen rechnen will, kann `python weiterlernen.py lokal/
 4. **Modellwahl.** Auf den 250 getrennten Jahren ab 7’000’000 wird alle 52’000 Schritte geprüft. Von elf neuen Ständen ohne Zusatzgewicht gewinnt der mit tiefsten Kosten. Unter den 22 mit Zusatzgewicht gewinnt der mit niedrigstem Ausschuss bei mindestens 90 % Wochen-OTIF und höchstens 5 % Mehrkosten zum bisherigen PPO. Das sind Lernprojekt-Annahmen. Gewählt wird bei Zusatzgewicht 600 der Zwischenstand 624’000. Die letzte Trainingswoche ist kein automatisches Auswahlkriterium.
 5. **Nachtest.** Die sechs Verfahren sehen dieselben 1’000 bisher ungenutzten Szenarien ab 8’000’000, jeweils zwölf Wochen Vorlauf und 52 Messwochen. Die Modellwahl ist dann abgeschlossen. Der Nachtest steht für sich. Vergleiche erfolgen innerhalb derselben Testreihe. Der Zusatzversuch deckt nur einen gemeinsamen Start ab, die drei Fortsetzungen sind keine unabhängigen Trainingsstarts.
 
-## Wie viel Material spart das Modell?
+## Wie viel Material spart das Modell im ersten Nachtest?
 
 Mittel je Artikel und simuliertem Jahr. Bestand bezeichnet die durchschnittlich gelagerte Stückzahl. Lieferfähigkeit ist hier der Anteil der Bedarfswochen mit vollständiger und sofortiger Lieferung.
 
